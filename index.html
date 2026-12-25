@@ -43,9 +43,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      padding: 20px 10px;
+      padding: 20px 10px 40px;
     }
 
     .top-bar {
@@ -123,7 +123,6 @@
       font-weight: bold;
     }
 
-    /* 新增：免費/隨喜按鈕與跑馬燈樣式 */
     .pay-control-section {
       width: 100%;
       max-width: 330px;
@@ -186,7 +185,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* 九宮格區域 */
     .grid-container {
       display: grid;
       grid-template-columns: repeat(3, 95px);
@@ -233,7 +231,6 @@
     .trigram { font-size: 36px; line-height: 1; }
     .trigram-name { font-size: 12px; margin-top: 2px; color: var(--text-sub); }
 
-    /* 太極圖 */
     .taiji {
       width: 60px;
       height: 60px;
@@ -283,7 +280,6 @@
       cursor: pointer;
     }
 
-    /* 解卦結果卡片 */
     .result-card {
       width: 100%;
       max-width: 650px;
@@ -323,11 +319,29 @@
       padding: 2px 10px;
       border-radius: 12px;
       font-weight: bold;
-      font-size: 15px;
+      font-size: 14px;
       margin-left: 8px;
       background: rgba(212, 175, 55, 0.2);
       border: 1px solid var(--border-color);
       color: var(--highlight);
+    }
+
+    .luck-tag.luck-good {
+      background: rgba(39, 174, 96, 0.22);
+      border-color: #2ecc71;
+      color: #2ecc71;
+    }
+
+    .luck-tag.luck-mid {
+      background: rgba(241, 196, 15, 0.2);
+      border-color: #f1c40f;
+      color: #f1c40f;
+    }
+
+    .luck-tag.luck-bad {
+      background: rgba(231, 76, 60, 0.22);
+      border-color: #e74c3c;
+      color: #ff6b6b;
     }
 
     .result-section {
@@ -384,7 +398,6 @@
       line-height: 1.7;
     }
 
-    /* 詳細解釋按鈕與區塊樣式 */
     .detail-btn {
       width: 100%;
       padding: 10px;
@@ -423,9 +436,7 @@
       padding-bottom: 4px;
     }
 
-    .detail-container h4:first-child {
-      margin-top: 0;
-    }
+    .detail-container h4:first-child { margin-top: 0; }
 
     .detail-container p {
       margin: 4px 0 10px 0;
@@ -448,6 +459,116 @@
       font-weight: bold;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .summary-panel {
+      width: 100%;
+      max-width: 650px;
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      margin-top: 24px;
+      overflow: hidden;
+      user-select: text;
+    }
+
+    .summary-toggle-btn {
+      width: 100%;
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      color: var(--highlight);
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .summary-toggle-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .summary-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.35);
+    }
+
+    .summary-body.open {
+      display: block;
+    }
+
+    .summary-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin: 12px 0 10px;
+    }
+
+    .summary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-toolbar input {
+      flex: 1 1 180px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #2c435e;
+      background: var(--cell-bg);
+      color: var(--text-color);
+      font-size: 13px;
+    }
+
+    .filter-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-color);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--border-color);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .summary-table-wrap {
+      max-height: 420px;
+      overflow: auto;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .summary-table th {
+      position: sticky;
+      top: 0;
+      background: var(--cell-bg);
+      color: var(--highlight);
+      z-index: 1;
+    }
+
+    .summary-table tr:hover {
+      background: rgba(212, 175, 55, 0.08);
     }
   </style>
 </head>
@@ -478,7 +599,6 @@
     <button class="daily-btn" onclick="triggerDailyGua()">📅 抽取「每日一卦」</button>
   </div>
 
-  <!-- 新增：免費/隨喜按鈕與跑馬燈 -->
   <div class="pay-control-section">
     <div class="pay-buttons">
       <button class="pay-btn" id="btnFree" onclick="setMode('free')">免費</button>
@@ -489,18 +609,13 @@
     </div>
   </div>
 
-  <!-- 九宮格區域 -->
   <div class="grid-container">
     <div class="cell slot-cell" data-index="0" onclick="handleCellClick(0)"><div class="trigram">☰</div><div class="trigram-name">乾 (天)</div></div>
     <div class="cell slot-cell" data-index="1" onclick="handleCellClick(1)"><div class="trigram">☱</div><div class="trigram-name">兌 (澤)</div></div>
     <div class="cell slot-cell" data-index="2" onclick="handleCellClick(2)"><div class="trigram">☲</div><div class="trigram-name">離 (火)</div></div>
 
     <div class="cell slot-cell" data-index="7" onclick="handleCellClick(7)"><div class="trigram">☷</div><div class="trigram-name">坤 (地)</div></div>
-    
-    <div class="cell" onclick="handleCenterTrigger()">
-      <div class="taiji" id="taijiIcon"></div>
-    </div>
-
+    <div class="cell" onclick="handleCenterTrigger()"><div class="taiji" id="taijiIcon"></div></div>
     <div class="cell slot-cell" data-index="3" onclick="handleCellClick(3)"><div class="trigram">☳</div><div class="trigram-name">震 (雷)</div></div>
 
     <div class="cell slot-cell" data-index="6" onclick="handleCellClick(6)"><div class="trigram">☶</div><div class="trigram-name">艮 (山)</div></div>
@@ -513,7 +628,6 @@
     <span id="speedDisplay" style="font-size: 14px; color: var(--text-sub);">按上排白光加速 | 按下排黑光加速</span>
   </div>
 
-  <!-- 解卦結果卡片 -->
   <div class="result-card" id="resultCard">
     <div class="result-header">
       <div>
@@ -534,34 +648,59 @@
       <p id="resGuaStructure"><span class="trigram-display" id="resGuaSymbols">☰ ☰</span> 上卦：乾（天） / 下卦：乾（天）</p>
     </div>
 
-    <!-- 易經卦辭與白話解析 -->
     <div class="result-section">
       <h3>📜 易經卦辭與白話解說</h3>
       <div class="quote-box" id="resCiOriginal">卦辭：...</div>
       <p id="resCiOverall"></p>
     </div>
 
-    <!-- 彖傳與象傳解析 -->
     <div class="result-section">
       <h3>📖 卦意簡要</h3>
       <div class="quote-box" id="resTuanOriginal">彖曰：...</div>
       <div class="quote-box" id="resXiangOriginal">象曰：...</div>
     </div>
 
-    <!-- 💡 生活處事指引 -->
     <div class="result-section">
       <h3>💡 生活與處事指引</h3>
       <ul class="takeaway-list" id="resTakeaways"></ul>
     </div>
 
-    <!-- 詳細解釋按鈕與展開內容區塊 -->
     <button class="detail-btn" id="toggleDetailBtn" onclick="toggleDetailSection()">📖 展開詳細卦辭與彖象解析</button>
-    <div class="detail-container" id="detailSection">
-      <!-- 動態填入格式化解析 -->
-    </div>
+    <div class="detail-container" id="detailSection"></div>
 
     <button class="share-btn" onclick="shareResult()">📋 複製並分享占卜結果</button>
   </div>
+
+  <section class="summary-panel" aria-label="64卦摘要">
+    <button class="summary-toggle-btn" id="summaryToggleBtn" onclick="toggleSummaryPanel()" aria-expanded="false">
+      <span>📚 64卦摘要</span>
+      <span id="summaryToggleIcon">▼ 展開</span>
+    </button>
+    <div class="summary-body" id="summaryBody">
+      <p class="summary-note">易經重在「時位與動爻」，此處吉凶為現代靈籤化歸類，僅供參考。</p>
+      <div class="summary-toolbar">
+        <input type="text" id="summarySearch" placeholder="搜尋卦序、卦名、依據..." oninput="renderSummaryTable()" />
+        <button class="filter-btn active" data-filter="all" onclick="setSummaryFilter('all', this)">全部</button>
+        <button class="filter-btn" data-filter="good" onclick="setSummaryFilter('good', this)">吉系</button>
+        <button class="filter-btn" data-filter="mid" onclick="setSummaryFilter('mid', this)">平</button>
+        <button class="filter-btn" data-filter="bad" onclick="setSummaryFilter('bad', this)">凶系</button>
+      </div>
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>卦序</th>
+              <th>卦名</th>
+              <th>卦象</th>
+              <th>吉凶</th>
+              <th>簡要依據</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <script>
     const baguas = [
@@ -575,3386 +714,246 @@
       { symbol: '☷', name: '坤', nature: '地' }
     ];
 
-    let hexagramsList = [];
+    const SIXTY_FOUR_SUMMARY = [
+      [1, '乾為天', '☰ ☰', '大吉', '元亨利貞，剛健不息'],
+      [2, '坤為地', '☷ ☷', '吉', '厚德載物，柔順守正'],
+      [3, '水雷屯', '☵ ☳', '中吉', '萌芽艱難，建侯立基則亨'],
+      [4, '山水蒙', '☶ ☵', '平', '啟蒙養正，誠敬求教方通'],
+      [5, '水天需', '☵ ☰', '中吉', '有孚光亨，待時而動'],
+      [6, '天水訟', '☰ ☵', '小凶', '中吉終凶，爭端宜止不宜長'],
+      [7, '地水師', '☷ ☵', '吉', '丈人統率，紀律嚴明無咎'],
+      [8, '水地比', '☵ ☷', '吉', '親附合作，後夫則凶'],
+      [9, '風天小畜', '☴ ☰', '平', '密雲不雨，宜蓄力修德'],
+      [10, '天澤履', '☰ ☱', '中吉', '履虎尾不咥人，循禮化險'],
+      [11, '地天泰', '☷ ☰', '大吉', '天地交泰，小往大來吉亨'],
+      [12, '天地否', '☰ ☷', '凶', '天地不交，閉塞不利君子'],
+      [13, '天火同人', '☰ ☲', '吉', '同人於野，團結利涉大川'],
+      [14, '火天大有', '☲ ☰', '大吉', '豐收廣有，元亨鼎盛'],
+      [15, '地山謙', '☷ ☶', '大吉', '謙尊而光，善始善終'],
+      [16, '雷地豫', '☳ ☷', '中吉', '順勢動員，宜防沉溺享樂'],
+      [17, '澤雷隨', '☱ ☳', '吉', '隨順應變，守正無咎'],
+      [18, '山風蠱', '☶ ☴', '小凶', '積弊待整，革新須周密'],
+      [19, '地澤臨', '☷ ☱', '中吉', '陽長勢旺，防盛極而衰'],
+      [20, '風地觀', '☴ ☷', '平', '觀象立德，宜察不宜躁'],
+      [21, '火雷噬嗑', '☲ ☳', '中吉', '排除障礙，明罰勅法亨'],
+      [22, '山火賁', '☶ ☲', '平', '適度文飾，小利有攸往'],
+      [23, '山地剝', '☶ ☷', '大凶', '剝落侵蝕，不宜冒進'],
+      [24, '地雷復', '☷ ☳', '中吉', '一陽復始，轉機漸生'],
+      [25, '天雷無妄', '☰ ☳', '平', '守正無妄則亨，匪正有眚'],
+      [26, '山天大畜', '☶ ☰', '吉', '積德養賢，利涉大川'],
+      [27, '山雷頤', '☶ ☳', '平', '養正則吉，慎言節食'],
+      [28, '澤風大過', '☱ ☴', '小凶', '棟撓承壓，須非常之才'],
+      [29, '坎為水', '☵ ☵', '凶', '重險疊至，維心亨方渡'],
+      [30, '離為火', '☲ ☲', '吉', '附著正道，柔順光明'],
+      [31, '澤山咸', '☱ ☶', '吉', '感應相與，和諧成家'],
+      [32, '雷風恆', '☳ ☴', '吉', '久於其道，立不易方'],
+      [33, '天山遯', '☰ ☶', '小凶', '宜退避保存實力，小利貞'],
+      [34, '雷天大壯', '☳ ☰', '平', '盛極易躁，非禮弗履'],
+      [35, '火地晉', '☲ ☷', '吉', '明出地上，升進受重用'],
+      [36, '地火明夷', '☷ ☲', '凶', '光明受損，利艱貞晦明'],
+      [37, '風火家人', '☴ ☲', '吉', '內政有序，家道正則定'],
+      [38, '火澤睽', '☲ ☱', '小凶', '志趣分歧，僅小事吉'],
+      [39, '水山蹇', '☵ ☶', '凶', '險阻在前，見險宜止'],
+      [40, '雷水解', '☳ ☵', '中吉', '險難紓解，宜速決或休養'],
+      [41, '山澤損', '☶ ☱', '平', '有孚元吉，但須損益得宜'],
+      [42, '風雷益', '☴ ☳', '大吉', '損上益下，利涉大川'],
+      [43, '澤天夬', '☱ ☰', '中吉', '決斷除弊，忌蠻幹硬碰'],
+      [44, '天風姤', '☰ ☴', '小凶', '不期而遇，防陰長隱患'],
+      [45, '澤地萃', '☱ ☷', '吉', '人財匯聚，戒不虞則亨'],
+      [46, '地風升', '☷ ☴', '吉', '積小高大，見善征吉'],
+      [47, '澤水困', '☱ ☵', '凶', '澤無水困，有言不信'],
+      [48, '水風井', '☵ ☴', '平', '源頭養人，慎防功虧一潰'],
+      [49, '澤火革', '☱ ☲', '中吉', '順勢革新，己日乃孚'],
+      [50, '火風鼎', '☲ ☴', '大吉', '革故鼎新，養賢定基'],
+      [51, '震為雷', '☳ ☳', '小凶', '震懼修省，臨危不亂可轉福'],
+      [52, '艮為山', '☶ ☶', '平', '時止則止，守分無咎'],
+      [53, '風山漸', '☴ ☶', '吉', '循序漸進，合禮則吉'],
+      [54, '雷澤歸妹', '☳ ☱', '凶', '征凶無攸利，忌衝動越禮'],
+      [55, '雷火豐', '☳ ☲', '中吉', '盛極宜日中，防盈虛轉折'],
+      [56, '火山旅', '☲ ☶', '小凶', '客居漂泊，小亨慎行'],
+      [57, '巽為風', '☴ ☴', '平', '隨風申命，小亨待時'],
+      [58, '兌為澤', '☱ ☱', '吉', '和悅交流，利貞則通'],
+      [59, '風水渙', '☴ ☵', '平', '渙散待聚，乘木涉川'],
+      [60, '水澤節', '☵ ☱', '平', '有節則亨，苦節不可貞'],
+      [61, '風澤中孚', '☴ ☱', '吉', '誠信感應，豚魚吉'],
+      [62, '雷山小過', '☳ ☶', '小凶', '可小事不可大事，宜下順'],
+      [63, '水火既濟', '☵ ☲', '平', '初吉終亂，成後防患'],
+      [64, '火水未濟', '☲ ☵', '平', '轉折未竟，慎防濡尾']
+    ];
 
-    // 預設與範例資料：相容傳入的 JSON 格式
-    function getFallbackHexagrams() {
-      return [
-  {
-    "gua_number": 1,
-    "gua_name": "乾",
-    "full_name": "乾為天",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "乾：元亨利貞。",
-      "explanation": {
-        "overall": "象徵創始、通達、適宜與正固。具備剛健不息的力量，萬事順遂，但需堅持正道。",
-        "keywords": [
-          {
-            "term": "元亨利貞",
-            "meaning": "大亨通，利於堅守正道。代表事物發端、成長、繁榮與貞固四德。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大哉乾元，萬物資始，乃統天。雲行雨施，品物流形。大明終始，六位時成，時乘六龍以禦天。乾道變化，各正性命，保合太和，乃利貞。首出庶物，萬國咸寧。",
-      "explanation": {
-        "structure_analysis": "純陽剛健，為萬物化育之始。順應六爻的時勢變化，如駕馭六條巨龍運行於天，能保合太和之氣。",
-        "outcomes": {
-          "outcome_1": "保持萬物和諧統一，使得利益與正道相持。",
-          "outcome_2": "君王或領導者首出於群雄之上，天下萬國皆得安寧。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天行健，君子以自強不息。",
-      "explanation": {
-        "image": "天體的運行剛強勁健、永不停息。",
-        "inspiration": "君子應效法天道，自我發奮圖強，永不懈怠。"
-      }
-    },
-    "core_takeaways": [
-      "自強不息：剛健進取，不斷提升自我實力。",
-      "順應時勢：掌握發展的關鍵時機（六爻變化），隨時變通。",
-      "堅守正道：在事業盛極之時更要保持中正，防止「亢龍有悔」。"
-    ]
-  },
-  {
-    "gua_number": 2,
-    "gua_name": "坤",
-    "full_name": "坤為地",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "坤：元亨，利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞吉。",
-      "explanation": {
-        "overall": "象徵包容、柔順與承載。宜如母馬般柔順耐勞，不可居首爭先，追隨賢明領導則吉。",
-        "keywords": [
-          {
-            "term": "牝馬之貞",
-            "meaning": "像母馬般柔順、耐力持久且守正。"
-          },
-          {
-            "term": "先迷後得主",
-            "meaning": "搶先主導易迷失方向，順從追隨則能找到主導者。"
-          },
-          {
-            "term": "西南得朋，東北喪朋",
-            "meaning": "前往西南（同道之方）可得盟友，前往東北（相反之方）會失去同類，但順應自然吉。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：至哉坤元，萬物資生，乃順承天。坤厚載物，德合無疆。含弘光大，品物咸亨。牝馬地類，行地無疆，柔順利貞。君子攸行，先迷失道，後順得常。西南得朋，乃與類行。東北喪朋，乃終有慶。安貞之吉，應地無疆。",
-      "explanation": {
-        "structure_analysis": "純陰至柔，順應乾天的創始，大地以厚德載物。柔順而持守正道，後發制人方得常道。",
-        "outcomes": {
-          "outcome_1": "後隨順應才能合乎常理與規律。",
-          "outcome_2": "恪守職分、安於正道，最終必有值得慶賀的成果。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：地勢坤，君子以厚德載物。",
-      "explanation": {
-        "image": "大地形勢展延舒展，包容萬物。",
-        "inspiration": "君子應效法大地的厚重，增進道德修養，以寬廣胸懷包容萬事萬物。"
-      }
-    },
-    "core_takeaways": [
-      "厚德載物：培養包容心與涵養，承載重任。",
-      "柔順輔佐：甘居幕後或配合領導，發揮最強大的支持力。",
-      "腳踏實地：踏實積累，持之以恆，安守本分。"
-    ]
-  },
-  {
-    "gua_number": 3,
-    "gua_name": "屯",
-    "full_name": "水雷屯",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水/險"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷/動"
-    },
-    "gua_ci": {
-      "original": "屯：元亨利貞。勿用有攸往，利建侯。",
-      "explanation": {
-        "overall": "象徵萬物始生、處於艱難萌芽期。萬事開頭難，切忌輕舉妄動，宜先確立架構、尋求輔佐。",
-        "keywords": [
-          {
-            "term": "勿用有攸往",
-            "meaning": "初創時期根基未固，不宜冒進或急於遠行擴張。"
-          },
-          {
-            "term": "利建侯",
-            "meaning": "利於建立據點、封侯建國或設置助手與團隊。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：屯，剛柔始交而難生，動乎險中，大亨貞。雷雨之動滿盈，天造草昧，宜建侯而不寧。",
-      "explanation": {
-        "structure_analysis": "震雷在下試圖動，坎水在上形成險阻，代表在危險中行動。天地初開般混沌，需要建立秩序。",
-        "outcomes": {
-          "outcome_1": "宜積極鞏固內部、建立制度團隊，不能貪圖安逸（不寧）。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雲雷屯，君子以經綸。",
-      "explanation": {
-        "image": "雲雷交作、雨未降下之狀，象徵萬物萌芽的混沌天地。",
-        "inspiration": "君子應在此階段進行規劃、籌謀與治理（經綸），梳理出條理與秩序。"
-      }
-    },
-    "core_takeaways": [
-      "積蓄力量：創業初期面對陣痛，切忌莽撞。",
-      "建立體系：優先建立團隊、制度與堅實基礎。",
-      "耐受艱難：抱持希望與耐力，突破萌芽期的險阻。"
-    ]
-  },
-  {
-    "gua_number": 4,
-    "gua_name": "蒙",
-    "full_name": "山水蒙",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山/止"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水/險"
-    },
-    "gua_ci": {
-      "original": "蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。",
-      "explanation": {
-        "overall": "象徵啟蒙、教育與化解愚昧。強調學習與求教態度必須誠懇尊重，方能亨通。",
-        "keywords": [
-          {
-            "term": "童蒙求我",
-            "meaning": "學習者應主動求教於老師，而非老師強求學生。"
-          },
-          {
-            "term": "再三瀆，瀆則不告",
-            "meaning": "若求教態度輕慢不尊重（再三褻瀆），導師就不會再予解答。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：蒙，山下有險，險而止，蒙。蒙亨，以亨行時中也。匪我求童蒙，童蒙求我，志應也。初筮告，以剛中也。再三瀆，瀆則不告，瀆蒙也。蒙以養正，聖功也。",
-      "explanation": {
-        "structure_analysis": "山下有水險，面對危險而知止，故為蒙昧。九二爻剛中，能對啟蒙求教給予正確引導。",
-        "outcomes": {
-          "outcome_1": "在啟蒙階段就培養純正的思想品德，是成就聖人事業的功業。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山下出泉，蒙；君子以果行育德。",
-      "explanation": {
-        "image": "山腳下湧出泉水，水流尚小未成大川，象徵蒙昧待開發。",
-        "inspiration": "君子應以果斷的行動來實現志向，並涵養道德。"
-      }
-    },
-    "core_takeaways": [
-      "尊師重道：求教與學習需保持誠敬，切忌輕忽怠慢。",
-      "啟蒙養正：從小或從基礎培育正確的觀念與價值觀。",
-      "果斷育德：面對未知的迷茫，需有勇氣克服並默默修養品德。"
-    ]
-  },
-  {
-    "gua_number": 5,
-    "gua_name": "需",
-    "full_name": "水天需",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水/險"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天/剛"
-    },
-    "gua_ci": {
-      "original": "需：有孚，光亨，貞吉。利涉大川。",
-      "explanation": {
-        "overall": "象徵等待與蓄勢待發。面對前方的險阻，需抱持誠信與耐心，靜待時機方能大勇度過。",
-        "keywords": [
-          {
-            "term": "有孚",
-            "meaning": "心中有誠信、自信。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "具備充足條件與時機成熟時，利於渡過大河、承擔重任。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：需，須也；險在前也。剛健而不陷，其義不困窮矣。需有孚，光亨，貞吉，位乎天位，以正中也。利涉大川，往有功也。",
-      "explanation": {
-        "structure_analysis": "乾天剛健在下，坎水危險在前。因內部剛健而不急躁冒進，故不會陷於困窮。",
-        "outcomes": {
-          "outcome_1": "耐心地待時而動，最終前往必定能建立功業。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雲上於天，需；君子以飲食宴樂。",
-      "explanation": {
-        "image": "水蒸氣升騰為雲聚集於天，但尚未降雨，象徵需要等待。",
-        "inspiration": "君子在等待時機時，應放寬心態，通過飲食宴樂充實體力與調養身心。"
-      }
-    },
-    "core_takeaways": [
-      "耐心等待：時機未到前不輕舉妄動，避免陷入困境。",
-      "充實自我：將等待期視為養精蓄銳、修養身心的良機。",
-      "堅定信念：保持誠信與信心，時機成熟時勇於開拓。"
-    ]
-  },
-  {
-    "gua_number": 6,
-    "gua_name": "訟",
-    "full_name": "天水訟",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天/向上"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水/向下"
-    },
-    "gua_ci": {
-      "original": "訟：有孚，窒惕，中吉，終凶。利見大人，不利涉大川。",
-      "explanation": {
-        "overall": "象徵爭訟、矛盾與衝突。即使自己有理（有孚），也要保持警惕、適可而止。適宜尋求公正者調停，不宜強行興起大業。",
-        "keywords": [
-          {
-            "term": "中吉，終凶",
-            "meaning": "爭端在適度時打住則吉，若堅持爭鬥到底必招凶禍。"
-          },
-          {
-            "term": "利見大人",
-            "meaning": "適合找有權威、公正的第三者（大人）來裁決調停。"
-          },
-          {
-            "term": "不利涉大川",
-            "meaning": "內部有爭端時，不宜進行冒險的重大決策。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：訟，上剛下險，險而健，訟。訟有孚，窒惕，中吉，剛來而得中也。終凶，訟不可長也。利見大人，尚中正也。不利涉大川，入於淵也。",
-      "explanation": {
-        "structure_analysis": "乾天向上運行，坎水向下流動，背道而馳形成爭訟。得中道者能適時收手，故中吉。",
-        "outcomes": {
-          "outcome_1": "訴訟與爭執絕不可長久持續，否則雙方皆受其害。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天與水違行，訟；君子以作事謀始。",
-      "explanation": {
-        "image": "天往上運轉，水往下流逝，兩者方向相反背道而行。",
-        "inspiration": "君子應汲取教訓，在做事之初就謀劃周全、明確權責，避免日後產生爭端。"
-      }
-    },
-    "core_takeaways": [
-      "防患未然：做事謀始，預先簽訂契約或建立共識。",
-      "適可而止：面對爭執應追求和解，不可逞強爭鬥到底。",
-      "公正調解：遇不可調和之矛盾，尋求第三方權威介入。"
-    ]
-  },
-  {
-    "gua_number": 7,
-    "gua_name": "師",
-    "full_name": "地水師",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地/眾"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水/險"
-    },
-    "gua_ci": {
-      "original": "師：貞，丈人吉，無咎。",
-      "explanation": {
-        "overall": "象徵用兵、戰爭與團隊組織。需要嚴正的紀律、正當的名義以及老成持重的領導者（丈人）帶領，方能無災禍。",
-        "keywords": [
-          {
-            "term": "丈人吉",
-            "meaning": "由尊長、有德行且經驗豐富的老成之人統率，才能獲吉。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：師，眾也；貞，正也。能以眾正，可以王矣。剛中而應，行險而順，以此毒天下而民從之，吉又何咎矣。",
-      "explanation": {
-        "structure_analysis": "九二爻剛中在下，為全卦核心將帥；坤為順、坎為險，代表在危險中能保持順從與秩序。",
-        "outcomes": {
-          "outcome_1": "能帶領大眾走在正道上，便能立下偉大王業。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：地中有水，師；君子以容民蓄眾。",
-      "explanation": {
-        "image": "大地之中蓄藏著水資源，水聚為眾，象徵兵藏於民。",
-        "inspiration": "君子應當容納平民、蓄養大眾，妥善組織與關懷團隊。"
-      }
-    },
-    "core_takeaways": [
-      "嚴明紀律：組織與管理團隊需有明確的規範與正當目標。",
-      "選賢任能：委任有經驗、有威望的專業領導者（丈人）負責。",
-      "藏富於民：平時厚待團隊與基層，關鍵時刻才能凝聚戰力。"
-    ]
-  },
-  {
-    "gua_number": 8,
-    "gua_name": "比",
-    "full_name": "水地比",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "比：吉。原筮，元永貞，無咎。不寧方來，後夫凶。",
-      "explanation": {
-        "overall": "象徵親近、依附與合作。彼此建立信任、相互輔佐則吉。猶豫不決、遲遲不加入者將面臨困境。",
-        "keywords": [
-          {
-            "term": "原筮，元永貞",
-            "meaning": "經過推敲考核，具備長久、純正的品德，才能無咎。"
-          },
-          {
-            "term": "後夫凶",
-            "meaning": "遲到、猶豫不決而最後才來附和的人會遭遇凶險。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：比，吉也；比，輔也，下順從也。原筮，元永貞，無咎，以剛中也。不寧方來，上下應也。後夫凶，其道窮也。",
-      "explanation": {
-        "structure_analysis": "九五爻陽剛居中正之位，上下群陰皆前來親近依附。水在地上，水地相融，關係極為親密。",
-        "outcomes": {
-          "outcome_1": "缺乏合作誠意或行動過慢者，發展之路將會走向窮途末路。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：地上有水，比；先王以建萬國，親諸侯。",
-      "explanation": {
-        "image": "水流於大地之上，相互融合、緊密結合。",
-        "inspiration": "古代先王效法此象，建立萬國、親近諸侯，經營良好的外交與合作夥伴關係。"
-      }
-    },
-    "core_takeaways": [
-      "合作共贏：建立緊密、相互信任的團結關係。",
-      "把握時機：結盟與合作要迅速果斷，切忌拖延觀望（勿做後夫）。",
-      "誠信為本：以中正長遠的誠意相待，才能維持穩定的依附關係。"
-    ]
-  },
-  {
-    "gua_number": 9,
-    "gua_name": "小畜",
-    "full_name": "風天小畜",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "小畜：亨。密雲不雨，自我西郊。",
-      "explanation": {
-        "overall": "象徵小有蓄積、暫時阻礙。力量尚嫌不足，如同濃雲密佈卻未下雨，需耐心積蓄實力，等待大成。",
-        "keywords": [
-          {
-            "term": "密雲不雨",
-            "meaning": "條件尚未完全成熟，氣氛已烘托但突破點未至。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：小畜，柔得位而上下應之，曰小畜。健而巽，剛中而志行，乃亨。密雲不雨，尚往也。自我西郊，施未行也。",
-      "explanation": {
-        "structure_analysis": "全卦僅六四一爻為陰爻，以一柔牽制五剛。雖然內部剛健且謙遜，但力量有限，僅能小有控制。",
-        "outcomes": {
-          "outcome_1": "澤被萬物的時機與力量尚未全面推行，需進一步醞釀。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：風行天上，小畜；君子以懿文德。",
-      "explanation": {
-        "image": "風吹拂於高天之上，能牽引雲氣卻無法即刻降雨。",
-        "inspiration": "君子應在此時修飾美化自己的文化與道德涵養（懿文德），等待大發揮。"
-      }
-    },
-    "core_takeaways": [
-      "小步積累：當前不宜大舉擴張，宜做小規模的資金或能力蓄積。",
-      "內省修德：在無法強行突破時，全力提升個人軟實力與涵養。",
-      "沉住氣息：面對「密雲不雨」的停滯感，保持沉著不躁進。"
-    ]
-  },
-  {
-    "gua_number": 10,
-    "gua_name": "履",
-    "full_name": "天澤履",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤/悅"
-    },
-    "gua_ci": {
-      "original": "履：履虎尾，不咥人，亨。",
-      "explanation": {
-        "overall": "象徵實踐、履踐與步步為營。如同踩在老虎尾巴上，但因應對得當（和悅謙遜），老虎不會咬人，轉危為安。",
-        "keywords": [
-          {
-            "term": "履虎尾，不咥人",
-            "meaning": "身處險境卻能憑藉禮貌、智慧與和悅態度化險為夷。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：履，柔履剛也。說而應乎乾，是以履虎尾，不咥人，亨。剛中正，履帝位而不疚，光明也。",
-      "explanation": {
-        "structure_analysis": "下卦兌為和悅，上卦乾為剛健。以和悅態度回應剛強者，故能履險如夷。九五爻中正，履帝位而無愧。",
-        "outcomes": {
-          "outcome_1": "依循禮法規矩而行，即便登上高位也能光明磊落、問心無愧。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：上天下澤，履；君子以辯上下，定民志。",
-      "explanation": {
-        "image": "天在高處，澤在低處，上下尊卑秩序分明。",
-        "inspiration": "君子應明辨上下尊卑與禮規，從而安定大眾的志向與行為規範。"
-      }
-    },
-    "core_takeaways": [
-      "循禮而行：注重應對進退的禮儀與規矩，降低伴君如伴虎的風險。",
-      "和悅處險：面對強權或危機時，保持和藹態度與彈性應對。",
-      "腳踏實地：言行一致，將想法落實為具體的履踐行動。"
-    ]
-  },
-  {
-    "gua_number": 11,
-    "gua_name": "泰",
-    "full_name": "地天泰",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "泰：小往大來，吉亨。",
-      "explanation": {
-        "overall": "天地交泰，陰陽和諧。付出較少而收穫巨大，萬事通達吉利。",
-        "keywords": [
-          {
-            "term": "小往大來",
-            "meaning": "付出微小（陰去），迎來盛大（陽來），象徵形勢轉好。"
-          },
-          {
-            "term": "吉亨",
-            "meaning": "吉祥且通達無阻。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。",
-      "explanation": {
-        "structure_analysis": "天地之氣相互交融，上下溝通無礙；內心剛健而外表順應，君子勢力增長，小人勢力退縮。",
-        "outcomes": {
-          "outcome_1": "上下同心協力，志向一致。",
-          "outcome_2": "正道盛行，事業進入黃金時期。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天地交，泰；后以裁成天地之道，輔相天地之宜，以左右民。",
-      "explanation": {
-        "image": "天在下地在上，天地之氣交融，象徵「泰」。",
-        "inspiration": "君主應當順應天地自然規律，因勢利導，治理並造福百姓。"
-      }
-    },
-    "core_takeaways": [
-      "通力合作：上下溝通順暢是事業成功的基石。",
-      "順勢而為：把握好時機，乘勝追擊以擴大成果。",
-      "居安思危：盛極之時仍要保持謙遜與防範未來風險。"
-    ]
-  },
-  {
-    "gua_number": 12,
-    "gua_name": "否",
-    "full_name": "天地否",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "否：否之匪人，不利君子貞，大往小來。",
-      "explanation": {
-        "overall": "天地不交，閉塞不通。此時環境不利於正人君子發揮，應堅守正道、韜光養晦。",
-        "keywords": [
-          {
-            "term": "否之匪人",
-            "meaning": "閉塞不通的局勢非人力所能輕易改變。"
-          },
-          {
-            "term": "大往小來",
-            "meaning": "好的事物離去，壞的事物到來。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：否之匪人，不利君子貞，大往小來。則是天地不交而萬物不通也，上下不交而天下無邦也。內陰而外陽，內柔而外剛，內小人而外君子，小人道長，君子道消也。",
-      "explanation": {
-        "structure_analysis": "天地不相交合，萬物停滯；小人掌權於內，君子被排擠於外，正道衰退。",
-        "outcomes": {
-          "outcome_1": "溝通斷絕，合作破裂。",
-          "outcome_2": "君子應隱忍自保，不與小人爭鋒。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天地不交，否；君子以儉德辟難，不可榮以祿。",
-      "explanation": {
-        "image": "天在上地在下，各自獨立不相交，象徵「否」。",
-        "inspiration": "君子應收斂德行以避開災難，不可貪圖高官厚祿而違背原則。"
-      }
-    },
-    "core_takeaways": [
-      "韜光養晦：逆境中不可強出頭，宜收縮防守。",
-      "堅守底線：不隨波逐流，保持內心的獨立與純潔。",
-      "等待轉機：否極自然泰來，靜待時局變化。"
-    ]
-  },
-  {
-    "gua_number": 13,
-    "gua_name": "同人",
-    "full_name": "天火同人",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "同人：同人於野，亨。利涉大川，利君子貞。",
-      "explanation": {
-        "overall": "與人志同道合，團結一心。適合廣結善緣、克服艱難險阻。",
-        "keywords": [
-          {
-            "term": "同人於野",
-            "meaning": "在曠野上與人和睦相處，打破私心與界限。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "團結力量大，利於渡過險境、承擔重任。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：同人，柔得位得中，而應乎乾，曰同人。同人曰：同人於野，亨。利涉大川，乾行也。文明以健，中正而應，君子正也。唯君子為能通天下之志。",
-      "explanation": {
-        "structure_analysis": "六二爻得位得中且響應上卦乾天，文明與剛健相結合，能夠大公無私地團結眾人。",
-        "outcomes": {
-          "outcome_1": "打破藩籬，引發大眾共鳴與認同。",
-          "outcome_2": "借助團隊合力克服浩大工程或挑戰。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天與火，同人；君子以類族辨物。",
-      "explanation": {
-        "image": "天與火皆向上升騰，本質相近，象徵「同人」。",
-        "inspiration": "君子應當分析事物類別，求同存異，尋找真正的同路人。"
-      }
-    },
-    "core_takeaways": [
-      "大公無私：摒棄宗派與私心，才能贏得真心合作。",
-      "求同存異：理解差異，基於共同目標攜手並進。",
-      "團隊力量：聚合眾人智慧與能力以突破困局。"
-    ]
-  },
-  {
-    "gua_number": 14,
-    "gua_name": "大有",
-    "full_name": "火天大有",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "大有：元亨。",
-      "explanation": {
-        "overall": "豐收廣有，大吉大利。代表實力雄厚、事業達到鼎盛時期。",
-        "keywords": [
-          {
-            "term": "元亨",
-            "meaning": "始終通達順遂，擁有豐碩成果。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大有，柔得尊位，大中而上下應之，曰大有。其德剛健而文明，應乎天而時行，是以元亨。",
-      "explanation": {
-        "structure_analysis": "六五爻以柔居尊位，上下群陽響應；剛健與光明並存，順應天時而行動，故能大亨。",
-        "outcomes": {
-          "outcome_1": "得到眾人擁戴與資源支持。",
-          "outcome_2": "把握最佳時機，發揮最大價值。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：火在天上，大有；君子以遏惡揚善，順天休命。",
-      "explanation": {
-        "image": "太陽高懸天空，照耀萬物，象徵「大有」。",
-        "inspiration": "君子應當抑惡揚善，順應天命與社會規範，善用所擁有的資源。"
-      }
-    },
-    "core_takeaways": [
-      "廣結善緣：居高位者要以柔順、寬容對待下屬與合作夥伴。",
-      "遏惡揚善：擁有資源時更應弘揚正道、回饋社會。",
-      "戒驕戒躁：豐收之際更需謹言慎行，維持榮景。"
-    ]
-  },
-  {
-    "gua_number": 15,
-    "gua_name": "謙",
-    "full_name": "地山謙",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "謙：亨，君子有終。",
-      "explanation": {
-        "overall": "謙虛退讓，吉祥通達。尊高而不自居，故能獲得圓滿結果。",
-        "keywords": [
-          {
-            "term": "亨",
-            "meaning": "謙遜之人處處通達。"
-          },
-          {
-            "term": "有終",
-            "meaning": "能堅持謙虛美德，故能善始善終。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：謙，亨，天道下濟而光明，地道卑而上行。天道虧盈而益謙，地道變盈而流謙，鬼神害盈而福謙，人道惡盈而好謙。謙尊而光，卑而不可逾，君子之終也。",
-      "explanation": {
-        "structure_analysis": "高山隱於大地之下，尊貴而能謙卑。天、地、鬼神、人皆尊崇謙遜而討厭驕盈。",
-        "outcomes": {
-          "outcome_1": "謙虛者必獲天佑人助。",
-          "outcome_2": "越謙遜越顯現人格尊貴與光彩。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：地中有山，謙；君子以裒多益寡，稱物平施。",
-      "explanation": {
-        "image": "高山埋於地中，不顯露其高大，象徵「謙」。",
-        "inspiration": "君子應當調節多寡，公平合理地分配資源與利益。"
-      }
-    },
-    "core_takeaways": [
-      "謙受益，滿招損：保持低調是長久立於不敗之地的關鍵。",
-      "公平客觀：衡量事物要平等待人，不以高自居。",
-      "善始善終：將謙遜貫徹到底，終將迎來好結果。"
-    ]
-  },
-  {
-    "gua_number": 16,
-    "gua_name": "豫",
-    "full_name": "雷地豫",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "豫：利建侯行師。",
-      "explanation": {
-        "overall": "愉悅和樂，預作準備。利於建立功業、動員力量發展事業。",
-        "keywords": [
-          {
-            "term": "建侯行師",
-            "meaning": "適合委任幹部、建立組織或出兵立功。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：豫，剛應而志行，順以動，豫。豫順以動，故天地如之，而況建侯行師乎？天地以順動，故日月不過，而四時不忒；聖人以順動，則刑罰清而民服。豫之時義大矣哉！",
-      "explanation": {
-        "structure_analysis": "九四一剛回應群柔，順應人心而採取行動，故眾人歡喜響應。",
-        "outcomes": {
-          "outcome_1": "順應趨勢而動，事半功倍。",
-          "outcome_2": "能凝聚人心，團隊充滿士氣。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷出地奮，豫；先王以作樂崇德，殷薦之上帝，以配祖考。",
-      "explanation": {
-        "image": "雷聲響徹大地，萬物振奮發舒，象徵「豫」。",
-        "inspiration": "君子應當創作音樂抒發情懷、崇尚美德，以激勵士氣與凝聚人心。"
-      }
-    },
-    "core_takeaways": [
-      "預作準備：歡樂之餘不可忘乎所以，宜未雨綢繆。",
-      "順勢激勵：善用情緒與文化力量凝聚團隊共識。",
-      "防微杜漸：避免沉溺於享樂而喪失鬥志。"
-    ]
-  },
-  {
-    "gua_number": 17,
-    "gua_name": "隨",
-    "full_name": "澤雷隨",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "隨：元亨利貞，無咎。",
-      "explanation": {
-        "overall": "隨順應變，隨遇而安。隨合潮流與他人，只要堅守正道即無咎害。",
-        "keywords": [
-          {
-            "term": "隨",
-            "meaning": "順從、跟隨、因時制宜。"
-          },
-          {
-            "term": "無咎",
-            "meaning": "堅守正道就不會產生過失。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：隨，剛來而下柔，動而說，隨。大亨貞，無咎，而天下隨之。隨時之義大矣哉！",
-      "explanation": {
-        "structure_analysis": "剛健者甘於處於柔順者之下，行動帶來喜悅；能因時制宜，天下自然跟隨。",
-        "outcomes": {
-          "outcome_1": "順應大勢，自然能獲得各方響應。",
-          "outcome_2": "隨時調整策略以適應新環境。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤中有雷，隨；君子以嚮晦入息。",
-      "explanation": {
-        "image": "澤中有雷，雷藏澤中順時而動，象徵「隨」。",
-        "inspiration": "君子應順應天時，天黑時就入室休息，懂得作息有常、隨時調整。"
-      }
-    },
-    "core_takeaways": [
-      "隨機應變：不固執己見，根據現實變化彈性調整。",
-      "擇善而從：跟隨正確的人與趨勢，而非盲目從眾。",
-      "休息生息：懂得在適當時機收斂放鬆。"
-    ]
-  },
-  {
-    "gua_number": 18,
-    "gua_name": "蠱",
-    "full_name": "山風蠱",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風"
-    },
-    "gua_ci": {
-      "original": "蠱：元亨，利涉大川。先甲三日，後甲三日。",
-      "explanation": {
-        "overall": "事有壞爛，整頓革新。面對積弊必須果斷改革，事前事後皆需縝密思考。",
-        "keywords": [
-          {
-            "term": "蠱",
-            "meaning": "壞亂、腐敗、積弊。"
-          },
-          {
-            "term": "先甲三日，後甲三日",
-            "meaning": "改革前要周密調查（辛壬癸），改革後要鞏固成果（乙丙丁）。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：蠱，剛上而柔下，巽而止，蠱。蠱，元亨，而天下治也。利涉大川，往有事也。先甲三日，後甲三日，終則有始，天行也。",
-      "explanation": {
-        "structure_analysis": "內部停滯導致腐敗，但若能徹底除舊佈新，反而能化亂為治，大獲亨通。",
-        "outcomes": {
-          "outcome_1": "勇敢清理積弊，重整秩序。",
-          "outcome_2": "舊階段結束，帶來嶄新的開始。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山下有風，蠱；君子以振民育德。",
-      "explanation": {
-        "image": "山下風吹不散，空氣停滯致使物品腐爛，象徵「蠱」。",
-        "inspiration": "君子應當振奮民心、培養道德，杜絕內部腐化。"
-      }
-    },
-    "core_takeaways": [
-      "直面問題：發現系統漏洞或問題，切忌掩耳盜鈴。",
-      "周密計畫：改革需有預備方案與執行後的持續追蹤。",
-      "除舊布新：化危機為轉機，建立新制度。"
-    ]
-  },
-  {
-    "gua_number": 19,
-    "gua_name": "臨",
-    "full_name": "地澤臨",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "臨：元亨利貞。至於八月有凶。",
-      "explanation": {
-        "overall": "親臨督導，勢頭盛大。陽氣漸長，好運臨門，但需防範盛極而衰。",
-        "keywords": [
-          {
-            "term": "臨",
-            "meaning": "居高臨下、親自參與、運勢興旺。"
-          },
-          {
-            "term": "八月有凶",
-            "meaning": "陽退陰長之時（盛極而衰），需未雨綢繆。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：臨，剛浸而長。說而順，剛中而應，大亨以正，天之道也。至於八月有凶，消不久也。",
-      "explanation": {
-        "structure_analysis": "陽氣逐漸浸潤生長，態度和悅而行為順應；正道光明，但事物發展必有衰退週期。",
-        "outcomes": {
-          "outcome_1": "實力與勢力正在不斷壯大。",
-          "outcome_2": "警惕好運過去後的下行期。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上有地，臨；君子以教思無窮，容保民無疆。",
-      "explanation": {
-        "image": "大地包容水澤，親近萬物，象徵「臨」。",
-        "inspiration": "君子應當以無窮的熱忱教導他人，以無邊的胸懷包容保護大眾。"
-      }
-    },
-    "core_takeaways": [
-      "親力親為：積極參與現場，展現領導力與包容心。",
-      "把握旺運：在事業上升期全力以赴推進目標。",
-      "居安思危：好時機不會永遠持續，需防範衰退期。"
-    ]
-  },
-  {
-    "gua_number": 20,
-    "gua_name": "觀",
-    "full_name": "風地觀",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "觀：盥而不薦，有孚顒若。",
-      "explanation": {
-        "overall": "觀察體察，樹立榜樣。誠心誠意展示道德範式，使人心悅誠服。",
-        "keywords": [
-          {
-            "term": "觀",
-            "meaning": "觀察、觀摩、展示榜樣。"
-          },
-          {
-            "term": "盥而不薦",
-            "meaning": "如祭祀前洗手般莊嚴誠敬，不需過多繁文縟節即能感動人。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大觀在上，順而巽，中正以觀天下。觀，盥而不薦，有孚顒若，下觀而化也。觀天之神道，而四時不忒，聖人以神道設教，而天下服矣。",
-      "explanation": {
-        "structure_analysis": "九五居高位展現尊嚴與誠信，下者觀察而受到感化；順應自然規律以教化天下。",
-        "outcomes": {
-          "outcome_1": "以身作則，用內在德行感化他人。",
-          "outcome_2": "展現誠信與前瞻視野，贏得尊重。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：風行地上，觀；先王以省方觀民設教。",
-      "explanation": {
-        "image": "風吹拂在大地之上，無所不至，象徵「觀」。",
-        "inspiration": "君子應當巡視四方，體察民情風俗，並據此制定合適的教育與規範。"
-      }
-    },
-    "core_takeaways": [
-      "冷靜觀察：多看少動，全盤掌握局勢再作決策。",
-      "以身作則：用行動而非言語去影響身邊的人。",
-      "體察民意：深入基層瞭解真實需求與問題。"
-    ]
-  },
-  {
-    "gua_number": 21,
-    "gua_name": "噬嗑",
-    "full_name": "火雷噬嗑",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "噬嗑：亨，利用獄。",
-      "explanation": {
-        "overall": "咬碎障礙，貫通果斷。適合排除梗阻、實施刑法或清除不正之風。",
-        "keywords": [
-          {
-            "term": "噬嗑",
-            "meaning": "咬合、消除障礙、懲處過錯。"
-          },
-          {
-            "term": "利用獄",
-            "meaning": "利於申明法紀、處理訴訟與糾紛。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：頤中有物，曰噬嗑。噬嗑而亨，剛柔分，動而明，雷電合而章。順以動，預……利用獄，動而明也。",
-      "explanation": {
-        "structure_analysis": "口中有物擋住，咬碎才能合攏；行動果斷且頭腦明察（雷電交加），故能排解障礙。",
-        "outcomes": {
-          "outcome_1": "明察秋毫且執行力強。",
-          "outcome_2": "賞罰分明，建立清晰制度。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷電，噬嗑；先王以明罰勅法。",
-      "explanation": {
-        "image": "雷電交加，威嚴而光明，象徵「噬嗑」。",
-        "inspiration": "君子應當明察法律賞罰，整飭法紀，清除壞人壞事。"
-      }
-    },
-    "core_takeaways": [
-      "排除障礙：遇到阻礙要勇於面對並果斷切除。",
-      "賞罰分明：建立明確規矩，執法公正嚴明。",
-      "雷厲風行：行動要果斷，決策要明智。"
-    ]
-  },
-  {
-    "gua_number": 22,
-    "gua_name": "賁",
-    "full_name": "山火賁",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "賁：亨。小利有攸往。",
-      "explanation": {
-        "overall": "文飾修飾，禮樂包裝。適度包裝有助於事務小有進展，但不可過度。",
-        "keywords": [
-          {
-            "term": "賁",
-            "meaning": "飾也，文飾、裝飾、禮儀。"
-          },
-          {
-            "term": "小利有攸往",
-            "meaning": "適合小規模推進或處理文化、禮儀相關事務。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：賁，亨；柔來而文剛，故亨。分剛上而文柔，故小利有攸往。天文也；文明以止，人文也。觀乎天文，以察時變；觀乎人文，以化成天下。",
-      "explanation": {
-        "structure_analysis": "剛柔交錯互相修飾；明察且適可而止（文明以止），這就是人文教化的本質。",
-        "outcomes": {
-          "outcome_1": "用文化、禮貌與美德塑造良好氛圍。",
-          "outcome_2": "保持內部實質與外部包裝的和諧。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山下有火，賁；君子以明庶政，無敢折獄。",
-      "explanation": {
-        "image": "山下有火光照耀，增添山之光彩，象徵「賁」。",
-        "inspiration": "君子應當明察各項政務，修飾禮儀，但不可僅憑外表包裝來判決重罪。"
-      }
-    },
-    "core_takeaways": [
-      "適度修飾：適當的包裝與禮儀能讓溝通更順暢。",
-      "重質不重文：外表裝飾不能替代內在實力與真相。",
-      "文化教化：以軟實力與美德影響他人。"
-    ]
-  },
-  {
-    "gua_number": 23,
-    "gua_name": "剝",
-    "full_name": "山地剝",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "剝：不利有攸往。",
-      "explanation": {
-        "overall": "剝落侵蝕，基礎動搖。陰盛陽衰之局，不宜主動進攻，應固守防禦。",
-        "keywords": [
-          {
-            "term": "剝",
-            "meaning": "剝落、侵蝕、削弱。"
-          },
-          {
-            "term": "不利有攸往",
-            "meaning": "不宜有所作為或盲目擴張。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：剝，剝也，柔變剛也。不利有攸往，小人長也。順而止之，觀象也。君子尚消息盈虛，天行也。",
-      "explanation": {
-        "structure_analysis": "陰爻不斷向上侵蝕陽爻，小人勢力抬頭；應順應局勢並適時停止行動。",
-        "outcomes": {
-          "outcome_1": "順應勢頭並停止冒險。",
-          "outcome_2": "理解萬物盛衰循環的客觀規律。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山附於地，剝；上以厚下，安宅。",
-      "explanation": {
-        "image": "高山侵蝕破壞而附於大地，象徵「剝」。",
-        "inspiration": "統治者或管理者應當厚待下屬與基層，才能鞏固自身的根基。"
-      }
-    },
-    "core_takeaways": [
-      "厚植根基：形勢不利時，保護基層與根本是第一要務。",
-      "隱忍自保：防範小人背後侵蝕，切勿冒進。",
-      "順應循環：接受低谷期，保存實力以待復甦。"
-    ]
-  },
-  {
-    "gua_number": 24,
-    "gua_name": "復",
-    "full_name": "地雷復",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "復：亨。出入無疾，朋來無咎。反復其道，七日來復，利有攸往。",
-      "explanation": {
-        "overall": "剝極必復，一陽復始。萬物復甦，轉機出現，宜循序漸進重新出發。",
-        "keywords": [
-          {
-            "term": "復",
-            "meaning": "回復、復甦、重頭開始。"
-          },
-          {
-            "term": "七日來復",
-            "meaning": "規律性的週期循環，生機重新萌發。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：復亨，剛反也。動而以順行，是以出入無疾，朋來無咎。反復其道，七日來復，天行也。利有攸往，剛長也。復其見天地之心乎！",
-      "explanation": {
-        "structure_analysis": "陽氣重新從最下方萌生，行動順應自然規律；微小的正向力量正在成長。",
-        "outcomes": {
-          "outcome_1": "正向能量開始集聚升溫。",
-          "outcome_2": "從萬物復甦中體會生生不息的客觀法則。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷在地中，復；先王以至日閉關，商旅不行，后不省方。",
-      "explanation": {
-        "image": "冬至之日雷藏在地中，萌發微弱生機，象徵「復」。",
-        "inspiration": "君子應當在剛萌芽之際靜養休養，給予新力量充分生長的時間。"
-      }
-    },
-    "core_takeaways": [
-      "珍惜萌芽：保護剛起步的新項目或微小轉機。",
-      "循序漸進：復甦階段不可過度操之過急，宜靜養生息。",
-      "重拾初心：回歸基本面，修正方向重新出發。"
-    ]
-  },
-  {
-    "gua_number": 25,
-    "gua_name": "無妄",
-    "full_name": "天雷無妄",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "無妄：元亨利貞。其匪正有眚，不利有攸往。",
-      "explanation": {
-        "overall": "真實無妄，順乎自然。恪守正道、不存妄想則大吉；若有不實動機則招致災禍。",
-        "keywords": [
-          {
-            "term": "無妄",
-            "meaning": "不虛妄、真誠、順應自然規律。"
-          },
-          {
-            "term": "匪正有眚",
-            "meaning": "動機不正或心存僥倖，必有災禍。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：無妄，剛自外來，而為內主。動而健，剛中而應，大亨以正，天之命也。其匪正有眚，不利有攸往，無妄之往，何之矣？天命不佑，行矣哉？",
-      "explanation": {
-        "structure_analysis": "剛健的力量為內部主導，行動強健且符合正道；違背真誠與自然天命者不會得到保佑。",
-        "outcomes": {
-          "outcome_1": "腳踏實地者獲得天佑。",
-          "outcome_2": "心存僥倖必將遭遇意外挫折。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天下雷行，物與無妄；先王以茂對時，育萬物。",
-      "explanation": {
-        "image": "天雷隆隆響徹天下，萬物順應自然規律生長，象徵「無妄」。",
-        "inspiration": "君子應當順應時節，養育萬物，不加人為妄為。"
-      }
-    },
-    "core_takeaways": [
-      "腳踏實地：摒棄投機取巧與不切實際的幻想。",
-      "保持真誠：以誠信待人接物，遵從客觀規律。",
-      "避免妄動：缺乏正當理由時，切勿盲目採取行動。"
-    ]
-  },
-  {
-    "gua_number": 26,
-    "gua_name": "大畜",
-    "full_name": "山天大畜",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "大畜：利貞，不家食吉，利涉大川。",
-      "explanation": {
-        "overall": "大為積蓄、養育與阻止。胸懷大志，廣納賢才與德行，不局限於家中求食，宜積極出外發展。",
-        "keywords": [
-          {
-            "term": "利貞",
-            "meaning": "堅守正道有利。"
-          },
-          {
-            "term": "不家食吉",
-            "meaning": "不單在自家吃飯，宜服務社會、食祿於朝或廣納賢才，吉利。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "利於克服險阻，冒險前行或經營重大事業。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大畜，剛健篤實輝光，日新其德，剛上而尚賢。能止健，大正也。不家食吉，養賢也。利涉大川，應乎天也。",
-      "explanation": {
-        "structure_analysis": "下乾健、上艮止，內部剛健實質且具輝光，能止健而不妄動；剛爻在上，尊尚賢能。",
-        "outcomes": {
-          "outcome_1": "不家食吉，指養育賢能之人。",
-          "outcome_2": "利涉大川，順應天道規律而行。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天在山中，大畜；君子以多識前言往行，以畜其德。",
-      "explanation": {
-        "image": "天在山中，象徵極大的包容與積蓄。",
-        "inspiration": "君子應多記誦前人的言論與行跡，藉此積蓄自己的德行與學識。"
-      }
-    },
-    "core_takeaways": [
-      "充實自我：重視德行與學識的日新月異。",
-      "尊尚賢能：廣納人材，重視賢達。",
-      "蓄勢待發：具備堅實基礎後，敢於承擔重任與遠行。"
-    ]
-  },
-  {
-    "gua_number": 27,
-    "gua_name": "頤",
-    "full_name": "山雷頤",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "頤：貞吉。觀頤，自求口實。",
-      "explanation": {
-        "overall": "頤為養育、飲食與頤養。觀察養育之道，並以正當途徑獲取生活與精神所需。",
-        "keywords": [
-          {
-            "term": "貞吉",
-            "meaning": "堅守正道則獲吉。"
-          },
-          {
-            "term": "觀頤",
-            "meaning": "觀察養育他人與養育自己的方式與對象。"
-          },
-          {
-            "term": "自求口實",
-            "meaning": "依靠自己的努力來尋求衣食與養生之道。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：頤，貞吉，養正則吉也。觀頤，觀其所養也；自求口實，觀其自養也。天地養萬物，聖人養賢以及萬民，頤之時大矣哉！",
-      "explanation": {
-        "structure_analysis": "上止下動，如嘴唇嚼食。養育必須遵循正道才能獲得吉利。",
-        "outcomes": {
-          "outcome_1": "養正則吉，心念與飲食修養皆需純正。",
-          "outcome_2": "天地聖人皆重養育，順應頤養的時勢意義重大。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山下有雷，頤；君子以慎言語，節飲食。",
-      "explanation": {
-        "image": "山下有雷動，象徵咀嚼與頤養。",
-        "inspiration": "君子應謹慎說話以養德，節制飲食以養體。"
-      }
-    },
-    "core_takeaways": [
-      "慎言節食：修身養性，重視病從口入、禍從口出。",
-      "自食其力：靠正當方式養活自己與家人。",
-      "養正持純：不論自養或養人，都要正當純真。"
-    ]
-  },
-  {
-    "gua_number": 28,
-    "gua_name": "大過",
-    "full_name": "澤風大過",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "大過：棟撓，利有攸往，亨。",
-      "explanation": {
-        "overall": "大過為重大過度或重擔。棟樑彎曲，壓力極大，但只要具備非常之才，積極採取行動，依然能亨通。",
-        "keywords": [
-          {
-            "term": "棟撓",
-            "meaning": "房屋棟樑彎曲，象徵承受過度負擔與危機。"
-          },
-          {
-            "term": "利有攸往",
-            "meaning": "利於有所前往、積極轉變或採取行動。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大過，大者過也。棟撓，本末弱也。剛過而中，巽而說行，利有攸往，乃亨。大過之時大矣哉！",
-      "explanation": {
-        "structure_analysis": "陽爻過多居中，初六與上六陰爻在首尾（本末弱）；雖然負擔極重，但陽剛得中，且能謙遜悅動，故能化險為夷。",
-        "outcomes": {
-          "outcome_1": "剛強過度但得中道，具備非常時期的應變力。",
-          "outcome_2": "勇於突破現狀，有利於往前發展。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤滅木，大過；君子以獨立不懼，遁世無悶。",
-      "explanation": {
-        "image": "澤水淹沒樹木，象徵非常之景與極大危機。",
-        "inspiration": "君子遇到非常時期應獨立不懼，即使隱退避世也不感到煩悶。"
-      }
-    },
-    "core_takeaways": [
-      "承擔重任：在非常時期要展現非凡勇氣與責任感。",
-      "獨立不懼：面對危機保持定力，不隨波逐流。",
-      "彈性應變：剛柔相濟，切忌硬碰硬導致折斷。"
-    ]
-  },
-  {
-    "gua_number": 29,
-    "gua_name": "坎",
-    "full_name": "坎為水",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "gua_ci": {
-      "original": "習坎：有孚，維心亨，行有尚。",
-      "explanation": {
-        "overall": "習坎為重重險陷。面對接踵而至的困難，需保持心中誠信與信念，堅定前行將受到尊崇。",
-        "keywords": [
-          {
-            "term": "習坎",
-            "meaning": "重重複複的陷阱或險境。"
-          },
-          {
-            "term": "有孚",
-            "meaning": "心中擁有誠信與明確信念。"
-          },
-          {
-            "term": "維心亨",
-            "meaning": "只要內心通達堅定，就能化解危機。"
-          },
-          {
-            "term": "行有尚",
-            "meaning": "勇往直前會得到推崇與肯定。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：習坎，重險也。水流而不盈，行險而不失其信。維心亨，乃以剛中也。行有尚，往有功也。天險不可升也，地險山川丘陵也，王公設險以守其國，坎時用大矣哉！",
-      "explanation": {
-        "structure_analysis": "上下皆坎，險陷重重。水流源源不絕且不失其信，陽剛居中代表內心剛健純正。",
-        "outcomes": {
-          "outcome_1": "身處險境依然保持誠信不變。",
-          "outcome_2": "勇敢前往必能克服險阻、建立功業。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：水洙至，習坎；君子以常德行，習教事。",
-      "explanation": {
-        "image": "水流源源不絕、接連而至，象徵習坎。",
-        "inspiration": "君子應保持恆常的德行，熟習並實踐政教事務。"
-      }
-    },
-    "core_takeaways": [
-      "堅守信念：越是身處逆境，越要維持誠信與內心光明。",
-      "迎難而上：面對重重考驗，唯有堅持不懈才能穿過險境。",
-      "習以為常：將困難視為磨練，不斷修養道德技能。"
-    ]
-  },
-  {
-    "gua_number": 30,
-    "gua_name": "離",
-    "full_name": "離為火",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "離：利貞，亨。畜牝牛，吉。",
-      "explanation": {
-        "overall": "離為附著、光明與火。光明需要依附於正道，發揮溫和順從（如母牛）的精神則吉。",
-        "keywords": [
-          {
-            "term": "利貞",
-            "meaning": "利於堅守純正正道。"
-          },
-          {
-            "term": "畜牝牛，吉",
-            "meaning": "養育溫順的母牛象徵柔順持正，可獲吉利。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：離，麗也。日月麗乎天，百穀草木麗乎土，重明以麗乎正，乃化成天下。柔麗乎中正，故亨；是以畜牝牛吉也。",
-      "explanation": {
-        "structure_analysis": "「麗」即附著與光明。日月依附於天，草木依附於地，光明依附於中正，便能教化天下。",
-        "outcomes": {
-          "outcome_1": "以中正光明之德教化天下。",
-          "outcome_2": "保持柔順溫和的精神能帶來順遂。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：明兩作，離；大人以繼明照於四方。",
-      "explanation": {
-        "image": "光明接連興起，象徵離卦。",
-        "inspiration": "大人應不斷延續光明之德，照亮四面八方。"
-      }
-    },
-    "core_takeaways": [
-      "依附正道：依附正確的平台與觀念，才能發揮潛能。",
-      "柔順謙和：學習母牛般溫順包容的精神。",
-      "發揚光明：傳播智慧與正能量，照亮他人。"
-    ]
-  },
-  {
-    "gua_number": 31,
-    "gua_name": "咸",
-    "full_name": "澤山咸",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "咸：亨，利貞，取女吉。",
-      "explanation": {
-        "overall": "咸為感應、交感與情感交流。男女互有感應，以真誠與正道相交，娶妻結婚大吉。",
-        "keywords": [
-          {
-            "term": "咸",
-            "meaning": "感應，無心之感。"
-          },
-          {
-            "term": "取女吉",
-            "meaning": "迎娶女子大吉，象徵感情與人際關係的和諧建立。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：咸，感也。柔上而剛下，二氣感應以相與，止而說，男下女，是以亨利貞，取女吉也。天地感而萬物化生，聖人感人心而天下和平。觀其所感，而天地萬物之情可見矣！",
-      "explanation": {
-        "structure_analysis": "下山止、上澤悅，山澤通氣；少男屈居少女之下，代表謙遜求交，故感應自然通暢。",
-        "outcomes": {
-          "outcome_1": "天地感應化生萬物，感應順暢帶來生機。",
-          "outcome_2": "真誠感應人心，促進和平和諧。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山上有澤，咸；君子以虛受人。",
-      "explanation": {
-        "image": "山上有沼澤，山虛受水，象徵互相感應。",
-        "inspiration": "君子應保持虛懷若谷的心態，去接受與包容他人。"
-      }
-    },
-    "core_takeaways": [
-      "虛懷若谷：保持謙虛開放，才能與人產生良性感應。",
-      "真誠互動：以正道與真誠待人，感情與合作自然順遂。",
-      "同理感應：理解他人需求，達到和諧共贏。"
-    ]
-  },
-  {
-    "gua_number": 32,
-    "gua_name": "恆",
-    "full_name": "雷風恆",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "恆：亨，無咎，利貞，利有攸往。",
-      "explanation": {
-        "overall": "恆為恆久、持之以恆。保持長久不變的正德，則能無咎且通達，利於長遠發展。",
-        "keywords": [
-          {
-            "term": "無咎",
-            "meaning": "沒有災禍過錯。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "利於堅守恆常的正道。"
-          },
-          {
-            "term": "利有攸往",
-            "meaning": "利於長遠推進與積極發展。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：恆，久也。剛上而柔下，雷風相與，巽而動，剛柔皆應，恆。恆亨無咎利貞，久於其道也。天地之道，恆久而不已也。利有攸往，終則有始也。",
-      "explanation": {
-        "structure_analysis": "雷動風散相輔相成，下巽順、上震動，動靜有常，長久遵循正道。",
-        "outcomes": {
-          "outcome_1": "長久堅持於正確的道路。",
-          "outcome_2": "終點即是新的起點，循環往復，生生不息。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷風，恆；君子以立不易方。",
-      "explanation": {
-        "image": "雷與風互相呼應，長久交作，象徵恆卦。",
-        "inspiration": "君子應立身定持，不輕易改變正確的方向與原則。"
-      }
-    },
-    "core_takeaways": [
-      "持之以恆：認定正確的方向就要堅持到底。",
-      "立不易方：原則與操守不可因外界誘惑而輕易動搖。",
-      "動靜有常：在變動中保持內心的穩定與規律。"
-    ]
-  },
-  {
-    "gua_number": 33,
-    "gua_name": "遯",
-    "full_name": "天山遯",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "遯：亨，小利貞。",
-      "explanation": {
-        "overall": "遯為退避、隱退。陰氣漸長，君子適時退避以保存實力，退避得當亦能亨通。",
-        "keywords": [
-          {
-            "term": "遯",
-            "meaning": "退避、隱退。"
-          },
-          {
-            "term": "小利貞",
-            "meaning": "在小事上堅守正道，大局則宜退不宜強進。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：遯亨，遯而亨也。剛當位而應，與時行也。小利貞，浸而長也。遯之時義大矣哉！",
-      "explanation": {
-        "structure_analysis": "下二陰爻逐漸向上侵蔓（陰長陽消），君子順應時勢主動退避，故能保持亨通。",
-        "outcomes": {
-          "outcome_1": "順應時勢而行動，不與小人強爭。",
-          "outcome_2": "以退為進，保存實力。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天下有山，遯；君子以遠小人，不惡而嚴。",
-      "explanation": {
-        "image": "天下有山，山高天遠，象徵退避遠離。",
-        "inspiration": "君子應疏遠小人，不需要心懷厭惡，只需保持嚴肅不苟的距離。"
-      }
-    },
-    "core_takeaways": [
-      "明哲保身：形勢不利時主動退讓，非懦弱而是智慧。",
-      "遠離小人：保持安全距離，不惡言相向但嚴守分寸。",
-      "順應時勢：審時度勢，等待時機反彈。"
-    ]
-  },
-  {
-    "gua_number": 34,
-    "gua_name": "大壯",
-    "full_name": "雷天大壯",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "大壯：利貞。",
-      "explanation": {
-        "overall": "大壯為強盛、壯大。陽氣強盛，實力雄厚，但極易衝動，必須堅守正道與禮法。",
-        "keywords": [
-          {
-            "term": "大壯",
-            "meaning": "大為盛大，陽爻四盛於下。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "必須堅守正道，不可仗勢欺人或魯莽行事。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：大壯，大者壯也。剛以動，故壯。大壯利貞，大者正也。正大而天地之情可見矣！",
-      "explanation": {
-        "structure_analysis": "下乾健、上震動，剛健而行動，力量極強。「大者正也」，唯有正當的強盛才是真正的壯大。",
-        "outcomes": {
-          "outcome_1": "盛大必須建立於純正基礎之上。",
-          "outcome_2": "正大光明，彰顯天地之至情。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天 presented在山上/雷在天上，大壯；君子以非禮弗履。",
-      "explanation": {
-        "image": "雷在天上響亮聲威，象徵強盛壯大。",
-        "inspiration": "君子實力強盛時，更要以禮約束自己，不合乎禮的事絕對不做。"
-      }
-    },
-    "core_takeaways": [
-      "盛而能戒：實力強大時切忌得意忘形、仗勢凌人。",
-      "克己復禮：用規範與正道來約束膨脹的力量。",
-      "正大光明：行事正派，力量方能長久。"
-    ]
-  },
-  {
-    "gua_number": 35,
-    "gua_name": "晉",
-    "full_name": "火地晉",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "晉：康侯用錫馬蕃庶，晝日三接。",
-      "explanation": {
-        "overall": "晉為前進、升晉與光明。如太陽升起於大地之上，賢能之士受到君王重用，給予豐厚賞賜。",
-        "keywords": [
-          {
-            "term": "康侯",
-            "meaning": "使國家安康的功臣侯爵。"
-          },
-          {
-            "term": "錫馬蕃庶",
-            "meaning": "賜予眾多良馬與賞賜。"
-          },
-          {
-            "term": "晝日三接",
-            "meaning": "一天之內多次接見，極受重用。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：晉，進也。明出地上，順而麗乎大明，柔進而上行。是以康侯用錫馬蕃庶，晝日三接也。",
-      "explanation": {
-        "structure_analysis": "下坤順、上離明，太陽自地面升起。柔爻向上推進，順應光明，獲致大吉昌盛。",
-        "outcomes": {
-          "outcome_1": "光明展露，前途無量。",
-          "outcome_2": "循序漸進，獲得上級賞識。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：明出地上，晉；君子以自昭明德。",
-      "explanation": {
-        "image": "太陽升起於大地之上，普照萬物，象徵晉升。",
-        "inspiration": "君子應當自己彰顯光明的德行，發揮才能與智慧。"
-      }
-    },
-    "core_takeaways": [
-      "展現才能：積極向上發揮優勢，爭取賞識。",
-      "自昭明德：不斷提升自我品德與修養。",
-      "順勢而升：結合順從與智慧，平穩步步高升。"
-    ]
-  },
-  {
-    "gua_number": 36,
-    "gua_name": "明夷",
-    "full_name": "地火明夷",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "明夷：利艱貞。",
-      "explanation": {
-        "overall": "明夷為光明受損、黑暗降臨。在艱難與困境中，利於堅守正道，韜光養晦以求自保。",
-        "keywords": [
-          {
-            "term": "明夷",
-            "meaning": "光明被傷害或沉入地下。"
-          },
-          {
-            "term": "利艱貞",
-            "meaning": "在艱難困苦中堅守正道，保持內心光明。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：明入地中，明夷。內文明而外柔順，以蒙大難，文王以之。利艱貞，晦其明也。內難而能正其志，箕子以之。",
-      "explanation": {
-        "structure_analysis": "光明（離）進入大地（坤）之下。內心聰明睿智，外表謙遜柔順，以此避開大難。",
-        "outcomes": {
-          "outcome_1": "隱藏自己的光芒與鋒芒（韜光養晦）。",
-          "outcome_2": "即便身處黑暗險境，依然內心正固。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：明入地中，明夷；君子以蒞眾，用晦而明。",
-      "explanation": {
-        "image": "太陽落入地底，象徵黑暗時代。",
-        "inspiration": "君子治理大眾時，外表看似含糊包容，內心卻洞若觀火（大智若愚）。"
-      }
-    },
-    "core_takeaways": [
-      "韜光養晦：局勢黑暗時不逞強，適度隱藏鋒芒。",
-      "堅守初心：環境再惡劣，內心信念絕不妥協。",
-      "大智若愚：外展柔順、內持明察，冷靜渡過難關。"
-    ]
-  },
-  {
-    "gua_number": 37,
-    "gua_name": "家人",
-    "full_name": "風火家人",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "家人：利女貞。",
-      "explanation": {
-        "overall": "家人為家庭、家道。重視家庭倫理與內部管理，利於女性堅守正道，齊家乃能治國。",
-        "keywords": [
-          {
-            "term": "利女貞",
-            "meaning": "利於婦女持守正道，象徵內政與基礎管理穩固。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：家人，女正位乎內，男正位乎外，男女正，天地之大義也。家人有嚴君焉，父母之謂也。父父，子子，兄兄，弟弟，夫夫，婦婦，而家道正；正家而天下定矣。",
-      "explanation": {
-        "structure_analysis": "下離明、上巽順，火生風起。男女各安其位，父母盡責，各司其職，則家道正、天下定。",
-        "outcomes": {
-          "outcome_1": "家庭內部倫理規範確立。",
-          "outcome_2": "基礎穩固則整體事業穩定。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：風自火出，家人；君子以言有物，而行有恒。",
-      "explanation": {
-        "image": "風從火中生出，象徵自內而外、由家及外。",
-        "inspiration": "君子說話要有實質內容，行為要有恆心規律，立好表率。"
-      }
-    },
-    "core_takeaways": [
-      "各司其職：團隊或家庭中成員各安其位、恪盡職守。",
-      "修身齊家：先管理好內部基礎，再向外擴張發展。",
-      "言行有恆：以身作則，建立清晰規範與秩序。"
-    ]
-  },
-  {
-    "gua_number": 38,
-    "gua_name": "睽",
-    "full_name": "火澤睽",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "睽：小事吉。",
-      "explanation": {
-        "overall": "睽為背離、矛盾與異同。火向上炎，澤水向下流，志趣不同。此時不宜做大事，僅小事吉利。",
-        "keywords": [
-          {
-            "term": "睽",
-            "meaning": "背離、分歧、不和睦。"
-          },
-          {
-            "term": "小事吉",
-            "meaning": "在小事上可尋求妥協共識，不宜推行重大改革。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：睽，火動而上，澤動而下，二女同居，其志不同行。說而麗乎明，柔進而上行，得中而應乎剛，是以小事吉。天地睽而其事同也，男女睽而其志通也，萬物睽而其事類也。睽之時用大矣哉！",
-      "explanation": {
-        "structure_analysis": "火上澤下，性質相反。但兌悅附於離明，雖有分歧異同，若能求同存異，仍有其價值。",
-        "outcomes": {
-          "outcome_1": "在分歧中尋求共通點。",
-          "outcome_2": "處理小規模事務依然能獲吉。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：上火下澤，睽；君子以同而異。",
-      "explanation": {
-        "image": "火在上、澤在下，兩者背道而馳，象徵睽卦。",
-        "inspiration": "君子在大原則上求同，在具體細節與個性上保持包容與差異（和而不同）。"
-      }
-    },
-    "core_takeaways": [
-      "和而不同：尊重差異，包容不同意見。",
-      "求同存異：化解分歧，尋找最大公約數。",
-      "量力而行：面對嚴重分歧時，暫緩重大計畫，從小事著手。"
-    ]
-  },
-  {
-    "gua_number": 39,
-    "gua_name": "蹇",
-    "full_name": "水山蹇",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "蹇：利西南，不利東北；利見大人，貞吉。",
-      "explanation": {
-        "overall": "蹇為艱難、停滯不前。前有大水險陷，後有高山阻擋。此時宜往平坦處（西南）走，尋求貴人指引。",
-        "keywords": [
-          {
-            "term": "蹇",
-            "meaning": "跛足、艱難跛行。"
-          },
-          {
-            "term": "利西南，不利東北",
-            "meaning": "西南平易利於退守通達，東北山險利於避開。"
-          },
-          {
-            "term": "利見大人",
-            "meaning": "利於尋求賢達或權貴幫忙化解危機。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：蹇，難也，險在前也。見險而能止，知矣哉！蹇利西南，往得中也；不利東北，其道窮也。利見大人，往有功也。當位貞吉，以正邦也。蹇之時用大矣哉！",
-      "explanation": {
-        "structure_analysis": "前有坎險、後有艮止。看見危險能夠適時停止，是明智表現。尋求大人協助可建功。",
-        "outcomes": {
-          "outcome_1": "見險即止，不冒然蠻幹。",
-          "outcome_2": "拜見大人指引能克服險阻。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山上有水，蹇；君子以反身修德。",
-      "explanation": {
-        "image": "高山上有積水險地，行走極難，象徵蹇卦。",
-        "inspiration": "君子遇到困境時，應當反省自我、修養德行，從內部尋求突破。"
-      }
-    },
-    "core_takeaways": [
-      "知止避險：前有危險時切勿硬闖，適時停下思考。",
-      "反躬自省：遇到挫折多從自身尋找原因與改進點。",
-      "尋求援助：積極向有經驗的貴人或專家請教。"
-    ]
-  },
-  {
-    "gua_number": 40,
-    "gua_name": "解",
-    "full_name": "雷水解",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "gua_ci": {
-      "original": "解：利西南，無所往，其來復吉。有攸往，夙吉。",
-      "explanation": {
-        "overall": "解為解開、緩解與解除困境。險難消除，宜休養生息；若有未竟之事，宜快速行動處理。",
-        "keywords": [
-          {
-            "term": "解",
-            "meaning": "解除、化解、紓解。"
-          },
-          {
-            "term": "無所往，其來復吉",
-            "meaning": "如果沒有特定目標，返回原地休養生息最為吉利。"
-          },
-          {
-            "term": "有攸往，夙吉",
-            "meaning": "若有必須處理的事情，及早（夙）行動大吉。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：解，險以動，動而免乎險，解。解利西南，往得眾也。其來復吉，乃得中也。有攸往夙吉，往有功也。天地解而雷雨作，雷雨作而百果草木皆甲拆，解之時大矣哉！",
-      "explanation": {
-        "structure_analysis": "下坎險、上震動，藉由行動脫離險境。如雷雨交加解除悶熱，萬物萌芽生長。",
-        "outcomes": {
-          "outcome_1": "採取行動脫離危險。",
-          "outcome_2": "及早解決殘留問題，獲致成功。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷雨作，解；君子以赦過宥罪。",
-      "explanation": {
-        "image": "春雷轟鳴、降下甘霖，解除生機壓抑，象徵解卦。",
-        "inspiration": "君子應當學習天地解凍之意，寬恕他人的過錯，赦免罪過。"
-      }
-    },
-    "core_takeaways": [
-      "把握時機：危機解除後，殘留問題要迅速雷厲風行地解決。",
-      "休養生息：無大事時安心修養，不折騰。",
-      "寬宏大量：學會原諒與放下，解開人心與人際糾葛。"
-    ]
-  },
-  {
-    "gua_number": 41,
-    "gua_name": "損",
-    "full_name": "山澤損",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "損：有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享。",
-      "explanation": {
-        "overall": "損為減損、損下益上。減損過度的欲望或資源以成就長遠。只要內心誠信，即便祭品簡單（二簋）也能獲大吉。",
-        "keywords": [
-          {
-            "term": "損",
-            "meaning": "減損、克制。"
-          },
-          {
-            "term": "有孚，元吉",
-            "meaning": "保持內心誠信，大吉昌順。"
-          },
-          {
-            "term": "二簋可用享",
-            "meaning": "兩盤簡單食物亦可祭祀，重在誠意而非形式繁文縟節。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：損，損下益上，其道上行。損而有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享，二簋應有時。損剛益柔有時，損益盈虛，與時偕行。",
-      "explanation": {
-        "structure_analysis": "減損下卦（陽爻）增益上卦。減損欲望、奉獻誠心，損與益皆需順應時勢與時機。",
-        "outcomes": {
-          "outcome_1": "損益變化要與時勢同步前進。",
-          "outcome_2": "誠信是減損與奉獻的核心。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山下有澤，損；君子以懲忿窒慾。",
-      "explanation": {
-        "image": "山下有沼澤，山深澤廣，象徵適度減損。",
-        "inspiration": "君子應克制憤怒（懲忿），堵塞過度的欲望（窒慾）。"
-      }
-    },
-    "core_takeaways": [
-      "克己自律：主動減損負面情緒與過度欲望。",
-      "重質不重量：誠意與實質遠比表面繁文縟節重要。",
-      "靈活損益：根據時勢決定何時該付出、何時該收穫。"
-    ]
-  },
-  {
-    "gua_number": 42,
-    "gua_name": "益",
-    "full_name": "風雷益",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "益：利有攸往，利涉大川。",
-      "explanation": {
-        "overall": "益為增益、損上益下。上級惠及下級，集體受益。此時力量充沛，利於大膽前進與克服險阻。",
-        "keywords": [
-          {
-            "term": "益",
-            "meaning": "增益、助益。"
-          },
-          {
-            "term": "利有攸往",
-            "meaning": "利於積極推進行動與發展。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "利於渡過大河，承擔重大風險事業。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：益，損上益下，民說無疆。自上下下，其道大光。利有攸往，中正有慶。利涉大川，木道乃行。益動而巽，日進無疆。天施地生，其益無方。凡益之道，與時偕行。",
-      "explanation": {
-        "structure_analysis": "下震動、上巽順，風雷交加助長勢頭。管理者惠澤下屬，民心大悅，事業蓬勃發展。",
-        "outcomes": {
-          "outcome_1": "惠及他人，獲得無限推崇與支持。",
-          "outcome_2": "日日進步，前途不可限量。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：風雷，益；君子以見善則遷，有過則改。",
-      "explanation": {
-        "image": "風與雷互相助長，象徵增益。",
-        "inspiration": "君子看到別人的善行就立即學習跟進（見善則遷），發現自己的過錯就立刻改正（有過則改）。"
-      }
-    },
-    "core_takeaways": [
-      "利他共贏：主動讓利或幫助他人，最終回饋自身。",
-      "勇於改過：看齊優點，果斷修正缺點提升自我。",
-      "乘勝追擊：在充沛與順遂時，勇敢開拓大事業。"
-    ]
-  },
-  {
-    "gua_number": 43,
-    "gua_name": "夬",
-    "full_name": "澤天夬",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "gua_ci": {
-      "original": "夬：揚於王庭，孚號，有厲，告自邑，不利即絨，利有攸往。",
-      "explanation": {
-        "overall": "夬為決斷、決裂。五陽驅決一陰，正義清除邪惡。要在公眾場合公布罪狀，保持警惕，不宜動用武力蠻幹，宜決斷前行。",
-        "keywords": [
-          {
-            "term": "夬",
-            "meaning": "決斷、清除。"
-          },
-          {
-            "term": "揚於王庭",
-            "meaning": "在朝廷或公眾場合公開攤牌宣示。"
-          },
-          {
-            "term": "不利即絨",
-            "meaning": "不宜直接使用武力或暴力硬碰硬。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：夬，決也，剛決柔也。健而說，決而和。揚於王庭，柔乘五剛也。孚號有厲，其危乃光也。告自邑不利即絨，所尚乃窮也。利有攸往，剛長乃終也。",
-      "explanation": {
-        "structure_analysis": "下乾健、上兌悅，力量強大且決斷和諧。正道陽氣即將全面戰勝陰邪。",
-        "outcomes": {
-          "outcome_1": "陽剛決除陰柔，正義戰勝邪惡。",
-          "outcome_2": "決斷時兼顧溝通與策略，不流於暴戾。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上於天，夬；君子以施祿及下，居德則忌。",
-      "explanation": {
-        "image": "澤水上升於天際，積水極高即將決堤，象徵決斷。",
-        "inspiration": "君子應廣施恩祿給下屬，忌諱居功自傲、停滯不前。"
-      }
-    },
-    "core_takeaways": [
-      "果斷處事：當機立斷清除禍患，切忌猶豫不決。",
-      "講究策略：決斷需正當合法，不可流於蠻幹暴力。",
-      "居安思危：勝利前夕更要保持高度警惕。"
-    ]
-  },
-  {
-    "gua_number": 44,
-    "gua_name": "姤",
-    "full_name": "天風姤",
-    "upper_trigram": {
-      "name": "乾",
-      "symbol": "天"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "姤：女壯，勿用取女。",
-      "explanation": {
-        "overall": "姤為相遇、不期而遇。一陰爻在下滋生，勢頭強悍（女壯），此時不宜與其締結婚姻，防範微小不良因素擴大。",
-        "keywords": [
-          {
-            "term": "姤",
-            "meaning": "相遇、邂逅。"
-          },
-          {
-            "term": "女壯",
-            "meaning": "陰柔力量過於強悍或不正。"
-          },
-          {
-            "term": "勿用取女",
-            "meaning": "不宜娶這樣的女子，防範不良誘惑或風險。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：姤，遇也，柔遇剛也。勿用取女，不可與長也。天地相遇，品物咸章也。剛遇中正，天下大行也。姤之時義大矣哉！",
-      "explanation": {
-        "structure_analysis": "一陰始生於五陽之下。相遇雖能激發萬物，但陰氣漸長，若不加防範則無法長久。",
-        "outcomes": {
-          "outcome_1": "不當的結合或風險無法持久發展。",
-          "outcome_2": "正當適時的相遇能繁衍萬物。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：天下有風，姤；后以施命誥四方。",
-      "explanation": {
-        "image": "天下有風吹拂，無所不至，象徵相遇與號令頒布。",
-        "inspiration": "君王或管理者應如風般將命令與教化頒布傳達至四方。"
-      }
-    },
-    "core_takeaways": [
-      "防微杜漸：從小隱患剛出現時就提高警惕。",
-      "慎重選擇：面對不期而遇的誘惑或合作，需冷靜評估。",
-      "廣宣號令：善用相遇的契機傳播理念與指令。"
-    ]
-  },
-  {
-    "gua_number": 45,
-    "gua_name": "萃",
-    "full_name": "澤地萃",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "gua_ci": {
-      "original": "萃：亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。",
-      "explanation": {
-        "overall": "萃為聚集、薈萃。人才與資源匯聚。君王至宗廟祭祀，利於拜見貴人與團隊領袖，付出重代價（大牲）大吉，宜積極有所作為。",
-        "keywords": [
-          {
-            "term": "萃",
-            "meaning": "聚集、會合。"
-          },
-          {
-            "term": "王假有廟",
-            "meaning": "君王來到宗廟，凝聚人心與精神。"
-          },
-          {
-            "term": "用大牲吉",
-            "meaning": "使用豐厚的祭品，象徵願意投入重資本或真誠。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：萃，聚也。順以說，剛中而應，故聚也。王假有廟，致孝享也。利見大人亨，聚以正也。用大牲吉利有攸往，順天命也。觀其所聚，而天地萬物之情可見矣！",
-      "explanation": {
-        "structure_analysis": "下坤順、上兌悅，九五爻剛中相應。人們懷著喜悅與順從聚集在一起，正道凝聚人心。",
-        "outcomes": {
-          "outcome_1": "以正道聚集團結人群。",
-          "outcome_2": "順應天命與大勢採取行動。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上於地，萃；君子以除戎器，戒不虞。",
-      "explanation": {
-        "image": "沼澤匯聚於大地之上，象徵水聚成澤。",
-        "inspiration": "人多聚集之處易生摩擦，君子應修理武器防具，提防意料之外的突發事件（戒不虞）。"
-      }
-    },
-    "core_takeaways": [
-      "凝聚人心：以正道、信念與共同目標匯聚團隊。",
-      "居安思危：人群與資源高度集中時，更需防範突發風險。",
-      "捨得投入：願意投入關鍵資源（大牲），方能成就大事。"
-    ]
-  },
-  {
-    "gua_number": 46,
-    "gua_name": "升",
-    "full_name": "地風升",
-    "upper_trigram": {
-      "name": "坤",
-      "symbol": "地"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "升：元亨，用見大人，勿恤，南征吉。",
-      "explanation": {
-        "overall": "升卦代表上升、成長與積累。順應時勢、積極作為，主動尋求貴人相助，勇敢向前推進會有大吉的成果。",
-        "keywords": [
-          {
-            "term": "元亨",
-            "meaning": "極為亨通。"
-          },
-          {
-            "term": "用見大人，勿恤",
-            "meaning": "利於前往拜見賢達之人或貴人，不必憂慮不安，結果必然良好。"
-          },
-          {
-            "term": "南征吉",
-            "meaning": "向南方前進或積極採取行動是吉利的。象徵走向光明與發展。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：柔以時升，巽而順，剛中而應，是以大亨。用見大人，勿恤；有慶也。南征吉，志行也。",
-      "explanation": {
-        "structure_analysis": "下卦巽為謙遜，上卦坤為順從，能順應時勢上升；九二爻剛中且與上卦相應，內實而外有呼應，故能大亨。",
-        "outcomes": {
-          "outcome_1": "去拜見大人不用憂慮，會帶來值得慶賀的好結果。",
-          "outcome_2": "向南前進大吉，代表內心的志向與抱負得以貫徹執行。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：地中生木，升；君子以順德，積小以高大。",
-      "explanation": {
-        "image": "樹木從大地之中破土而出、不斷向上生長，象徵「升」。",
-        "inspiration": "君子應順應美德，從點滴微小的努力與修養做起，日積月累，最終成就高大宏偉的事業與品德。"
-      }
-    },
-    "core_takeaways": [
-      "循序漸進：積小以高大，穩紮穩打才能持續上升。",
-      "謙順與剛中兼備：對外謙遜順應，對內保持堅定實力。",
-      "借力使力：勇敢尋求能指引方向的貴人或合作夥伴。",
-      "積極執行：認準正確方向放手去做，志向終能實現。"
-    ]
-  },
-  {
-    "gua_number": 47,
-    "gua_name": "困",
-    "full_name": "澤水困",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "gua_ci": {
-      "original": "困：亨，貞，大人吉，無咎，有言不信。",
-      "explanation": {
-        "overall": "水在澤下，澤中無水，象徵身處困境。此時唯有守正、固守德行，才能力挽狂瀾，言語辯解無益。",
-        "keywords": [
-          {
-            "term": "亨，貞",
-            "meaning": "身困而心亨，堅守正道。"
-          },
-          {
-            "term": "大人吉，無咎",
-            "meaning": "有德君子能安於困境、履險如夷，故得吉且無咎害。"
-          },
-          {
-            "term": "有言不信",
-            "meaning": "此時多作解釋不會有人相信，應以實踐行動替代多言。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：困，剛揜也。險以說，困而不失其所亨，其唯君子乎！貞大人吉，以剛中也。有言不信，尚口乃窮也。",
-      "explanation": {
-        "structure_analysis": "陽爻被陰爻掩蓋困住，但內有坎險卻能外保持兌悅，處困境而不失內心的通達與樂天知命。",
-        "outcomes": {
-          "outcome_1": "剛中之德使君子在困境中依然獲得吉利。",
-          "outcome_2": "單靠口舌辯解只會陷入更深的困境。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤無水，困；君子以致命遂志。",
-      "explanation": {
-        "image": "水漏於澤下，大澤枯竭無水，象徵窮困窘迫。",
-        "inspiration": "君子應當在此時捨生取義，不因環境困厄而改變自己的堅定志向。"
-      }
-    },
-    "core_takeaways": [
-      "身困心亨：環境受限時，內心不可自暴自棄。",
-      "少說多做：困境中多言無益，用行動證明能力。",
-      "考驗品德：逆境是檢驗大人與君子意志的最佳時刻。"
-    ]
-  },
-  {
-    "gua_number": 48,
-    "gua_name": "井",
-    "full_name": "水風井",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "井：改邑不改井，無喪無得，往來井井。汔至，亦未繘井，羸其瓶，凶。",
-      "explanation": {
-        "overall": "村落可改，井水不移，象徵修養源頭、養人之德。但水井若缺乏維護或功虧一潰，則功敗垂成。",
-        "keywords": [
-          {
-            "term": "改邑不改井",
-            "meaning": "外在環境改變，但內在根本與養人之道歷久彌新。"
-          },
-          {
-            "term": "汔至，亦未繘井",
-            "meaning": "水快要打上來了，但汲水繩還不夠長。"
-          },
-          {
-            "term": "羸其瓶，凶",
-            "meaning": "打水的水瓶毀壞破裂，導致功虧一潰，故有凶險。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：巽乎水而上水，井；井養而不窮也。改邑不改井，乃以剛中也。汔至亦未繘井，未有功也。羸其瓶，是以凶也。",
-      "explanation": {
-        "structure_analysis": "木桶深入水下將水汲上，源源不絕滋養萬物。九二與九五剛中，象徵井水清冽純淨。",
-        "outcomes": {
-          "outcome_1": "不斷自我充實，能源源不絕地提供價值。",
-          "outcome_2": "最後關頭若粗心大意，將前功盡棄。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：木上有水，井；君子以勞民勸相。",
-      "explanation": {
-        "image": "木桶在水上汲水，象徵水源不絕的井水。",
-        "inspiration": "君子應當安撫慰勞民眾，鼓勵人們互相幫助、共享資源。"
-      }
-    },
-    "core_takeaways": [
-      "扎穩根基：建立不隨外界動搖的核心能力。",
-      "共享資源：如井水般滋養他人，創造長遠價值。",
-      "慎終如始：做事須堅持到最後一刻，避免功虧一潰。"
-    ]
-  },
-  {
-    "gua_number": 49,
-    "gua_name": "革",
-    "full_name": "澤火革",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "革：己日乃孚，元亨利貞，悔亡。",
-      "explanation": {
-        "overall": "澤中有火，水火不相容，代表革新與變革。變革須順應時勢、掌握時機並取得信任。",
-        "keywords": [
-          {
-            "term": "己日乃孚",
-            "meaning": "到了變革的大勢確立之日，才能獲得大眾的信任與支持。"
-          },
-          {
-            "term": "元亨利貞",
-            "meaning": "變革若符合天理人情，必能大通順利、堅守正道。"
-          },
-          {
-            "term": "悔亡",
-            "meaning": "過去的悔恨與不適將隨之消除。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：革，水火相息，二女同居，其志不相得，曰革。己日乃孚，革而信之。文明以說，大亨以正，革而當，其悔乃亡。",
-      "explanation": {
-        "structure_analysis": "離火在上、兌澤在下（或澤火交攻），兩者性格相克。以文明（離）引導，使人悅服（兌），變革方能成功。",
-        "outcomes": {
-          "outcome_1": "變革恰當適宜，消除陳革弊端。",
-          "outcome_2": "順天應人，實現重大突破。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤中有火，革；君子以治曆明時。",
-      "explanation": {
-        "image": "澤中有火，水火相克產生變革之象。",
-        "inspiration": "君子應當觀察天時順序，制定曆法、明辨時勢變化，從而推陳出新。"
-      }
-    },
-    "core_takeaways": [
-      "順應時勢：變革不可強求，時機成熟時自然水到渠成。",
-      "建立信任：革新前須先凝聚共識與信任（己日乃孚）。",
-      "文明與溝通：以智慧指引，使人自願配合而非強制逼迫。"
-    ]
-  },
-  {
-    "gua_number": 50,
-    "gua_name": "鼎",
-    "full_name": "火風鼎",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "鼎：元吉，亨。",
-      "explanation": {
-        "overall": "革故鼎新。鼎為重器，象徵建立新秩序、化生為熟、延攬人才與定國安邦。",
-        "keywords": [
-          {
-            "term": "元吉",
-            "meaning": "大吉大利。"
-          },
-          {
-            "term": "亨",
-            "meaning": "通達順遂。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：鼎，象也。以木巽火，亨飪也。聖人亨以享上帝，而大亨以養聖賢。巽而耳目聰明，柔進而上行，得中而應乎剛，是以元亨。",
-      "explanation": {
-        "structure_analysis": "木在火下，為燃木煮食之象。柔爻上升居於尊位（六五）且與剛爻相應，具備聰明睿智之德。",
-        "outcomes": {
-          "outcome_1": "能養育賢能、建立穩固基礎。",
-          "outcome_2": "大亨通達，成就尊貴事業。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：木上有火，鼎；君子以正位凝命。",
-      "explanation": {
-        "image": "木上有火，代表烹飪器皿鼎正穩穩立於火上。",
-        "inspiration": "君子應端正自己的位置，凝聚並完成天賦的使命。"
-      }
-    },
-    "core_takeaways": [
-      "鼎新立基：變革之後要迅速建立嶄新且穩固的制度。",
-      "重用賢能：如鼎烹佳餚，旨在養育人才、聚攏精英。",
-      "正位凝命：定位清晰、踏實履行自身使命。"
-    ]
-  },
-  {
-    "gua_number": 51,
-    "gua_name": "震",
-    "full_name": "震為雷",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "gua_ci": {
-      "original": "震：亨。震來虩虩，笑言啞啞。驚遠懼邇，出可以護宗廟社稷，以為祭主也。",
-      "explanation": {
-        "overall": "重雷交加，象徵震動、驚恐與變故。面對突如其來的變局，若能保持鎮定警惕，終能化險為夷。",
-        "keywords": [
-          {
-            "term": "震來虩虩",
-            "meaning": "雷霆臨頭時心生戒懼、警惕防備。"
-          },
-          {
-            "term": "笑言啞啞",
-            "meaning": "經過震驚與應對後，能談笑自若。"
-          },
-          {
-            "term": "驚遠懼邇",
-            "meaning": "威震遠近，能臨危受命擔當大任。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：震，亨。震來虩虩，恐致福也。笑言啞啞，後有則也。驚遠懼邇，恐福也。出可以護宗廟社稷，以為祭主也。",
-      "explanation": {
-        "structure_analysis": "陽氣動於下方，發為雷霆。因為心中有警惕（恐致福），故能臨危不亂，最終守住大局。",
-        "outcomes": {
-          "outcome_1": "因恐懼而生警惕，反而能轉禍為福。",
-          "outcome_2": "堪當大任，保護核心成果。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：濬雷，震；君子以恐懼修省。",
-      "explanation": {
-        "image": "接連而來的雷聲震動天地。",
-        "inspiration": "君子應當懷著敬畏恐懼之心，反省自身的言行舉止與缺漏。"
-      }
-    },
-    "core_takeaways": [
-      "居安思危：面對變局保持敬畏，提防未然。",
-      "臨危不亂：外在震盪劇烈時，內心更要處變不驚。",
-      "反躬自省：將危機轉化為自我修養與提升的契機。"
-    ]
-  },
-  {
-    "gua_number": 52,
-    "gua_name": "艮",
-    "full_name": "艮為山",
-    "upper_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "艮：艮其背，不獲其身，行其庭，不見其人，無咎。",
-      "explanation": {
-        "overall": "重山靜止，象徵抑止、停止與安靜。動靜各得其時，不被私慾所牽動，即可無咎。",
-        "keywords": [
-          {
-            "term": "艮其背",
-            "meaning": "止於背面，代表眼不見心不亂、心如止水。"
-          },
-          {
-            "term": "不獲其身",
-            "meaning": "忘卻自我私情。"
-          },
-          {
-            "term": "不見其人",
-            "meaning": "不受外界人事物牽絆打擾。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：艮，止也。時止則止，時行則行，動靜不失其時，其道光明。艮其止，止其所也。上下敵應，不相與也。是以不獲其身，行其庭不見其人，無咎也。",
-      "explanation": {
-        "structure_analysis": "山山相對，彼此停息。動靜皆能順應時機，止於最恰當的位置（止其所）。",
-        "outcomes": {
-          "outcome_1": "心安理得，遠離禍端。",
-          "outcome_2": "止得其時，光明磊落。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：兼山，艮；君子以思不出其位。",
-      "explanation": {
-        "image": "兩座高山重疊，穩固靜止。",
-        "inspiration": "君子思考與行事應當恪守本分，不越俎代庖或浮躁妄動。"
-      }
-    },
-    "core_takeaways": [
-      "知止即止：該停下時果斷停下，不浮躁逞強。",
-      "守分安命：專注於當下本分（思不出其位）。",
-      "情緒掌控：不受外境干擾，保持內心定力。"
-    ]
-  },
-  {
-    "gua_number": 53,
-    "gua_name": "漸",
-    "full_name": "風山漸",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "漸：女歸吉，利貞。",
-      "explanation": {
-        "overall": "山上有木，樹木在山上漸漸長大。象徵按部就班、循序漸進，女子出嫁遵循禮節則大吉。",
-        "keywords": [
-          {
-            "term": "女歸吉",
-            "meaning": "女子依照禮法順序出嫁，十分吉利。泛指事情依正規程序推進。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "利於堅守正道與原則。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：漸之進也，女歸吉也。進得位，往有功也。進以正，可以正邦也。其位剛得中也。止而巽，動不窮也。",
-      "explanation": {
-        "structure_analysis": "下卦艮止、上卦巽順，內定而外順。九五與六二皆得正得中，進退合乎禮法規範。",
-        "outcomes": {
-          "outcome_1": "循序推進，建立功業。",
-          "outcome_2": "基礎穩固，發展不可限量。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山上有木，漸；君子以居賢德，俗善。",
-      "explanation": {
-        "image": "山上長出樹木，順應時節逐漸累積高大。",
-        "inspiration": "君子應當修養賢良品德，進而改善社會風俗，使之日趨善美。"
-      }
-    },
-    "core_takeaways": [
-      "欲速不達：重視過程與程序，按部就班成長。",
-      "合乎規範：依循合理合理的步驟推進合作與事業。",
-      "穩健發展：內心堅定而外在順應，可立於不敗之地。"
-    ]
-  },
-  {
-    "gua_number": 54,
-    "gua_name": "歸妹",
-    "full_name": "雷澤歸妹",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "歸妹：征凶，無攸利。",
-      "explanation": {
-        "overall": "少女跟隨長兄出嫁，以情動事而非依循正道禮法，象徵動機過於衝動或名不正言不順，前進會有凶險。",
-        "keywords": [
-          {
-            "term": "征凶",
-            "meaning": "此時盲目積極前進會招致凶險。"
-          },
-          {
-            "term": "無攸利",
-            "meaning": "沒有任何好處。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：歸妹，天地之大義也。天地不交，而萬物不興，歸妹人之終始也。說以動，所歸妹也。征凶，位不當也。無攸利，柔乘剛也。",
-      "explanation": {
-        "structure_analysis": "下悅（兌）而上動（震），因喜悅而出動，容易為情感所蒙蔽。爻位多不當，陰乘陽上，缺乏正當性。",
-        "outcomes": {
-          "outcome_1": "衝動行事可能導致長遠困境。",
-          "outcome_2": "非正規管道的結合難以長久。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上有雷，歸妹；君子以永終知敝。",
-      "explanation": {
-        "image": "澤水之上雷霆交加，水受到震盪。",
-        "inspiration": "君子應當審視長遠結果，預先察覺並防範可能產生的弊端。"
-      }
-    },
-    "core_takeaways": [
-      "理智克制：避免因一時情感或慾望衝動決策。",
-      "合乎名分：確保行動具有充足的正當性與合法性。",
-      "預防弊端：著眼長遠發展，不圖眼前小便宜。"
-    ]
-  },
-  {
-    "gua_number": 55,
-    "gua_name": "豐",
-    "full_name": "雷火豐",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "豐：亨，王假之，勿憂，宜日中。",
-      "explanation": {
-        "overall": "盛大豐碩、光明威照。如日中天之際，盛極必衰，應當保持如正午陽光般的熱情與正直，不必過度憂慮。",
-        "keywords": [
-          {
-            "term": "王假之",
-            "meaning": "君王親自達到盛大圓滿的境界。"
-          },
-          {
-            "term": "宜日中",
-            "meaning": "適宜像正午的太陽一樣光明磊落，持守極盛盛況。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：豐，大也。明以動，故豐。王假之，尚大也。勿憂宜日中，宜照天下也。日中則昃，月盈則食，天地盈虛，與時消息，況於人乎！況於鬼神乎！",
-      "explanation": {
-        "structure_analysis": "下明（離）而上動（震），以智慧指引行動，故能達到豐盛。但也提醒盛極必衰的天道規律。",
-        "outcomes": {
-          "outcome_1": "達到盛大輝煌的頂峰。",
-          "outcome_2": "普照天下，發揮巨大影響力。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：雷電皆至，豐；君子以折獄致刑。",
-      "explanation": {
-        "image": "雷聲與閃電同時來到，聲勢赫奕。",
-        "inspiration": "君子應如雷電般明察秋毫且果斷執行，明斷訴訟、嚴正執法。"
-      }
-    },
-    "core_takeaways": [
-      "把握頂峰：在輝煌之際發揮最大效益與價值。",
-      "盛極思衰：理解天地循環，預先為後續走勢做準備。",
-      "明察果斷：具備智慧洞察力與高效執行力。"
-    ]
-  },
-  {
-    "gua_number": 56,
-    "gua_name": "旅",
-    "full_name": "火山旅",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "旅：小亨，旅貞吉。",
-      "explanation": {
-        "overall": "山上有火，火勢順山蔓延不肯停留，象徵客居在外、作客旅行。在外應當保持謙虛客氣、堅守正道。",
-        "keywords": [
-          {
-            "term": "小亨",
-            "meaning": "作客在外資源有限，可獲小有通達。"
-          },
-          {
-            "term": "旅貞吉",
-            "meaning": "旅途中恪守正道、謙虛謹慎可獲吉利。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：旅，小亨，柔得中於外，而順乎剛，止而麗乎明，是以小亨，旅貞吉也。旅之時義大矣哉！",
-      "explanation": {
-        "structure_analysis": "柔爻在外部（六五）得中且順應剛爻，內部靜止（艮）而外部光明（離），能自持且體諒他人。",
-        "outcomes": {
-          "outcome_1": "在外獲得人際順應與平安。",
-          "outcome_2": "適應新環境，求得立足之地。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山上有火，旅；君子以明慎用刑，而不留獄。",
-      "explanation": {
-        "image": "山上有火流轉蔓延，象徵羈旅漂泊。",
-        "inspiration": "君子應當明智慎重地使用刑罰，速戰速決而不拖延案件，避免客居心態所致的失誤。"
-      }
-    },
-    "core_takeaways": [
-      "謙遜自處：身處客場或新環境，應保持低調客氣。",
-      "隨遇而安：發揮適應力，不固執己見。",
-      "明智果斷：處理問題不拖泥帶水，乾脆俐落。"
-    ]
-  },
-  {
-    "gua_number": 57,
-    "gua_name": "巽",
-    "full_name": "巽為風",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "gua_ci": {
-      "original": "巽：小亨，利有攸往，利見大人。",
-      "explanation": {
-        "overall": "風行無孔不入，象徵謙遜、深入、順應與反覆申命。以謙和態度滲透人心，利於前進與尋求貴人。",
-        "keywords": [
-          {
-            "term": "小亨",
-            "meaning": "謙順靈活可獲小通。"
-          },
-          {
-            "term": "利有攸往",
-            "meaning": "利於有所前往、採取行動。"
-          },
-          {
-            "term": "利見大人",
-            "meaning": "利於拜見賢能權貴以獲指引。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：重巽以申命，剛巽乎中正而志行，柔皆順乎剛，是以小亨，利有攸往，利見大人。",
-      "explanation": {
-        "structure_analysis": "兩風相重，命令反覆宣導傳達。九二與九五剛爻中正，以謙遜態度貫徹志向。",
-        "outcomes": {
-          "outcome_1": "謙和態度能化解阻力、獲得支持。",
-          "outcome_2": "潤物細無聲，深入達成目標。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：隨風，巽；君子以申命行事。",
-      "explanation": {
-        "image": "微風相隨吹拂，無孔不入。",
-        "inspiration": "君子應當重複宣佈政令，並貫徹執行任務。"
-      }
-    },
-    "core_takeaways": [
-      "以柔克剛：用謙遜潤物的方式達成溝通與目標。",
-      "貫徹執行：如風般持續深入、反覆宣導與落實。",
-      "虛心求教：主動尋求「大人」貴人的指引。"
-    ]
-  },
-  {
-    "gua_number": 58,
-    "gua_name": "兌",
-    "full_name": "兌為澤",
-    "upper_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "兌：亨，利貞。",
-      "explanation": {
-        "overall": "兩澤相連，代表喜悅、交流與和悅。以和悅的態度待人接物，能帶來通達，但須堅守正道以免陷入討好諂媚。",
-        "keywords": [
-          {
-            "term": "亨",
-            "meaning": "和悅交流自然通達。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "利於堅守正道，不流於輕浮妄動。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：兌，說也。剛中而柔外，說以利貞，是以順乎天，而應乎人。說以先民，民忘其勞；說以犯難，民忘其死；說之大，民勸矣哉！",
-      "explanation": {
-        "structure_analysis": "外柔順內剛實（剛中），內心有原則且外表和藹。真誠的和悅能感動民眾，同舟共濟突破難關。",
-        "outcomes": {
-          "outcome_1": "贏得人心，凝聚團隊向心力。",
-          "outcome_2": "順天應人，化解矛盾。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：麗澤，兌；君子以朋友講習。",
-      "explanation": {
-        "image": "兩澤互相滋潤、相連共存。",
-        "inspiration": "君子應與志同道合的朋友研討學問、相互切磋學習。"
-      }
-    },
-    "core_takeaways": [
-      "真誠和悅：以友善包容的態度營造良好關係。",
-      "內剛外柔：外表親和但內心有堅定的原則底線。",
-      "切磋交流：重視團隊分享與同儕成長。"
-    ]
-  },
-  {
-    "gua_number": 59,
-    "gua_name": "渙",
-    "full_name": "風水渙",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "gua_ci": {
-      "original": "渙：亨。王假有廟，利涉大川，利貞。",
-      "explanation": {
-        "overall": "風行水上吹散冰凍或積水，象徵渙散、化解與離散。此時需要凝聚人心、渡過難關並堅守正道。",
-        "keywords": [
-          {
-            "term": "王假有廟",
-            "meaning": "君王建立宗廟祭祀，用精神信仰來凝聚人心。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "利於冒險渡過大河，克服艱難險阻。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "利於堅守正道以防消極渙散。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：渙，亨。剛來而不窮，柔得位乎外而上同。王假有廟，王乃在中也。利涉大川，乘木有功也。",
-      "explanation": {
-        "structure_analysis": "九二剛爻居中，巽木乘於坎水之上，能化解險難，使人心重新團結。",
-        "outcomes": {
-          "outcome_1": "化解矛盾與心中積怨。",
-          "outcome_2": "乘風破浪，順利渡過危機。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：風行水上，渙；先王以享於帝立廟。",
-      "explanation": {
-        "image": "風吹拂水面，使水波散開。",
-        "inspiration": "古代帝王以祭祀上帝、建立宗廟來凝聚民心、消除離心力。"
-      }
-    },
-    "core_takeaways": [
-      "凝聚人心：用共同的精神價值與願景化解離散。",
-      "化解危機：主動解決隔閡，變阻力為助力。",
-      "勇於涉險：乘時而動（乘木涉川），突破事業瓶頸。"
-    ]
-  },
-  {
-    "gua_number": 60,
-    "gua_name": "節",
-    "full_name": "水澤節",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "節：亨。苦節不可貞。",
-      "explanation": {
-        "overall": "澤上有水，水入澤中有節制。象徵節制、節約與規則。適度節制可獲亨通，但過度苛刻（苦節）則無法持久。",
-        "keywords": [
-          {
-            "term": "亨",
-            "meaning": "有條理節制自然通達。"
-          },
-          {
-            "term": "苦節不可貞",
-            "meaning": "過於嚴苛固執的節制不可持續，無法作為長久常道。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：節，亨。剛柔分，而剛得中。苦節不可貞，其道窮也。說以行險，當位以節，中正以通。天地節而四時成，節以制度，不傷財，不害民。",
-      "explanation": {
-        "structure_analysis": "九五與九二剛得中正，制度適當合宜。天地有節制才形成四季，國家有制度才不傷害財富與人民。",
-        "outcomes": {
-          "outcome_1": "建立常態化的合理制度。",
-          "outcome_2": "中庸適度，長治久安。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上有水，節；君子以制數度，議德行。",
-      "explanation": {
-        "image": "澤容納水有一定限量，超過則溢出。",
-        "inspiration": "君子應當制定制度規範與數量標準，評議人的德行等級。"
-      }
-    },
-    "core_takeaways": [
-      "適度節制：自我約束與資源管理是成功的關鍵。",
-      "中庸之道：制度規範要合理，避免過於嚴苛極端。",
-      "建立標準：透過規則明確權責與邊界。"
-    ]
-  },
-  {
-    "gua_number": 61,
-    "gua_name": "中孚",
-    "full_name": "風澤中孚",
-    "upper_trigram": {
-      "name": "巽",
-      "symbol": "風/木"
-    },
-    "lower_trigram": {
-      "name": "兌",
-      "symbol": "澤"
-    },
-    "gua_ci": {
-      "original": "中孚：豚魚吉，利涉大川，利貞。",
-      "explanation": {
-        "overall": "卦象外實內虛（中間兩陰爻，上下四陽爻），象徵心中誠信、誠實無欺。誠信至極連豬豚小魚都能感應，大吉。",
-        "keywords": [
-          {
-            "term": "豚魚吉",
-            "meaning": "連愚鈍的豬與小魚都被誠信感動，極為吉利。"
-          },
-          {
-            "term": "利涉大川",
-            "meaning": "憑藉強大的內部信任與誠信，能克服艱險。"
-          },
-          {
-            "term": "利貞",
-            "meaning": "堅守正道誠信。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：中孚，柔在內而剛得中。說而巽，孚，乃化邦也。豚魚吉，信及豚魚也。利涉大川，乘木舟虛也。中孚以利貞，乃應乎天也。",
-      "explanation": {
-        "structure_analysis": "內部虛懷若谷（柔在內），九二九五得中。喜悅（兌）而謙遜（巽），內心誠信能化育國家萬物。",
-        "outcomes": {
-          "outcome_1": "獲得極高的信任與影響力。",
-          "outcome_2": "信任結盟，順利化解險阻。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：澤上有風，中孚；君子以議獄緩死。",
-      "explanation": {
-        "image": "風吹拂澤面，無微不至地震感水面。",
-        "inspiration": "君子應當帶著誠信與仁愛審議案件，延緩並慎重處理死刑。"
-      }
-    },
-    "core_takeaways": [
-      "誠信為本：以真誠待人，能跨越隔閡與信任危機。",
-      "虛懷若谷：保持內心空靈客觀，不帶偏見。",
-      "感召力量：強大的內在信念是克服難關（涉大川）的力量來源。"
-    ]
-  },
-  {
-    "gua_number": 62,
-    "gua_name": "小過",
-    "full_name": "雷山小過",
-    "upper_trigram": {
-      "name": "震",
-      "symbol": "雷"
-    },
-    "lower_trigram": {
-      "name": "艮",
-      "symbol": "山"
-    },
-    "gua_ci": {
-      "original": "小過：亨，利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。",
-      "explanation": {
-        "overall": "卦象中間兩陽爻、上下各兩陰爻（陰多於陽），象徵小有過越。只宜處理微小事務，宜低調下順，不宜高調進取。",
-        "keywords": [
-          {
-            "term": "可小事，不可大事",
-            "meaning": "只適合做微小的調整或日常小事，不宜進行重大決策或擴張。"
-          },
-          {
-            "term": "不宜上宜下",
-            "meaning": "不宜向上爭強好勝，應向下順應謙卑，方得大吉。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：小過，小者過而亨也。過以利貞，與時行也。柔得中，是以小事吉也。剛失位而不中，是以不可大事也。有飛鳥之象焉，飛鳥遺之音不宜上宜下大吉，上逆而下順也。",
-      "explanation": {
-        "structure_analysis": "陰爻居於中爻（六三六四柔得中），陽爻失位。飛鳥高飛逆風而上會有危險，低飛順應則安全。",
-        "outcomes": {
-          "outcome_1": "細微之處拿捏得當可得吉利。",
-          "outcome_2": "低調行事，避開風險。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。",
-      "explanation": {
-        "image": "山頂上有雷聲，聲音稍有過度。",
-        "inspiration": "君子在行為上寧可過於恭敬，居喪時寧可過於悲傷，消費節約上寧可過於節儉。"
-      }
-    },
-    "core_takeaways": [
-      "低調守成：不強出頭、不做重大擴張（可小事不可大事）。",
-      "過猶不及：在品德修養上（恭、哀、儉）寧可稍有過度以示誠意。",
-      "順勢向下：避開鋒芒，採取謙卑務實的策略。"
-    ]
-  },
-  {
-    "gua_number": 63,
-    "gua_name": "既濟",
-    "full_name": "水火既濟",
-    "upper_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "lower_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "gua_ci": {
-      "original": "既濟：亨小，利貞。初吉，終亂。",
-      "explanation": {
-        "overall": "水在火上，水火交融，六爻皆得正位，代表事情已經成功完成。起初順遂吉利，但若停止努力、防微杜漸，最終將轉為混亂。",
-        "keywords": [
-          {
-            "term": "亨小",
-            "meaning": "成功後僅剩小有亨通，發展空間有限。"
-          },
-          {
-            "term": "初吉，終亂",
-            "meaning": "開始時圓滿吉利，但若鬆懈怠慢，最終必將陷入混亂。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：既濟亨，小者亨也。利貞，剛柔正而位當也。初吉，柔得中也。終止則亂，其道窮也。",
-      "explanation": {
-        "structure_analysis": "陽爻居奇位、陰爻居偶位，所有爻位完全當位應合。完美狀態達到頂點後，唯有防範下滑。",
-        "outcomes": {
-          "outcome_1": "享受當下完成的成果。",
-          "outcome_2": "若不居安思危，盛極轉衰。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：水在火上，既濟；君子以思患而預防之。",
-      "explanation": {
-        "image": "水在火上烹煮，水火相交完成調理。",
-        "inspiration": "君子應當在成功圓滿之際，思考潛在的隱患並預先防範。"
-      }
-    },
-    "core_takeaways": [
-      "防微杜漸：成功之後最忌鬆懈，須隨時預防危機。",
-      "居安思危：保持警惕，延續圓滿成果（思患而預防之）。",
-      "持續轉型：到達頂峰後，需要尋求新的突破點。"
-    ]
-  },
-  {
-    "gua_number": 64,
-    "gua_name": "未濟",
-    "full_name": "火水未濟",
-    "upper_trigram": {
-      "name": "離",
-      "symbol": "火"
-    },
-    "lower_trigram": {
-      "name": "坎",
-      "symbol": "水"
-    },
-    "gua_ci": {
-      "original": "未濟：亨。小狐汔濟，濡其尾，無攸利。",
-      "explanation": {
-        "overall": "火在水上，水火不交，六爻皆失位，象徵事業尚未完成。充滿希望與無限可能，但小狐狸過河若弄濕尾巴，則功虧一潰。",
-        "keywords": [
-          {
-            "term": "亨",
-            "meaning": "未完成代表有無限發展可能性，故亨通。"
-          },
-          {
-            "term": "小狐汔濟，濡其尾",
-            "meaning": "小狐狸快要渡過河了，卻在最後一刻弄濕尾巴缺乏力量。"
-          },
-          {
-            "term": "無攸利",
-            "meaning": "最後關頭若不慎重，將無所利。"
-          }
-        ]
-      }
-    },
-    "tuan_zhuan": {
-      "original": "彖曰：未濟亨，柔得中也。小狐汔濟，未出中也。濡其尾無攸利，不續終也。雖不當位，剛柔應也。",
-      "explanation": {
-        "structure_analysis": "雖然爻位皆不當位，但陰陽皆能相應。代表事物處於轉折點，蘊含無限潛能，關鍵在於最後的堅持。",
-        "outcomes": {
-          "outcome_1": "迎接嶄新的開端與可能性。",
-          "outcome_2": "小心收尾，準備開啟新局。"
-        }
-      }
-    },
-    "xiang_zhuan": {
-      "original": "象曰：火在水上，未濟；君子以慎辨物居方。",
-      "explanation": {
-        "image": "火向上炎熱，水向下流動，兩者尚未交融。",
-        "inspiration": "君子應當審慎辨別事物的性質，使各物安居於適當的位置。"
-      }
-    },
-    "core_takeaways": [
-      "無限可能：未完成代表沒有終點，永遠有進步與創新的空間。",
-      "慎終如始：越接近成功的最後階段，越要謹慎小心（防濡其尾）。",
-      "定位明析：審慎辨別資源與環境（慎辨物居方），迎接新循環。"
-    ]
-  }
-];
+    const LUCK_BY_NUMBER = Object.fromEntries(
+      SIXTY_FOUR_SUMMARY.map(([num, , , luck]) => [num, luck])
+    );
+
+    function getLuckGroup(luck) {
+      if (['大吉', '吉', '中吉'].includes(luck)) return 'good';
+      if (['大凶', '凶', '小凶'].includes(luck)) return 'bad';
+      return 'mid';
     }
 
-    hexagramsList = getFallbackHexagrams();
+    function applyLuckTagStyle(el, luck) {
+      el.classList.remove('luck-good', 'luck-mid', 'luck-bad');
+      const grp = getLuckGroup(luck);
+      el.classList.add(grp === 'good' ? 'luck-good' : grp === 'bad' ? 'luck-bad' : 'luck-mid');
+    }
 
-    // 免費/隨喜 模式切換與跑馬燈觸發
+    function deriveLuckLevel(hexagram) {
+      if (!hexagram) return '平';
+      if (typeof hexagram.luck_level === 'string' && hexagram.luck_level.trim()) {
+        return hexagram.luck_level.trim();
+      }
+      if (hexagram.gua_number && LUCK_BY_NUMBER[hexagram.gua_number]) {
+        return LUCK_BY_NUMBER[hexagram.gua_number];
+      }
+      return '平';
+    }
+
+    let summaryFilter = 'all';
+
+    function toggleSummaryPanel() {
+      const body = document.getElementById('summaryBody');
+      const btn = document.getElementById('summaryToggleBtn');
+      const icon = document.getElementById('summaryToggleIcon');
+      const isOpen = body.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      icon.textContent = isOpen ? '▲ 收合' : '▼ 展開';
+      if (isOpen && !document.getElementById('summaryTableBody').children.length) {
+        renderSummaryTable();
+      }
+    }
+
+    function setSummaryFilter(filter, btnEl) {
+      summaryFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderSummaryTable();
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById('summaryTableBody');
+      const q = (document.getElementById('summarySearch').value || '').trim().toLowerCase();
+
+      const rows = SIXTY_FOUR_SUMMARY.filter(([num, name, sym, luck, reason]) => {
+        if (summaryFilter !== 'all' && getLuckGroup(luck) !== summaryFilter) return false;
+        if (!q) return true;
+        return String(num).includes(q) || name.toLowerCase().includes(q) || luck.includes(q) || reason.toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = rows.map(([num, name, sym, luck, reason]) => {
+        const grp = getLuckGroup(luck);
+        const cls = grp === 'good' ? 'luck-good' : grp === 'bad' ? 'luck-bad' : 'luck-mid';
+        return `<tr>
+          <td>${num}</td>
+          <td>${name}</td>
+          <td style="white-space:nowrap;">${sym}</td>
+          <td><span class="luck-tag ${cls}" style="margin-left:0;font-size:12px;padding:1px 8px;">${luck}</span></td>
+          <td>${reason}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // 完整 64 卦 JSON（原檔內嵌資料）
+    function getFallbackHexagrams() {
+      return [
+        {"gua_number":1,"gua_name":"乾","full_name":"乾為天","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"乾：元亨利貞。","explanation":{"overall":"象徵創始、通達、適宜與正固。具備剛健不息的力量，萬事順遂，但需堅持正道。","keywords":[{"term":"元亨利貞","meaning":"大亨通，利於堅守正道。代表事物發端、成長、繁榮與貞固四德。"}]}},"tuan_zhuan":{"original":"彖曰：大哉乾元，萬物資始，乃統天。雲行雨施，品物流形。大明終始，六位時成，時乘六龍以禦天。乾道變化，各正性命，保合太和，乃利貞。首出庶物，萬國咸寧。","explanation":{"structure_analysis":"純陽剛健，為萬物化育之始。順應六爻的時勢變化，如駕馭六條巨龍運行於天，能保合太和之氣。","outcomes":{"outcome_1":"保持萬物和諧統一，使得利益與正道相持。","outcome_2":"君王或領導者首出於群雄之上，天下萬國皆得安寧。"}}},"xiang_zhuan":{"original":"象曰：天行健，君子以自強不息。","explanation":{"image":"天體的運行剛強勁健、永不停息。","inspiration":"君子應效法天道，自我發奮圖強，永不懈怠。"}},"core_takeaways":["自強不息：剛健進取，不斷提升自我實力。","順應時勢：掌握發展的關鍵時機（六爻變化），隨時變通。","堅守正道：在事業盛極之時更要保持中正，防止「亢龍有悔」。"]},
+        {"gua_number":2,"gua_name":"坤","full_name":"坤為地","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"坤：元亨，利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞吉。","explanation":{"overall":"象徵包容、柔順與承載。宜如母馬般柔順耐勞，不可居首爭先，追隨賢明領導則吉。","keywords":[{"term":"牝馬之貞","meaning":"像母馬般柔順、耐力持久且守正。"},{"term":"先迷後得主","meaning":"搶先主導易迷失方向，順從追隨則能找到主導者。"},{"term":"西南得朋，東北喪朋","meaning":"前往西南（同道之方）可得盟友，前往東北（相反之方）會失去同類，但順應自然吉。"}]}},"tuan_zhuan":{"original":"彖曰：至哉坤元，萬物資生，乃順承天。坤厚載物，德合無疆。含弘光大，品物咸亨。牝馬地類，行地無疆，柔順利貞。君子攸行，先迷失道，後順得常。西南得朋，乃與類行。東北喪朋，乃終有慶。安貞之吉，應地無疆。","explanation":{"structure_analysis":"純陰至柔，順應乾天的創始，大地以厚德載物。柔順而持守正道，後發制人方得常道。","outcomes":{"outcome_1":"後隨順應才能合乎常理與規律。","outcome_2":"恪守職分、安於正道，最終必有值得慶賀的成果。"}}},"xiang_zhuan":{"original":"象曰：地勢坤，君子以厚德載物。","explanation":{"image":"大地形勢展延舒展，包容萬物。","inspiration":"君子應效法大地的厚重，增進道德修養，以寬廣胸懷包容萬事萬物。"}},"core_takeaways":["厚德載物：培養包容心與涵養，承載重任。","柔順輔佐：甘居幕後或配合領導，發揮最強大的支持力。","腳踏實地：踏實積累，持之以恆，安守本分。"]},
+        {"gua_number":3,"gua_name":"屯","full_name":"水雷屯","upper_trigram":{"name":"坎","symbol":"水/險"},"lower_trigram":{"name":"震","symbol":"雷/動"},"gua_ci":{"original":"屯：元亨利貞。勿用有攸往，利建侯。","explanation":{"overall":"象徵萬物始生、處於艱難萌芽期。萬事開頭難，切忌輕舉妄動，宜先確立架構、尋求輔佐。","keywords":[{"term":"勿用有攸往","meaning":"初創時期根基未固，不宜冒進或急於遠行擴張。"},{"term":"利建侯","meaning":"利於建立據點、封侯建國或設置助手與團隊。"}]}},"tuan_zhuan":{"original":"彖曰：屯，剛柔始交而難生，動乎險中，大亨貞。雷雨之動滿盈，天造草昧，宜建侯而不寧。","explanation":{"structure_analysis":"震雷在下試圖動，坎水在上形成險阻，代表在危險中行動。天地初開般混沌，需要建立秩序。","outcomes":{"outcome_1":"宜積極鞏固內部、建立制度團隊，不能貪圖安逸（不寧）。"}}},"xiang_zhuan":{"original":"象曰：雲雷屯，君子以經綸。","explanation":{"image":"雲雷交作、雨未降下之狀，象徵萬物萌芽的混沌天地。","inspiration":"君子應在此階段進行規劃、籌謀與治理（經綸），梳理出條理與秩序。"}},"core_takeaways":["積蓄力量：創業初期面對陣痛，切忌莽撞。","建立體系：優先建立團隊、制度與堅實基礎。","耐受艱難：抱持希望與耐力，突破萌芽期的險阻。"]},
+        {"gua_number":4,"gua_name":"蒙","full_name":"山水蒙","upper_trigram":{"name":"艮","symbol":"山/止"},"lower_trigram":{"name":"坎","symbol":"水/險"},"gua_ci":{"original":"蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。","explanation":{"overall":"象徵啟蒙、教育與化解愚昧。強調學習與求教態度必須誠懇尊重，方能亨通。","keywords":[{"term":"童蒙求我","meaning":"學習者應主動求教於老師，而非老師強求學生。"},{"term":"再三瀆，瀆則不告","meaning":"若求教態度輕慢不尊重（再三褻瀆），導師就不會再予解答。"}]}},"tuan_zhuan":{"original":"彖曰：蒙，山下有險，險而止，蒙。蒙亨，以亨行時中也。匪我求童蒙，童蒙求我，志應也。初筮告，以剛中也。再三瀆，瀆則不告，瀆蒙也。蒙以養正，聖功也。","explanation":{"structure_analysis":"山下有水險，面對危險而知止，故為蒙昧。九二爻剛中，能對啟蒙求教給予正確引導。","outcomes":{"outcome_1":"在啟蒙階段就培養純正的思想品德，是成就聖人事業的功業。"}}},"xiang_zhuan":{"original":"象曰：山下出泉，蒙；君子以果行育德。","explanation":{"image":"山腳下湧出泉水，水流尚小未成大川，象徵蒙昧待開發。","inspiration":"君子應以果斷的行動來實現志向，並涵養道德。"}},"core_takeaways":["尊師重道：求教與學習需保持誠敬，切忌輕忽怠慢。","啟蒙養正：從小或從基礎培育正確的觀念與價值觀。","果斷育德：面對未知的迷茫，需有勇氣克服並默默修養品德。"]},
+        {"gua_number":5,"gua_name":"需","full_name":"水天需","upper_trigram":{"name":"坎","symbol":"水/險"},"lower_trigram":{"name":"乾","symbol":"天/剛"},"gua_ci":{"original":"需：有孚，光亨，貞吉。利涉大川。","explanation":{"overall":"象徵等待與蓄勢待發。面對前方的險阻，需抱持誠信與耐心，靜待時機方能大勇度過。","keywords":[{"term":"有孚","meaning":"心中有誠信、自信。"},{"term":"利涉大川","meaning":"具備充足條件與時機成熟時，利於渡過大河、承擔重任。"}]}},"tuan_zhuan":{"original":"彖曰：需，須也；險在前也。剛健而不陷，其義不困窮矣。需有孚，光亨，貞吉，位乎天位，以正中也。利涉大川，往有功也。","explanation":{"structure_analysis":"乾天剛健在下，坎水危險在前。因內部剛健而不急躁冒進，故不會陷於困窮。","outcomes":{"outcome_1":"耐心地待時而動，最終前往必定能建立功業。"}}},"xiang_zhuan":{"original":"象曰：雲上於天，需；君子以飲食宴樂。","explanation":{"image":"水蒸氣升騰為雲聚集於天，但尚未降雨，象徵需要等待。","inspiration":"君子在等待時機時，應放寬心態，通過飲食宴樂充實體力與調養身心。"}},"core_takeaways":["耐心等待：時機未到前不輕舉妄動，避免陷入困境。","充實自我：將等待期視為養精蓄銳、修養身心的良機。","堅定信念：保持誠信與信心，時機成熟時勇於開拓。"]},
+        {"gua_number":6,"gua_name":"訟","full_name":"天水訟","upper_trigram":{"name":"乾","symbol":"天/向上"},"lower_trigram":{"name":"坎","symbol":"水/向下"},"gua_ci":{"original":"訟：有孚，窒惕，中吉，終凶。利見大人，不利涉大川。","explanation":{"overall":"象徵爭訟、矛盾與衝突。即使自己有理（有孚），也要保持警惕、適可而止。適宜尋求公正者調停，不宜強行興起大業。","keywords":[{"term":"中吉，終凶","meaning":"爭端在適度時打住則吉，若堅持爭鬥到底必招凶禍。"},{"term":"利見大人","meaning":"適合找有權威、公正的第三者（大人）來裁決調停。"},{"term":"不利涉大川","meaning":"內部有爭端時，不宜進行冒險的重大決策。"}]}},"tuan_zhuan":{"original":"彖曰：訟，上剛下險，險而健，訟。訟有孚，窒惕，中吉，剛來而得中也。終凶，訟不可長也。利見大人，尚中正也。不利涉大川，入於淵也。","explanation":{"structure_analysis":"乾天向上運行，坎水向下流動，背道而馳形成爭訟。得中道者能適時收手，故中吉。","outcomes":{"outcome_1":"訴訟與爭執絕不可長久持續，否則雙方皆受其害。"}}},"xiang_zhuan":{"original":"象曰：天與水違行，訟；君子以作事謀始。","explanation":{"image":"天往上運轉，水往下流逝，兩者方向相反背道而行。","inspiration":"君子應汲取教訓，在做事之初就謀劃周全、明確權責，避免日後產生爭端。"}},"core_takeaways":["防患未然：做事謀始，預先簽訂契約或建立共識。","適可而止：面對爭執應追求和解，不可逞強爭鬥到底。","公正調解：遇不可調和之矛盾，尋求第三方權威介入。"]},
+        {"gua_number":7,"gua_name":"師","full_name":"地水師","upper_trigram":{"name":"坤","symbol":"地/眾"},"lower_trigram":{"name":"坎","symbol":"水/險"},"gua_ci":{"original":"師：貞，丈人吉，無咎。","explanation":{"overall":"象徵用兵、戰爭與團隊組織。需要嚴正的紀律、正當的名義以及老成持重的領導者（丈人）帶領，方能無災禍。","keywords":[{"term":"丈人吉","meaning":"由尊長、有德行且經驗豐富的老成之人統率，才能獲吉。"}]}},"tuan_zhuan":{"original":"彖曰：師，眾也；貞，正也。能以眾正，可以王矣。剛中而應，行險而順，以此毒天下而民從之，吉又何咎矣。","explanation":{"structure_analysis":"九二爻剛中在下，為全卦核心將帥；坤為順、坎為險，代表在危險中能保持順從與秩序。","outcomes":{"outcome_1":"能帶領大眾走在正道上，便能立下偉大王業。"}}},"xiang_zhuan":{"original":"象曰：地中有水，師；君子以容民蓄眾。","explanation":{"image":"大地之中蓄藏著水資源，水聚為眾，象徵兵藏於民。","inspiration":"君子應當容納平民、蓄養大眾，妥善組織與關懷團隊。"}},"core_takeaways":["嚴明紀律：組織與管理團隊需有明確的規範與正當目標。","選賢任能：委任有經驗、有威望的專業領導者（丈人）負責。","藏富於民：平時厚待團隊與基層，關鍵時刻才能凝聚戰力。"]},
+        {"gua_number":8,"gua_name":"比","full_name":"水地比","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"比：吉。原筮，元永貞，無咎。不寧方來，後夫凶。","explanation":{"overall":"象徵親近、依附與合作。彼此建立信任、相互輔佐則吉。猶豫不決、遲遲不加入者將面臨困境。","keywords":[{"term":"原筮，元永貞","meaning":"經過推敲考核，具備長久、純正的品德，才能無咎。"},{"term":"後夫凶","meaning":"遲到、猶豫不決而最後才來附和的人會遭遇凶險。"}]}},"tuan_zhuan":{"original":"彖曰：比，吉也；比，輔也，下順從也。原筮，元永貞，無咎，以剛中也。不寧方來，上下應也。後夫凶，其道窮也。","explanation":{"structure_analysis":"九五爻陽剛居中正之位，上下群陰皆前來親近依附。水在地上，水地相融，關係極為親密。","outcomes":{"outcome_1":"缺乏合作誠意或行動過慢者，發展之路將會走向窮途末路。"}}},"xiang_zhuan":{"original":"象曰：地上有水，比；先王以建萬國，親諸侯。","explanation":{"image":"水流於大地之上，相互融合、緊密結合。","inspiration":"古代先王效法此象，建立萬國、親近諸侯，經營良好的外交與合作夥伴關係。"}},"core_takeaways":["合作共贏：建立緊密、相互信任的團結關係。","把握時機：結盟與合作要迅速果斷，切忌拖延觀望（勿做後夫）。","誠信為本：以中正長遠的誠意相待，才能維持穩定的依附關係。"]},
+        {"gua_number":9,"gua_name":"小畜","full_name":"風天小畜","upper_trigram":{"name":"巽","symbol":"風"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"小畜：亨。密雲不雨，自我西郊。","explanation":{"overall":"象徵小有蓄積、暫時阻礙。力量尚嫌不足，如同濃雲密佈卻未下雨，需耐心積蓄實力，等待大成。","keywords":[{"term":"密雲不雨","meaning":"條件尚未完全成熟，氣氛已烘托但突破點未至。"}]}},"tuan_zhuan":{"original":"彖曰：小畜，柔得位而上下應之，曰小畜。健而巽，剛中而志行，乃亨。密雲不雨，尚往也。自我西郊，施未行也。","explanation":{"structure_analysis":"全卦僅六四一爻為陰爻，以一柔牽制五剛。雖然內部剛健且謙遜，但力量有限，僅能小有控制。","outcomes":{"outcome_1":"澤被萬物的時機與力量尚未全面推行，需進一步醞釀。"}}},"xiang_zhuan":{"original":"象曰：風行天上，小畜；君子以懿文德。","explanation":{"image":"風吹拂於高天之上，能牽引雲氣卻無法即刻降雨。","inspiration":"君子應在此時修飾美化自己的文化與道德涵養（懿文德），等待大發揮。"}},"core_takeaways":["小步積累：當前不宜大舉擴張，宜做小規模的資金或能力蓄積。","內省修德：在無法強行突破時，全力提升個人軟實力與涵養。","沉住氣息：面對「密雲不雨」的停滯感，保持沉著不躁進。"]},
+        {"gua_number":10,"gua_name":"履","full_name":"天澤履","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"兌","symbol":"澤/悅"},"gua_ci":{"original":"履：履虎尾，不咥人，亨。","explanation":{"overall":"象徵實踐、履踐與步步為營。如同踩在老虎尾巴上，但因應對得當（和悅謙遜），老虎不會咬人，轉危為安。","keywords":[{"term":"履虎尾，不咥人","meaning":"身處險境卻能憑藉禮貌、智慧與和悅態度化險為夷。"}]}},"tuan_zhuan":{"original":"彖曰：履，柔履剛也。說而應乎乾，是以履虎尾，不咥人，亨。剛中正，履帝位而不疚，光明也。","explanation":{"structure_analysis":"下卦兌為和悅，上卦乾為剛健。以和悅態度回應剛強者，故能履險如夷。九五爻中正，履帝位而無愧。","outcomes":{"outcome_1":"依循禮法規矩而行，即便登上高位也能光明磊落、問心無愧。"}}},"xiang_zhuan":{"original":"象曰：上天下澤，履；君子以辯上下，定民志。","explanation":{"image":"天在高處，澤在低處，上下尊卑秩序分明。","inspiration":"君子應明辨上下尊卑與禮規，從而安定大眾的志向與行為規範。"}},"core_takeaways":["循禮而行：注重應對進退的禮儀與規矩，降低伴君如伴虎的風險。","和悅處險：面對強權或危機時，保持和藹態度與彈性應對。","腳踏實地：言行一致，將想法落實為具體的履踐行動。"]},
+        {"gua_number":11,"gua_name":"泰","full_name":"地天泰","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"泰：小往大來，吉亨。","explanation":{"overall":"天地交泰，陰陽和諧。付出較少而收穫巨大，萬事通達吉利。","keywords":[{"term":"小往大來","meaning":"付出微小（陰去），迎來盛大（陽來），象徵形勢轉好。"},{"term":"吉亨","meaning":"吉祥且通達無阻。"}]}},"tuan_zhuan":{"original":"彖曰：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。","explanation":{"structure_analysis":"天地之氣相互交融，上下溝通無礙；內心剛健而外表順應，君子勢力增長，小人勢力退縮。","outcomes":{"outcome_1":"上下同心協力，志向一致。","outcome_2":"正道盛行，事業進入黃金時期。"}}},"xiang_zhuan":{"original":"象曰：天地交，泰；后以裁成天地之道，輔相天地之宜，以左右民。","explanation":{"image":"天在下地在上，天地之氣交融，象徵「泰」。","inspiration":"君主應當順應天地自然規律，因勢利導，治理並造福百姓。"}},"core_takeaways":["通力合作：上下溝通順暢是事業成功的基石。","順勢而為：把握好時機，乘勝追擊以擴大成果。","居安思危：盛極之時仍要保持謙遜與防範未來風險。"]},
+        {"gua_number":12,"gua_name":"否","full_name":"天地否","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"否：否之匪人，不利君子貞，大往小來。","explanation":{"overall":"天地不交，閉塞不通。此時環境不利於正人君子發揮，應堅守正道、韜光養晦。","keywords":[{"term":"否之匪人","meaning":"閉塞不通的局勢非人力所能輕易改變。"},{"term":"大往小來","meaning":"好的事物離去，壞的事物到來。"}]}},"tuan_zhuan":{"original":"彖曰：否之匪人，不利君子貞，大往小來。則是天地不交而萬物不通也，上下不交而天下無邦也。內陰而外陽，內柔而外剛，內小人而外君子，小人道長，君子道消也。","explanation":{"structure_analysis":"天地不相交合，萬物停滯；小人掌權於內，君子被排擠於外，正道衰退。","outcomes":{"outcome_1":"溝通斷絕，合作破裂。","outcome_2":"君子應隱忍自保，不與小人爭鋒。"}}},"xiang_zhuan":{"original":"象曰：天地不交，否；君子以儉德辟難，不可榮以祿。","explanation":{"image":"天在上地在下，各自獨立不相交，象徵「否」。","inspiration":"君子應收斂德行以避開災難，不可貪圖高官厚祿而違背原則。"}},"core_takeaways":["韜光養晦：逆境中不可強出頭，宜收縮防守。","堅守底線：不隨波逐流，保持內心的獨立與純潔。","等待轉機：否極自然泰來，靜待時局變化。"]},
+        {"gua_number":13,"gua_name":"同人","full_name":"天火同人","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"同人：同人於野，亨。利涉大川，利君子貞。","explanation":{"overall":"與人志同道合，團結一心。適合廣結善緣、克服艱難險阻。","keywords":[{"term":"同人於野","meaning":"在曠野上與人和睦相處，打破私心與界限。"},{"term":"利涉大川","meaning":"團結力量大，利於渡過險境、承擔重任。"}]}},"tuan_zhuan":{"original":"彖曰：同人，柔得位得中，而應乎乾，曰同人。同人曰：同人於野，亨。利涉大川，乾行也。文明以健，中正而應，君子正也。唯君子為能通天下之志。","explanation":{"structure_analysis":"六二爻得位得中且響應上卦乾天，文明與剛健相結合，能夠大公無私地團結眾人。","outcomes":{"outcome_1":"打破藩籬，引發大眾共鳴與認同。","outcome_2":"借助團隊合力克服浩大工程或挑戰。"}}},"xiang_zhuan":{"original":"象曰：天與火，同人；君子以類族辨物。","explanation":{"image":"天與火皆向上升騰，本質相近，象徵「同人」。","inspiration":"君子應當分析事物類別，求同存異，尋找真正的同路人。"}},"core_takeaways":["大公無私：摒棄宗派與私心，才能贏得真心合作。","求同存異：理解差異，基於共同目標攜手並進。","團隊力量：聚合眾人智慧與能力以突破困局。"]},
+        {"gua_number":14,"gua_name":"大有","full_name":"火天大有","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"大有：元亨。","explanation":{"overall":"豐收廣有，大吉大利。代表實力雄厚、事業達到鼎盛時期。","keywords":[{"term":"元亨","meaning":"始終通達順遂，擁有豐碩成果。"}]}},"tuan_zhuan":{"original":"彖曰：大有，柔得尊位，大中而上下應之，曰大有。其德剛健而文明，應乎天而時行，是以元亨。","explanation":{"structure_analysis":"六五爻以柔居尊位，上下群陽響應；剛健與光明並存，順應天時而行動，故能大亨。","outcomes":{"outcome_1":"得到眾人擁戴與資源支持。","outcome_2":"把握最佳時機，發揮最大價值。"}}},"xiang_zhuan":{"original":"象曰：火在天上，大有；君子以遏惡揚善，順天休命。","explanation":{"image":"太陽高懸天空，照耀萬物，象徵「大有」。","inspiration":"君子應當抑惡揚善，順應天命與社會規範，善用所擁有的資源。"}},"core_takeaways":["廣結善緣：居高位者要以柔順、寬容對待下屬與合作夥伴。","遏惡揚善：擁有資源時更應弘揚正道、回饋社會。","戒驕戒躁：豐收之際更需謹言慎行，維持榮景。"]},
+        {"gua_number":15,"gua_name":"謙","full_name":"地山謙","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"謙：亨，君子有終。","explanation":{"overall":"謙虛退讓，吉祥通達。尊高而不自居，故能獲得圓滿結果。","keywords":[{"term":"亨","meaning":"謙遜之人處處通達。"},{"term":"有終","meaning":"能堅持謙虛美德，故能善始善終。"}]}},"tuan_zhuan":{"original":"彖曰：謙，亨，天道下濟而光明，地道卑而上行。天道虧盈而益謙，地道變盈而流謙，鬼神害盈而福謙，人道惡盈而好謙。謙尊而光，卑而不可逾，君子之終也。","explanation":{"structure_analysis":"高山隱於大地之下，尊貴而能謙卑。天、地、鬼神、人皆尊崇謙遜而討厭驕盈。","outcomes":{"outcome_1":"謙虛者必獲天佑人助。","outcome_2":"越謙遜越顯現人格尊貴與光彩。"}}},"xiang_zhuan":{"original":"象曰：地中有山，謙；君子以裒多益寡，稱物平施。","explanation":{"image":"高山埋於地中，不顯露其高大，象徵「謙」。","inspiration":"君子應當調節多寡，公平合理地分配資源與利益。"}},"core_takeaways":["謙受益，滿招損：保持低調是長久立於不敗之地的關鍵。","公平客觀：衡量事物要平等待人，不以高自居。","善始善終：將謙遜貫徹到底，終將迎來好結果。"]},
+        {"gua_number":16,"gua_name":"豫","full_name":"雷地豫","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"豫：利建侯行師。","explanation":{"overall":"愉悅和樂，預作準備。利於建立功業、動員力量發展事業。","keywords":[{"term":"建侯行師","meaning":"適合委任幹部、建立組織或出兵立功。"}]}},"tuan_zhuan":{"original":"彖曰：豫，剛應而志行，順以動，豫。豫順以動，故天地如之，而況建侯行師乎？天地以順動，故日月不過，而四時不忒；聖人以順動，則刑罰清而民服。豫之時義大矣哉！","explanation":{"structure_analysis":"九四一剛回應群柔，順應人心而採取行動，故眾人歡喜響應。","outcomes":{"outcome_1":"順應趨勢而動，事半功倍。","outcome_2":"能凝聚人心，團隊充滿士氣。"}}},"xiang_zhuan":{"original":"象曰：雷出地奮，豫；先王以作樂崇德，殷薦之上帝，以配祖考。","explanation":{"image":"雷聲響徹大地，萬物振奮發舒，象徵「豫」。","inspiration":"君子應當創作音樂抒發情懷、崇尚美德，以激勵士氣與凝聚人心。"}},"core_takeaways":["預作準備：歡樂之餘不可忘乎所以，宜未雨綢繆。","順勢激勵：善用情緒與文化力量凝聚團隊共識。","防微杜漸：避免沉溺於享樂而喪失鬥志。"]},
+        {"gua_number":17,"gua_name":"隨","full_name":"澤雷隨","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"隨：元亨利貞，無咎。","explanation":{"overall":"隨順應變，隨遇而安。隨合潮流與他人，只要堅守正道即無咎害。","keywords":[{"term":"隨","meaning":"順從、跟隨、因時制宜。"},{"term":"無咎","meaning":"堅守正道就不會產生過失。"}]}},"tuan_zhuan":{"original":"彖曰：隨，剛來而下柔，動而說，隨。大亨貞，無咎，而天下隨之。隨時之義大矣哉！","explanation":{"structure_analysis":"剛健者甘於處於柔順者之下，行動帶來喜悅；能因時制宜，天下自然跟隨。","outcomes":{"outcome_1":"順應大勢，自然能獲得各方響應。","outcome_2":"隨時調整策略以適應新環境。"}}},"xiang_zhuan":{"original":"象曰：澤中有雷，隨；君子以嚮晦入息。","explanation":{"image":"澤中有雷，雷藏澤中順時而動，象徵「隨」。","inspiration":"君子應順應天時，天黑時就入室休息，懂得作息有常、隨時調整。"}},"core_takeaways":["隨機應變：不固執己見，根據現實變化彈性調整。","擇善而從：跟隨正確的人與趨勢，而非盲目從眾。","休息生息：懂得在適當時機收斂放鬆。"]},
+        {"gua_number":18,"gua_name":"蠱","full_name":"山風蠱","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"巽","symbol":"風"},"gua_ci":{"original":"蠱：元亨，利涉大川。先甲三日，後甲三日。","explanation":{"overall":"事有壞爛，整頓革新。面對積弊必須果斷改革，事前事後皆需縝密思考。","keywords":[{"term":"蠱","meaning":"壞亂、腐敗、積弊。"},{"term":"先甲三日，後甲三日","meaning":"改革前要周密調查（辛壬癸），改革後要鞏固成果（乙丙丁）。"}]}},"tuan_zhuan":{"original":"彖曰：蠱，剛上而柔下，巽而止，蠱。蠱，元亨，而天下治也。利涉大川，往有事也。先甲三日，後甲三日，終則有始，天行也。","explanation":{"structure_analysis":"內部停滯導致腐敗，但若能徹底除舊佈新，反而能化亂為治，大獲亨通。","outcomes":{"outcome_1":"勇敢清理積弊，重整秩序。","outcome_2":"舊階段結束，帶來嶄新的開始。"}}},"xiang_zhuan":{"original":"象曰：山下有風，蠱；君子以振民育德。","explanation":{"image":"山下風吹不散，空氣停滯致使物品腐爛，象徵「蠱」。","inspiration":"君子應當振奮民心、培養道德，杜絕內部腐化。"}},"core_takeaways":["直面問題：發現系統漏洞或問題，切忌掩耳盜鈴。","周密計畫：改革需有預備方案與執行後的持續追蹤。","除舊布新：化危機為轉機，建立新制度。"]},
+        {"gua_number":19,"gua_name":"臨","full_name":"地澤臨","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"臨：元亨利貞。至於八月有凶。","explanation":{"overall":"親臨督導，勢頭盛大。陽氣漸長，好運臨門，但需防範盛極而衰。","keywords":[{"term":"臨","meaning":"居高臨下、親自參與、運勢興旺。"},{"term":"八月有凶","meaning":"陽退陰長之時（盛極而衰），需未雨綢繆。"}]}},"tuan_zhuan":{"original":"彖曰：臨，剛浸而長。說而順，剛中而應，大亨以正，天之道也。至於八月有凶，消不久也。","explanation":{"structure_analysis":"陽氣逐漸浸潤生長，態度和悅而行為順應；正道光明，但事物發展必有衰退週期。","outcomes":{"outcome_1":"實力與勢力正在不斷壯大。","outcome_2":"警惕好運過去後的下行期。"}}},"xiang_zhuan":{"original":"象曰：澤上有地，臨；君子以教思無窮，容保民無疆。","explanation":{"image":"大地包容水澤，親近萬物，象徵「臨」。","inspiration":"君子應當以無窮的熱忱教導他人，以無邊的胸懷包容保護大眾。"}},"core_takeaways":["親力親為：積極參與現場，展現領導力與包容心。","把握旺運：在事業上升期全力以赴推進目標。","居安思危：好時機不會永遠持續，需防範衰退期。"]},
+        {"gua_number":20,"gua_name":"觀","full_name":"風地觀","upper_trigram":{"name":"巽","symbol":"風"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"觀：盥而不薦，有孚顒若。","explanation":{"overall":"觀察體察，樹立榜樣。誠心誠意展示道德範式，使人心悅誠服。","keywords":[{"term":"觀","meaning":"觀察、觀摩、展示榜樣。"},{"term":"盥而不薦","meaning":"如祭祀前洗手般莊嚴誠敬，不需過多繁文縟節即能感動人。"}]}},"tuan_zhuan":{"original":"彖曰：大觀在上，順而巽，中正以觀天下。觀，盥而不薦，有孚顒若，下觀而化也。觀天之神道，而四時不忒，聖人以神道設教，而天下服矣。","explanation":{"structure_analysis":"九五居高位展現尊嚴與誠信，下者觀察而受到感化；順應自然規律以教化天下。","outcomes":{"outcome_1":"以身作則，用內在德行感化他人。","outcome_2":"展現誠信與前瞻視野，贏得尊重。"}}},"xiang_zhuan":{"original":"象曰：風行地上，觀；先王以省方觀民設教。","explanation":{"image":"風吹拂在大地之上，無所不至，象徵「觀」。","inspiration":"君子應當巡視四方，體察民情風俗，並據此制定合適的教育與規範。"}},"core_takeaways":["冷靜觀察：多看少動，全盤掌握局勢再作決策。","以身作則：用行動而非言語去影響身邊的人。","體察民意：深入基層瞭解真實需求與問題。"]},
+        {"gua_number":21,"gua_name":"噬嗑","full_name":"火雷噬嗑","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"噬嗑：亨，利用獄。","explanation":{"overall":"咬碎障礙，貫通果斷。適合排除梗阻、實施刑法或清除不正之風。","keywords":[{"term":"噬嗑","meaning":"咬合、消除障礙、懲處過錯。"},{"term":"利用獄","meaning":"利於申明法紀、處理訴訟與糾紛。"}]}},"tuan_zhuan":{"original":"彖曰：頤中有物，曰噬嗑。噬嗑而亨，剛柔分，動而明，雷電合而章。順以動，預……利用獄，動而明也。","explanation":{"structure_analysis":"口中有物擋住，咬碎才能合攏；行動果斷且頭腦明察（雷電交加），故能排解障礙。","outcomes":{"outcome_1":"明察秋毫且執行力強。","outcome_2":"賞罰分明，建立清晰制度。"}}},"xiang_zhuan":{"original":"象曰：雷電，噬嗑；先王以明罰勅法。","explanation":{"image":"雷電交加，威嚴而光明，象徵「噬嗑」。","inspiration":"君子應當明察法律賞罰，整飭法紀，清除壞人壞事。"}},"core_takeaways":["排除障礙：遇到阻礙要勇於面對並果斷切除。","賞罰分明：建立明確規矩，執法公正嚴明。","雷厲風行：行動要果斷，決策要明智。"]},
+        {"gua_number":22,"gua_name":"賁","full_name":"山火賁","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"賁：亨。小利有攸往。","explanation":{"overall":"文飾修飾，禮樂包裝。適度包裝有助於事務小有進展，但不可過度。","keywords":[{"term":"賁","meaning":"飾也，文飾、裝飾、禮儀。"},{"term":"小利有攸往","meaning":"適合小規模推進或處理文化、禮儀相關事務。"}]}},"tuan_zhuan":{"original":"彖曰：賁，亨；柔來而文剛，故亨。分剛上而文柔，故小利有攸往。天文也；文明以止，人文也。觀乎天文，以察時變；觀乎人文，以化成天下。","explanation":{"structure_analysis":"剛柔交錯互相修飾；明察且適可而止（文明以止），這就是人文教化的本質。","outcomes":{"outcome_1":"用文化、禮貌與美德塑造良好氛圍。","outcome_2":"保持內部實質與外部包裝的和諧。"}}},"xiang_zhuan":{"original":"象曰：山下有火，賁；君子以明庶政，無敢折獄。","explanation":{"image":"山下有火光照耀，增添山之光彩，象徵「賁」。","inspiration":"君子應當明察各項政務，修飾禮儀，但不可僅憑外表包裝來判決重罪。"}},"core_takeaways":["適度修飾：適當的包裝與禮儀能讓溝通更順暢。","重質不重文：外表裝飾不能替代內在實力與真相。","文化教化：以軟實力與美德影響他人。"]},
+        {"gua_number":23,"gua_name":"剝","full_name":"山地剝","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"剝：不利有攸往。","explanation":{"overall":"剝落侵蝕，基礎動搖。陰盛陽衰之局，不宜主動進攻，應固守防禦。","keywords":[{"term":"剝","meaning":"剝落、侵蝕、削弱。"},{"term":"不利有攸往","meaning":"不宜有所作為或盲目擴張。"}]}},"tuan_zhuan":{"original":"彖曰：剝，剝也，柔變剛也。不利有攸往，小人長也。順而止之，觀象也。君子尚消息盈虛，天行也。","explanation":{"structure_analysis":"陰爻不斷向上侵蝕陽爻，小人勢力抬頭；應順應局勢並適時停止行動。","outcomes":{"outcome_1":"順應勢頭並停止冒險。","outcome_2":"理解萬物盛衰循環的客觀規律。"}}},"xiang_zhuan":{"original":"象曰：山附於地，剝；上以厚下，安宅。","explanation":{"image":"高山侵蝕破壞而附於大地，象徵「剝」。","inspiration":"統治者或管理者應當厚待下屬與基層，才能鞏固自身的根基。"}},"core_takeaways":["厚植根基：形勢不利時，保護基層與根本是第一要務。","隱忍自保：防範小人背後侵蝕，切勿冒進。","順應循環：接受低谷期，保存實力以待復甦。"]},
+        {"gua_number":24,"gua_name":"復","full_name":"地雷復","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"復：亨。出入無疾，朋來無咎。反復其道，七日來復，利有攸往。","explanation":{"overall":"剝極必復，一陽復始。萬物復甦，轉機出現，宜循序漸進重新出發。","keywords":[{"term":"復","meaning":"回復、復甦、重頭開始。"},{"term":"七日來復","meaning":"規律性的週期循環，生機重新萌發。"}]}},"tuan_zhuan":{"original":"彖曰：復亨，剛反也。動而以順行，是以出入無疾，朋來無咎。反復其道，七日來復，天行也。利有攸往，剛長也。復其見天地之心乎！","explanation":{"structure_analysis":"陽氣重新從最下方萌生，行動順應自然規律；微小的正向力量正在成長。","outcomes":{"outcome_1":"正向能量開始集聚升溫。","outcome_2":"從萬物復甦中體會生生不息的客觀法則。"}}},"xiang_zhuan":{"original":"象曰：雷在地中，復；先王以至日閉關，商旅不行，后不省方。","explanation":{"image":"冬至之日雷藏在地中，萌發微弱生機，象徵「復」。","inspiration":"君子應當在剛萌芽之際靜養休養，給予新力量充分生長的時間。"}},"core_takeaways":["珍惜萌芽：保護剛起步的新項目或微小轉機。","循序漸進：復甦階段不可過度操之過急，宜靜養生息。","重拾初心：回歸基本面，修正方向重新出發。"]},
+        {"gua_number":25,"gua_name":"無妄","full_name":"天雷無妄","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"無妄：元亨利貞。其匪正有眚，不利有攸往。","explanation":{"overall":"真實無妄，順乎自然。恪守正道、不存妄想則大吉；若有不實動機則招致災禍。","keywords":[{"term":"無妄","meaning":"不虛妄、真誠、順應自然規律。"},{"term":"匪正有眚","meaning":"動機不正或心存僥倖，必有災禍。"}]}},"tuan_zhuan":{"original":"彖曰：無妄，剛自外來，而為內主。動而健，剛中而應，大亨以正，天之命也。其匪正有眚，不利有攸往，無妄之往，何之矣？天命不佑，行矣哉？","explanation":{"structure_analysis":"剛健的力量為內部主導，行動強健且符合正道；違背真誠與自然天命者不會得到保佑。","outcomes":{"outcome_1":"腳踏實地者獲得天佑。","outcome_2":"心存僥倖必將遭遇意外挫折。"}}},"xiang_zhuan":{"original":"象曰：天下雷行，物與無妄；先王以茂對時，育萬物。","explanation":{"image":"天雷隆隆響徹天下，萬物順應自然規律生長，象徵「無妄」。","inspiration":"君子應當順應時節，養育萬物，不加人為妄為。"}},"core_takeaways":["腳踏實地：摒棄投機取巧與不切實際的幻想。","保持真誠：以誠信待人接物，遵從客觀規律。","避免妄動：缺乏正當理由時，切勿盲目採取行動。"]},
+        {"gua_number":26,"gua_name":"大畜","full_name":"山天大畜","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"大畜：利貞，不家食吉，利涉大川。","explanation":{"overall":"大為積蓄、養育與阻止。胸懷大志，廣納賢才與德行，不局限於家中求食，宜積極出外發展。","keywords":[{"term":"利貞","meaning":"堅守正道有利。"},{"term":"不家食吉","meaning":"不單在自家吃飯，宜服務社會、食祿於朝或廣納賢才，吉利。"},{"term":"利涉大川","meaning":"利於克服險阻，冒險前行或經營重大事業。"}]}},"tuan_zhuan":{"original":"彖曰：大畜，剛健篤實輝光，日新其德，剛上而尚賢。能止健，大正也。不家食吉，養賢也。利涉大川，應乎天也。","explanation":{"structure_analysis":"下乾健、上艮止，內部剛健實質且具輝光，能止健而不妄動；剛爻在上，尊尚賢能。","outcomes":{"outcome_1":"不家食吉，指養育賢能之人。","outcome_2":"利涉大川，順應天道規律而行。"}}},"xiang_zhuan":{"original":"象曰：天在山中，大畜；君子以多識前言往行，以畜其德。","explanation":{"image":"天在山中，象徵極大的包容與積蓄。","inspiration":"君子應多記誦前人的言論與行跡，藉此積蓄自己的德行與學識。"}},"core_takeaways":["充實自我：重視德行與學識的日新月異。","尊尚賢能：廣納人材，重視賢達。","蓄勢待發：具備堅實基礎後，敢於承擔重任與遠行。"]},
+        {"gua_number":27,"gua_name":"頤","full_name":"山雷頤","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"頤：貞吉。觀頤，自求口實。","explanation":{"overall":"頤為養育、飲食與頤養。觀察養育之道，並以正當途徑獲取生活與精神所需。","keywords":[{"term":"貞吉","meaning":"堅守正道則獲吉。"},{"term":"觀頤","meaning":"觀察養育他人與養育自己的方式與對象。"},{"term":"自求口實","meaning":"依靠自己的努力來尋求衣食與養生之道。"}]}},"tuan_zhuan":{"original":"彖曰：頤，貞吉，養正則吉也。觀頤，觀其所養也；自求口實，觀其自養也。天地養萬物，聖人養賢以及萬民，頤之時大矣哉！","explanation":{"structure_analysis":"上止下動，如嘴唇嚼食。養育必須遵循正道才能獲得吉利。","outcomes":{"outcome_1":"養正則吉，心念與飲食修養皆需純正。","outcome_2":"天地聖人皆重養育，順應頤養的時勢意義重大。"}}},"xiang_zhuan":{"original":"象曰：山下有雷，頤；君子以慎言語，節飲食。","explanation":{"image":"山下有雷動，象徵咀嚼與頤養。","inspiration":"君子應謹慎說話以養德，節制飲食以養體。"}},"core_takeaways":["慎言節食：修身養性，重視病從口入、禍從口出。","自食其力：靠正當方式養活自己與家人。","養正持純：不論自養或養人，都要正當純真。"]},
+        {"gua_number":28,"gua_name":"大過","full_name":"澤風大過","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"大過：棟撓，利有攸往，亨。","explanation":{"overall":"大過為重大過度或重擔。棟樑彎曲，壓力極大，但只要具備非常之才，積極採取行動，依然能亨通。","keywords":[{"term":"棟撓","meaning":"房屋棟樑彎曲，象徵承受過度負擔與危機。"},{"term":"利有攸往","meaning":"利於有所前往、積極轉變或採取行動。"}]}},"tuan_zhuan":{"original":"彖曰：大過，大者過也。棟撓，本末弱也。剛過而中，巽而說行，利有攸往，乃亨。大過之時大矣哉！","explanation":{"structure_analysis":"陽爻過多居中，初六與上六陰爻在首尾（本末弱）；雖然負擔極重，但陽剛得中，且能謙遜悅動，故能化險為夷。","outcomes":{"outcome_1":"剛強過度但得中道，具備非常時期的應變力。","outcome_2":"勇於突破現狀，有利於往前發展。"}}},"xiang_zhuan":{"original":"象曰：澤滅木，大過；君子以獨立不懼，遁世無悶。","explanation":{"image":"澤水淹沒樹木，象徵非常之景與極大危機。","inspiration":"君子遇到非常時期應獨立不懼，即使隱退避世也不感到煩悶。"}},"core_takeaways":["承擔重任：在非常時期要展現非凡勇氣與責任感。","獨立不懼：面對危機保持定力，不隨波逐流。","彈性應變：剛柔相濟，切忌硬碰硬導致折斷。"]},
+        {"gua_number":29,"gua_name":"坎","full_name":"坎為水","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"坎","symbol":"水"},"gua_ci":{"original":"習坎：有孚，維心亨，行有尚。","explanation":{"overall":"習坎為重重險陷。面對接踵而至的困難，需保持心中誠信與信念，堅定前行將受到尊崇。","keywords":[{"term":"習坎","meaning":"重重複複的陷阱或險境。"},{"term":"有孚","meaning":"心中擁有誠信與明確信念。"},{"term":"維心亨","meaning":"只要內心通達堅定，就能化解危機。"},{"term":"行有尚","meaning":"勇往直前會得到推崇與肯定。"}]}},"tuan_zhuan":{"original":"彖曰：習坎，重險也。水流而不盈，行險而不失其信。維心亨，乃以剛中也。行有尚，往有功也。天險不可升也，地險山川丘陵也，王公設險以守其國，坎時用大矣哉！","explanation":{"structure_analysis":"上下皆坎，險陷重重。水流源源不絕且不失其信，陽剛居中代表內心剛健純正。","outcomes":{"outcome_1":"身處險境依然保持誠信不變。","outcome_2":"勇敢前往必能克服險阻、建立功業。"}}},"xiang_zhuan":{"original":"象曰：水洙至，習坎；君子以常德行，習教事。","explanation":{"image":"水流源源不絕、接連而至，象徵習坎。","inspiration":"君子應保持恆常的德行，熟習並實踐政教事務。"}},"core_takeaways":["堅守信念：越是身處逆境，越要維持誠信與內心光明。","迎難而上：面對重重考驗，唯有堅持不懈才能穿過險境。","習以為常：將困難視為磨練，不斷修養道德技能。"]},
+        {"gua_number":30,"gua_name":"離","full_name":"離為火","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"離：利貞，亨。畜牝牛，吉。","explanation":{"overall":"離為附著、光明與火。光明需要依附於正道，發揮溫和順從（如母牛）的精神則吉。","keywords":[{"term":"利貞","meaning":"利於堅守純正正道。"},{"term":"畜牝牛，吉","meaning":"養育溫順的母牛象徵柔順持正，可獲吉利。"}]}},"tuan_zhuan":{"original":"彖曰：離，麗也。日月麗乎天，百穀草木麗乎土，重明以麗乎正，乃化成天下。柔麗乎中正，故亨；是以畜牝牛吉也。","explanation":{"structure_analysis":"「麗」即附著與光明。日月依附於天，草木依附於地，光明依附於中正，便能教化天下。","outcomes":{"outcome_1":"以中正光明之德教化天下。","outcome_2":"保持柔順溫和的精神能帶來順遂。"}}},"xiang_zhuan":{"original":"象曰：明兩作，離；大人以繼明照於四方。","explanation":{"image":"光明接連興起，象徵離卦。","inspiration":"大人應不斷延續光明之德，照亮四面八方。"}},"core_takeaways":["依附正道：依附正確的平台與觀念，才能發揮潛能。","柔順謙和：學習母牛般溫順包容的精神。","發揚光明：傳播智慧與正能量，照亮他人。"]},
+        {"gua_number":31,"gua_name":"咸","full_name":"澤山咸","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"咸：亨，利貞，取女吉。","explanation":{"overall":"咸為感應、交感與情感交流。男女互有感應，以真誠與正道相交，娶妻結婚大吉。","keywords":[{"term":"咸","meaning":"感應，無心之感。"},{"term":"取女吉","meaning":"迎娶女子大吉，象徵感情與人際關係的和諧建立。"}]}},"tuan_zhuan":{"original":"彖曰：咸，感也。柔上而剛下，二氣感應以相與，止而說，男下女，是以亨利貞，取女吉也。天地感而萬物化生，聖人感人心而天下和平。觀其所感，而天地萬物之情可見矣！","explanation":{"structure_analysis":"下山止、上澤悅，山澤通氣；少男屈居少女之下，代表謙遜求交，故感應自然通暢。","outcomes":{"outcome_1":"天地感應化生萬物，感應順暢帶來生機。","outcome_2":"真誠感應人心，促進和平和諧。"}}},"xiang_zhuan":{"original":"象曰：山上有澤，咸；君子以虛受人。","explanation":{"image":"山上有沼澤，山虛受水，象徵互相感應。","inspiration":"君子應保持虛懷若谷的心態，去接受與包容他人。"}},"core_takeaways":["虛懷若谷：保持謙虛開放，才能與人產生良性感應。","真誠互動：以正道與真誠待人，感情與合作自然順遂。","同理感應：理解他人需求，達到和諧共贏。"]},
+        {"gua_number":32,"gua_name":"恆","full_name":"雷風恆","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"恆：亨，無咎，利貞，利有攸往。","explanation":{"overall":"恆為恆久、持之以恆。保持長久不變的正德，則能無咎且通達，利於長遠發展。","keywords":[{"term":"無咎","meaning":"沒有災禍過錯。"},{"term":"利貞","meaning":"利於堅守恆常的正道。"},{"term":"利有攸往","meaning":"利於長遠推進與積極發展。"}]}},"tuan_zhuan":{"original":"彖曰：恆，久也。剛上而柔下，雷風相與，巽而動，剛柔皆應，恆。恆亨無咎利貞，久於其道也。天地之道，恆久而不已也。利有攸往，終則有始也。","explanation":{"structure_analysis":"雷動風散相輔相成，下巽順、上震動，動靜有常，長久遵循正道。","outcomes":{"outcome_1":"長久堅持於正確的道路。","outcome_2":"終點即是新的起點，循環往復，生生不息。"}}},"xiang_zhuan":{"original":"象曰：雷風，恆；君子以立不易方。","explanation":{"image":"雷與風互相呼應，長久交作，象徵恆卦。","inspiration":"君子應立身定持，不輕易改變正確的方向與原則。"}},"core_takeaways":["持之以恆：認定正確的方向就要堅持到底。","立不易方：原則與操守不可因外界誘惑而輕易動搖。","動靜有常：在變動中保持內心的穩定與規律。"]},
+        {"gua_number":33,"gua_name":"遯","full_name":"天山遯","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"遯：亨，小利貞。","explanation":{"overall":"遯為退避、隱退。陰氣漸長，君子適時退避以保存實力，退避得當亦能亨通。","keywords":[{"term":"遯","meaning":"退避、隱退。"},{"term":"小利貞","meaning":"在小事上堅守正道，大局則宜退不宜強進。"}]}},"tuan_zhuan":{"original":"彖曰：遯亨，遯而亨也。剛當位而應，與時行也。小利貞，浸而長也。遯之時義大矣哉！","explanation":{"structure_analysis":"下二陰爻逐漸向上侵蔓（陰長陽消），君子順應時勢主動退避，故能保持亨通。","outcomes":{"outcome_1":"順應時勢而行動，不與小人強爭。","outcome_2":"以退為進，保存實力。"}}},"xiang_zhuan":{"original":"象曰：天下有山，遯；君子以遠小人，不惡而嚴。","explanation":{"image":"天下有山，山高天遠，象徵退避遠離。","inspiration":"君子應疏遠小人，不需要心懷厭惡，只需保持嚴肅不苟的距離。"}},"core_takeaways":["明哲保身：形勢不利時主動退讓，非懦弱而是智慧。","遠離小人：保持安全距離，不惡言相向但嚴守分寸。","順應時勢：審時度勢，等待時機反彈。"]},
+        {"gua_number":34,"gua_name":"大壯","full_name":"雷天大壯","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"大壯：利貞。","explanation":{"overall":"大壯為強盛、壯大。陽氣強盛，實力雄厚，但極易衝動，必須堅守正道與禮法。","keywords":[{"term":"大壯","meaning":"大為盛大，陽爻四盛於下。"},{"term":"利貞","meaning":"必須堅守正道，不可仗勢欺人或魯莽行事。"}]}},"tuan_zhuan":{"original":"彖曰：大壯，大者壯也。剛以動，故壯。大壯利貞，大者正也。正大而天地之情可見矣！","explanation":{"structure_analysis":"下乾健、上震動，剛健而行動，力量極強。「大者正也」，唯有正當的強盛才是真正的壯大。","outcomes":{"outcome_1":"盛大必須建立於純正基礎之上。","outcome_2":"正大光明，彰顯天地之至情。"}}},"xiang_zhuan":{"original":"象曰：雷在天上，大壯；君子以非禮弗履。","explanation":{"image":"雷在天上響亮聲威，象徵強盛壯大。","inspiration":"君子實力強盛時，更要以禮約束自己，不合乎禮的事絕對不做。"}},"core_takeaways":["盛而能戒：實力強大時切忌得意忘形、仗勢凌人。","克己復禮：用規範與正道來約束膨脹的力量。","正大光明：行事正派，力量方能長久。"]},
+        {"gua_number":35,"gua_name":"晉","full_name":"火地晉","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"晉：康侯用錫馬蕃庶，晝日三接。","explanation":{"overall":"晉為前進、升晉與光明。如太陽升起於大地之上，賢能之士受到君王重用，給予豐厚賞賜。","keywords":[{"term":"康侯","meaning":"使國家安康的功臣侯爵。"},{"term":"錫馬蕃庶","meaning":"賜予眾多良馬與賞賜。"},{"term":"晝日三接","meaning":"一天之內多次接見，極受重用。"}]}},"tuan_zhuan":{"original":"彖曰：晉，進也。明出地上，順而麗乎大明，柔進而上行。是以康侯用錫馬蕃庶，晝日三接也。","explanation":{"structure_analysis":"下坤順、上離明，太陽自地面升起。柔爻向上推進，順應光明，獲致大吉昌盛。","outcomes":{"outcome_1":"光明展露，前途無量。","outcome_2":"循序漸進，獲得上級賞識。"}}},"xiang_zhuan":{"original":"象曰：明出地上，晉；君子以自昭明德。","explanation":{"image":"太陽升起於大地之上，普照萬物，象徵晉升。","inspiration":"君子應當自己彰顯光明的德行，發揮才能與智慧。"}},"core_takeaways":["展現才能：積極向上發揮優勢，爭取賞識。","自昭明德：不斷提升自我品德與修養。","順勢而升：結合順從與智慧，平穩步步高升。"]},
+        {"gua_number":36,"gua_name":"明夷","full_name":"地火明夷","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"明夷：利艱貞。","explanation":{"overall":"明夷為光明受損、黑暗降臨。在艱難與困境中，利於堅守正道，韜光養晦以求自保。","keywords":[{"term":"明夷","meaning":"光明被傷害或沉入地下。"},{"term":"利艱貞","meaning":"在艱難困苦中堅守正道，保持內心光明。"}]}},"tuan_zhuan":{"original":"彖曰：明入地中，明夷。內文明而外柔順，以蒙大難，文王以之。利艱貞，晦其明也。內難而能正其志，箕子以之。","explanation":{"structure_analysis":"光明（離）進入大地（坤）之下。內心聰明睿智，外表謙遜柔順，以此避開大難。","outcomes":{"outcome_1":"隱藏自己的光芒與鋒芒（韜光養晦）。","outcome_2":"即便身處黑暗險境，依然內心正固。"}}},"xiang_zhuan":{"original":"象曰：明入地中，明夷；君子以蒞眾，用晦而明。","explanation":{"image":"太陽落入地底，象徵黑暗時代。","inspiration":"君子治理大眾時，外表看似含糊包容，內心卻洞若觀火（大智若愚）。"}},"core_takeaways":["韜光養晦：局勢黑暗時不逞強，適度隱藏鋒芒。","堅守初心：環境再惡劣，內心信念絕不妥協。","大智若愚：外展柔順、內持明察，冷靜渡過難關。"]},
+        {"gua_number":37,"gua_name":"家人","full_name":"風火家人","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"家人：利女貞。","explanation":{"overall":"家人為家庭、家道。重視家庭倫理與內部管理，利於女性堅守正道，齊家乃能治國。","keywords":[{"term":"利女貞","meaning":"利於婦女持守正道，象徵內政與基礎管理穩固。"}]}},"tuan_zhuan":{"original":"彖曰：家人，女正位乎內，男正位乎外，男女正，天地之大義也。家人有嚴君焉，父母之謂也。父父，子子，兄兄，弟弟，夫夫，婦婦，而家道正；正家而天下定矣。","explanation":{"structure_analysis":"下離明、上巽順，火生風起。男女各安其位，父母盡責，各司其職，則家道正、天下定。","outcomes":{"outcome_1":"家庭內部倫理規範確立。","outcome_2":"基礎穩固則整體事業穩定。"}}},"xiang_zhuan":{"original":"象曰：風自火出，家人；君子以言有物，而行有恒。","explanation":{"image":"風從火中生出，象徵自內而外、由家及外。","inspiration":"君子說話要有實質內容，行為要有恆心規律，立好表率。"}},"core_takeaways":["各司其職：團隊或家庭中成員各安其位、恪盡職守。","修身齊家：先管理好內部基礎，再向外擴張發展。","言行有恆：以身作則，建立清晰規範與秩序。"]},
+        {"gua_number":38,"gua_name":"睽","full_name":"火澤睽","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"睽：小事吉。","explanation":{"overall":"睽為背離、矛盾與異同。火向上炎，澤水向下流，志趣不同。此時不宜做大事，僅小事吉利。","keywords":[{"term":"睽","meaning":"背離、分歧、不和睦。"},{"term":"小事吉","meaning":"在小事上可尋求妥協共識，不宜推行重大改革。"}]}},"tuan_zhuan":{"original":"彖曰：睽，火動而上，澤動而下，二女同居，其志不同行。說而麗乎明，柔進而上行，得中而應乎剛，是以小事吉。天地睽而其事同也，男女睽而其志通也，萬物睽而其事類也。睽之時用大矣哉！","explanation":{"structure_analysis":"火上澤下，性質相反。但兌悅附於離明，雖有分歧異同，若能求同存異，仍有其價值。","outcomes":{"outcome_1":"在分歧中尋求共通點。","outcome_2":"處理小規模事務依然能獲吉。"}}},"xiang_zhuan":{"original":"象曰：上火下澤，睽；君子以同而異。","explanation":{"image":"火在上、澤在下，兩者背道而馳，象徵睽卦。","inspiration":"君子在大原則上求同，在具體細節與個性上保持包容與差異（和而不同）。"}},"core_takeaways":["和而不同：尊重差異，包容不同意見。","求同存異：化解分歧，尋找最大公約數。","量力而行：面對嚴重分歧時，暫緩重大計畫，從小事著手。"]},
+        {"gua_number":39,"gua_name":"蹇","full_name":"水山蹇","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"蹇：利西南，不利東北；利見大人，貞吉。","explanation":{"overall":"蹇為艱難、停滯不前。前有大水險陷，後有高山阻擋。此時宜往平坦處（西南）走，尋求貴人指引。","keywords":[{"term":"蹇","meaning":"跛足、艱難跛行。"},{"term":"利西南，不利東北","meaning":"西南平易利於退守通達，東北山險利於避開。"},{"term":"利見大人","meaning":"利於尋求賢達或權貴幫忙化解危機。"}]}},"tuan_zhuan":{"original":"彖曰：蹇，難也，險在前也。見險而能止，知矣哉！蹇利西南，往得中也；不利東北，其道窮也。利見大人，往有功也。當位貞吉，以正邦也。蹇之時用大矣哉！","explanation":{"structure_analysis":"前有坎險、後有艮止。看見危險能夠適時停止，是明智表現。尋求大人協助可建功。","outcomes":{"outcome_1":"見險即止，不冒然蠻幹。","outcome_2":"拜見大人指引能克服險阻。"}}},"xiang_zhuan":{"original":"象曰：山上有水，蹇；君子以反身修德。","explanation":{"image":"高山上有積水險地，行走極難，象徵蹇卦。","inspiration":"君子遇到困境時，應當反省自我、修養德行，從內部尋求突破。"}},"core_takeaways":["知止避險：前有危險時切勿硬闖，適時停下思考。","反躬自省：遇到挫折多從自身尋找原因與改進點。","尋求援助：積極向有經驗的貴人或專家請教。"]},
+        {"gua_number":40,"gua_name":"解","full_name":"雷水解","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"坎","symbol":"水"},"gua_ci":{"original":"解：利西南，無所往，其來復吉。有攸往，夙吉。","explanation":{"overall":"解為解開、緩解與解除困境。險難消除，宜休養生息；若有未竟之事，宜快速行動處理。","keywords":[{"term":"解","meaning":"解除、化解、紓解。"},{"term":"無所往，其來復吉","meaning":"如果沒有特定目標，返回原地休養生息最為吉利。"},{"term":"有攸往，夙吉","meaning":"若有必須處理的事情，及早（夙）行動大吉。"}]}},"tuan_zhuan":{"original":"彖曰：解，險以動，動而免乎險，解。解利西南，往得眾也。其來復吉，乃得中也。有攸往夙吉，往有功也。天地解而雷雨作，雷雨作而百果草木皆甲拆，解之時大矣哉！","explanation":{"structure_analysis":"下坎險、上震動，藉由行動脫離險境。如雷雨交加解除悶熱，萬物萌芽生長。","outcomes":{"outcome_1":"採取行動脫離危險。","outcome_2":"及早解決殘留問題，獲致成功。"}}},"xiang_zhuan":{"original":"象曰：雷雨作，解；君子以赦過宥罪。","explanation":{"image":"春雷轟鳴、降下甘霖，解除生機壓抑，象徵解卦。","inspiration":"君子應當學習天地解凍之意，寬恕他人的過錯，赦免罪過。"}},"core_takeaways":["把握時機：危機解除後，殘留問題要迅速雷厲風行地解決。","休養生息：無大事時安心修養，不折騰。","寬宏大量：學會原諒與放下，解開人心與人際糾葛。"]},
+        {"gua_number":41,"gua_name":"損","full_name":"山澤損","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"損：有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享。","explanation":{"overall":"損為減損、損下益上。減損過度的欲望或資源以成就長遠。只要內心誠信，即便祭品簡單（二簋）也能獲大吉。","keywords":[{"term":"損","meaning":"減損、克制。"},{"term":"有孚，元吉","meaning":"保持內心誠信，大吉昌順。"},{"term":"二簋可用享","meaning":"兩盤簡單食物亦可祭祀，重在誠意而非形式繁文縟節。"}]}},"tuan_zhuan":{"original":"彖曰：損，損下益上，其道上行。損而有孚，元吉，無咎，可貞，利有攸往。曷之用，二簋可用享，二簋應有時。損剛益柔有時，損益盈虛，與時偕行。","explanation":{"structure_analysis":"減損下卦（陽爻）增益上卦。減損欲望、奉獻誠心，損與益皆需順應時勢與時機。","outcomes":{"outcome_1":"損益變化要與時勢同步前進。","outcome_2":"誠信是減損與奉獻的核心。"}}},"xiang_zhuan":{"original":"象曰：山下有澤，損；君子以懲忿窒慾。","explanation":{"image":"山下有沼澤，山深澤廣，象徵適度減損。","inspiration":"君子應克制憤怒（懲忿），堵塞過度的欲望（窒慾）。"}},"core_takeaways":["克己自律：主動減損負面情緒與過度欲望。","重質不重量：誠意與實質遠比表面繁文縟節重要。","靈活損益：根據時勢決定何時該付出、何時該收穫。"]},
+        {"gua_number":42,"gua_name":"益","full_name":"風雷益","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"益：利有攸往，利涉大川。","explanation":{"overall":"益為增益、損上益下。上級惠及下級，集體受益。此時力量充沛，利於大膽前進與克服險阻。","keywords":[{"term":"益","meaning":"增益、助益。"},{"term":"利有攸往","meaning":"利於積極推進行動與發展。"},{"term":"利涉大川","meaning":"利於渡過大河，承擔重大風險事業。"}]}},"tuan_zhuan":{"original":"彖曰：益，損上益下，民說無疆。自上下下，其道大光。利有攸往，中正有慶。利涉大川，木道乃行。益動而巽，日進無疆。天施地生，其益無方。凡益之道，與時偕行。","explanation":{"structure_analysis":"下震動、上巽順，風雷交加助長勢頭。管理者惠澤下屬，民心大悅，事業蓬勃發展。","outcomes":{"outcome_1":"惠及他人，獲得無限推崇與支持。","outcome_2":"日日進步，前途不可限量。"}}},"xiang_zhuan":{"original":"象曰：風雷，益；君子以見善則遷，有過則改。","explanation":{"image":"風與雷互相助長，象徵增益。","inspiration":"君子看到別人的善行就立即學習跟進（見善則遷），發現自己的過錯就立刻改正（有過則改）。"}},"core_takeaways":["利他共贏：主動讓利或幫助他人，最終回饋自身。","勇於改過：看齊優點，果斷修正缺點提升自我。","乘勝追擊：在充沛與順遂時，勇敢開拓大事業。"]},
+        {"gua_number":43,"gua_name":"夬","full_name":"澤天夬","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"乾","symbol":"天"},"gua_ci":{"original":"夬：揚於王庭，孚號，有厲，告自邑，不利即絨，利有攸往。","explanation":{"overall":"夬為決斷、決裂。五陽驅決一陰，正義清除邪惡。要在公眾場合公布罪狀，保持警惕，不宜動用武力蠻幹，宜決斷前行。","keywords":[{"term":"夬","meaning":"決斷、清除。"},{"term":"揚於王庭","meaning":"在朝廷或公眾場合公開攤牌宣示。"},{"term":"不利即絨","meaning":"不宜直接使用武力或暴力硬碰硬。"}]}},"tuan_zhuan":{"original":"彖曰：夬，決也，剛決柔也。健而說，決而和。揚於王庭，柔乘五剛也。孚號有厲，其危乃光也。告自邑不利即絨，所尚乃窮也。利有攸往，剛長乃終也。","explanation":{"structure_analysis":"下乾健、上兌悅，力量強大且決斷和諧。正道陽氣即將全面戰勝陰邪。","outcomes":{"outcome_1":"陽剛決除陰柔，正義戰勝邪惡。","outcome_2":"決斷時兼顧溝通與策略，不流於暴戾。"}}},"xiang_zhuan":{"original":"象曰：澤上於天，夬；君子以施祿及下，居德則忌。","explanation":{"image":"澤水上升於天際，積水極高即將決堤，象徵決斷。","inspiration":"君子應廣施恩祿給下屬，忌諱居功自傲、停滯不前。"}},"core_takeaways":["果斷處事：當機立斷清除禍患，切忌猶豫不決。","講究策略：決斷需正當合法，不可流於蠻幹暴力。","居安思危：勝利前夕更要保持高度警惕。"]},
+        {"gua_number":44,"gua_name":"姤","full_name":"天風姤","upper_trigram":{"name":"乾","symbol":"天"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"姤：女壯，勿用取女。","explanation":{"overall":"姤為相遇、不期而遇。一陰爻在下滋生，勢頭強悍（女壯），此時不宜與其締結婚姻，防範微小不良因素擴大。","keywords":[{"term":"姤","meaning":"相遇、邂逅。"},{"term":"女壯","meaning":"陰柔力量過於強悍或不正。"},{"term":"勿用取女","meaning":"不宜娶這樣的女子，防範不良誘惑或風險。"}]}},"tuan_zhuan":{"original":"彖曰：姤，遇也，柔遇剛也。勿用取女，不可與長也。天地相遇，品物咸章也。剛遇中正，天下大行也。姤之時義大矣哉！","explanation":{"structure_analysis":"一陰始生於五陽之下。相遇雖能激發萬物，但陰氣漸長，若不加防範則無法長久。","outcomes":{"outcome_1":"不當的結合或風險無法持久發展。","outcome_2":"正當適時的相遇能繁衍萬物。"}}},"xiang_zhuan":{"original":"象曰：天下有風，姤；后以施命誥四方。","explanation":{"image":"天下有風吹拂，無所不至，象徵相遇與號令頒布。","inspiration":"君王或管理者應如風般將命令與教化頒布傳達至四方。"}},"core_takeaways":["防微杜漸：從小隱患剛出現時就提高警惕。","慎重選擇：面對不期而遇的誘惑或合作，需冷靜評估。","廣宣號令：善用相遇的契機傳播理念與指令。"]},
+        {"gua_number":45,"gua_name":"萃","full_name":"澤地萃","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"坤","symbol":"地"},"gua_ci":{"original":"萃：亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。","explanation":{"overall":"萃為聚集、薈萃。人才與資源匯聚。君王至宗廟祭祀，利於拜見貴人與團隊領袖，付出重代價（大牲）大吉，宜積極有所作為。","keywords":[{"term":"萃","meaning":"聚集、會合。"},{"term":"王假有廟","meaning":"君王來到宗廟，凝聚人心與精神。"},{"term":"用大牲吉","meaning":"使用豐厚的祭品，象徵願意投入重資本或真誠。"}]}},"tuan_zhuan":{"original":"彖曰：萃，聚也。順以說，剛中而應，故聚也。王假有廟，致孝享也。利見大人亨，聚以正也。用大牲吉利有攸往，順天命也。觀其所聚，而天地萬物之情可見矣！","explanation":{"structure_analysis":"下坤順、上兌悅，九五爻剛中相應。人們懷著喜悅與順從聚集在一起，正道凝聚人心。","outcomes":{"outcome_1":"以正道聚集團結人群。","outcome_2":"順應天命與大勢採取行動。"}}},"xiang_zhuan":{"original":"象曰：澤上於地，萃；君子以除戎器，戒不虞。","explanation":{"image":"沼澤匯聚於大地之上，象徵水聚成澤。","inspiration":"人多聚集之處易生摩擦，君子應修理武器防具，提防意料之外的突發事件（戒不虞）。"}},"core_takeaways":["凝聚人心：以正道、信念與共同目標匯聚團隊。","居安思危：人群與資源高度集中時，更需防範突發風險。","捨得投入：願意投入關鍵資源（大牲），方能成就大事。"]},
+        {"gua_number":46,"gua_name":"升","full_name":"地風升","upper_trigram":{"name":"坤","symbol":"地"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"升：元亨，用見大人，勿恤，南征吉。","explanation":{"overall":"升卦代表上升、成長與積累。順應時勢、積極作為，主動尋求貴人相助，勇敢向前推進會有大吉的成果。","keywords":[{"term":"元亨","meaning":"極為亨通。"},{"term":"用見大人，勿恤","meaning":"利於前往拜見賢達之人或貴人，不必憂慮不安，結果必然良好。"},{"term":"南征吉","meaning":"向南方前進或積極採取行動是吉利的。象徵走向光明與發展。"}]}},"tuan_zhuan":{"original":"彖曰：柔以時升，巽而順，剛中而應，是以大亨。用見大人，勿恤；有慶也。南征吉，志行也。","explanation":{"structure_analysis":"下卦巽為謙遜，上卦坤為順從，能順應時勢上升；九二爻剛中且與上卦相應，內實而外有呼應，故能大亨。","outcomes":{"outcome_1":"去拜見大人不用憂慮，會帶來值得慶賀的好結果。","outcome_2":"向南前進大吉，代表內心的志向與抱負得以貫徹執行。"}}},"xiang_zhuan":{"original":"象曰：地中生木，升；君子以順德，積小以高大。","explanation":{"image":"樹木從大地之中破土而出、不斷向上生長，象徵「升」。","inspiration":"君子應順應美德，從點滴微小的努力與修養做起，日積月累，最終成就高大宏偉的事業與品德。"}},"core_takeaways":["循序漸進：積小以高大，穩紮穩打才能持續上升。","謙順與剛中兼備：對外謙遜順應，對內保持堅定實力。","借力使力：勇敢尋求能指引方向的貴人或合作夥伴。","積極執行：認準正確方向放手去做，志向終能實現。"]},
+        {"gua_number":47,"gua_name":"困","full_name":"澤水困","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"坎","symbol":"水"},"gua_ci":{"original":"困：亨，貞，大人吉，無咎，有言不信。","explanation":{"overall":"水在澤下，澤中無水，象徵身處困境。此時唯有守正、固守德行，才能力挽狂瀾，言語辯解無益。","keywords":[{"term":"亨，貞","meaning":"身困而心亨，堅守正道。"},{"term":"大人吉，無咎","meaning":"有德君子能安於困境、履險如夷，故得吉且無咎害。"},{"term":"有言不信","meaning":"此時多作解釋不會有人相信，應以實踐行動替代多言。"}]}},"tuan_zhuan":{"original":"彖曰：困，剛揜也。險以說，困而不失其所亨，其唯君子乎！貞大人吉，以剛中也。有言不信，尚口乃窮也。","explanation":{"structure_analysis":"陽爻被陰爻掩蓋困住，但內有坎險卻能外保持兌悅，處困境而不失內心的通達與樂天知命。","outcomes":{"outcome_1":"剛中之德使君子在困境中依然獲得吉利。","outcome_2":"單靠口舌辯解只會陷入更深的困境。"}}},"xiang_zhuan":{"original":"象曰：澤無水，困；君子以致命遂志。","explanation":{"image":"水漏於澤下，大澤枯竭無水，象徵窮困窘迫。","inspiration":"君子應當在此時捨生取義，不因環境困厄而改變自己的堅定志向。"}},"core_takeaways":["身困心亨：環境受限時，內心不可自暴自棄。","少說多做：困境中多言無益，用行動證明能力。","考驗品德：逆境是檢驗大人與君子意志的最佳時刻。"]},
+        {"gua_number":48,"gua_name":"井","full_name":"水風井","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"井：改邑不改井，無喪無得，往來井井。汔至，亦未繘井，羸其瓶，凶。","explanation":{"overall":"村落可改，井水不移，象徵修養源頭、養人之德。但水井若缺乏維護或功虧一潰，則功敗垂成。","keywords":[{"term":"改邑不改井","meaning":"外在環境改變，但內在根本與養人之道歷久彌新。"},{"term":"汔至，亦未繘井","meaning":"水快要打上來了，但汲水繩還不夠長。"},{"term":"羸其瓶，凶","meaning":"打水的水瓶毀壞破裂，導致功虧一潰，故有凶險。"}]}},"tuan_zhuan":{"original":"彖曰：巽乎水而上水，井；井養而不窮也。改邑不改井，乃以剛中也。汔至亦未繘井，未有功也。羸其瓶，是以凶也。","explanation":{"structure_analysis":"木桶深入水下將水汲上，源源不絕滋養萬物。九二與九五剛中，象徵井水清冽純淨。","outcomes":{"outcome_1":"不斷自我充實，能源源不絕地提供價值。","outcome_2":"最後關頭若粗心大意，將前功盡棄。"}}},"xiang_zhuan":{"original":"象曰：木上有水，井；君子以勞民勸相。","explanation":{"image":"木桶在水上汲水，象徵水源不絕的井水。","inspiration":"君子應當安撫慰勞民眾，鼓勵人們互相幫助、共享資源。"}},"core_takeaways":["扎穩根基：建立不隨外界動搖的核心能力。","共享資源：如井水般滋養他人，創造長遠價值。","慎終如始：做事須堅持到最後一刻，避免功虧一潰。"]},
+        {"gua_number":49,"gua_name":"革","full_name":"澤火革","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"革：己日乃孚，元亨利貞，悔亡。","explanation":{"overall":"澤中有火，水火不相容，代表革新與變革。變革須順應時勢、掌握時機並取得信任。","keywords":[{"term":"己日乃孚","meaning":"到了變革的大勢確立之日，才能獲得大眾的信任與支持。"},{"term":"元亨利貞","meaning":"變革若符合天理人情，必能大通順利、堅守正道。"},{"term":"悔亡","meaning":"過去的悔恨與不適將隨之消除。"}]}},"tuan_zhuan":{"original":"彖曰：革，水火相息，二女同居，其志不相得，曰革。己日乃孚，革而信之。文明以說，大亨以正，革而當，其悔乃亡。","explanation":{"structure_analysis":"離火在上、兌澤在下，兩者性格相克。以文明（離）引導，使人悅服（兌），變革方能成功。","outcomes":{"outcome_1":"變革恰當適宜，消除陳革弊端。","outcome_2":"順天應人，實現重大突破。"}}},"xiang_zhuan":{"original":"象曰：澤中有火，革；君子以治曆明時。","explanation":{"image":"澤中有火，水火相克產生變革之象。","inspiration":"君子應當觀察天時順序，制定曆法、明辨時勢變化，從而推陳出新。"}},"core_takeaways":["順應時勢：變革不可強求，時機成熟時自然水到渠成。","建立信任：革新前須先凝聚共識與信任（己日乃孚）。","文明與溝通：以智慧指引，使人自願配合而非強制逼迫。"]},
+        {"gua_number":50,"gua_name":"鼎","full_name":"火風鼎","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"鼎：元吉，亨。","explanation":{"overall":"革故鼎新。鼎為重器，象徵建立新秩序、化生為熟、延攬人才與定國安邦。","keywords":[{"term":"元吉","meaning":"大吉大利。"},{"term":"亨","meaning":"通達順遂。"}]}},"tuan_zhuan":{"original":"彖曰：鼎，象也。以木巽火，亨飪也。聖人亨以享上帝，而大亨以養聖賢。巽而耳目聰明，柔進而上行，得中而應乎剛，是以元亨。","explanation":{"structure_analysis":"木在火下，為燃木煮食之象。柔爻上升居於尊位（六五）且與剛爻相應，具備聰明睿智之德。","outcomes":{"outcome_1":"能養育賢能、建立穩固基礎。","outcome_2":"大亨通達，成就尊貴事業。"}}},"xiang_zhuan":{"original":"象曰：木上有火，鼎；君子以正位凝命。","explanation":{"image":"木上有火，代表烹飪器皿鼎正穩穩立於火上。","inspiration":"君子應端正自己的位置，凝聚並完成天賦的使命。"}},"core_takeaways":["鼎新立基：變革之後要迅速建立嶄新且穩固的制度。","重用賢能：如鼎烹佳餚，旨在養育人才、聚攏精英。","正位凝命：定位清晰、踏實履行自身使命。"]},
+        {"gua_number":51,"gua_name":"震","full_name":"震為雷","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"震","symbol":"雷"},"gua_ci":{"original":"震：亨。震來虩虩，笑言啞啞。驚遠懼邇，出可以護宗廟社稷，以為祭主也。","explanation":{"overall":"重雷交加，象徵震動、驚恐與變故。面對突如其來的變局，若能保持鎮定警惕，終能化險為夷。","keywords":[{"term":"震來虩虩","meaning":"雷霆臨頭時心生戒懼、警惕防備。"},{"term":"笑言啞啞","meaning":"經過震驚與應對後，能談笑自若。"},{"term":"驚遠懼邇","meaning":"威震遠近，能臨危受命擔當大任。"}]}},"tuan_zhuan":{"original":"彖曰：震，亨。震來虩虩，恐致福也。笑言啞啞，後有則也。驚遠懼邇，恐福也。出可以護宗廟社稷，以為祭主也。","explanation":{"structure_analysis":"陽氣動於下方，發為雷霆。因為心中有警惕（恐致福），故能臨危不亂，最終守住大局。","outcomes":{"outcome_1":"因恐懼而生警惕，反而能轉禍為福。","outcome_2":"堪當大任，保護核心成果。"}}},"xiang_zhuan":{"original":"象曰：濬雷，震；君子以恐懼修省。","explanation":{"image":"接連而來的雷聲震動天地。","inspiration":"君子應當懷著敬畏恐懼之心，反省自身的言行舉止與缺漏。"}},"core_takeaways":["居安思危：面對變局保持敬畏，提防未然。","臨危不亂：外在震盪劇烈時，內心更要處變不驚。","反躬自省：將危機轉化為自我修養與提升的契機。"]},
+        {"gua_number":52,"gua_name":"艮","full_name":"艮為山","upper_trigram":{"name":"艮","symbol":"山"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"艮：艮其背，不獲其身，行其庭，不見其人，無咎。","explanation":{"overall":"重山靜止，象徵抑止、停止與安靜。動靜各得其時，不被私慾所牽動，即可無咎。","keywords":[{"term":"艮其背","meaning":"止於背面，代表眼不見心不亂、心如止水。"},{"term":"不獲其身","meaning":"忘卻自我私情。"},{"term":"不見其人","meaning":"不受外界人事物牽絆打擾。"}]}},"tuan_zhuan":{"original":"彖曰：艮，止也。時止則止，時行則行，動靜不失其時，其道光明。艮其止，止其所也。上下敵應，不相與也。是以不獲其身，行其庭不見其人，無咎也。","explanation":{"structure_analysis":"山山相對，彼此停息。動靜皆能順應時機，止於最恰當的位置（止其所）。","outcomes":{"outcome_1":"心安理得，遠離禍端。","outcome_2":"止得其時，光明磊落。"}}},"xiang_zhuan":{"original":"象曰：兼山，艮；君子以思不出其位。","explanation":{"image":"兩座高山重疊，穩固靜止。","inspiration":"君子思考與行事應當恪守本分，不越俎代庖或浮躁妄動。"}},"core_takeaways":["知止即止：該停下時果斷停下，不浮躁逞強。","守分安命：專注於當下本分（思不出其位）。","情緒掌控：不受外境干擾，保持內心定力。"]},
+        {"gua_number":53,"gua_name":"漸","full_name":"風山漸","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"漸：女歸吉，利貞。","explanation":{"overall":"山上有木，樹木在山上漸漸長大。象徵按部就班、循序漸進，女子出嫁遵循禮節則大吉。","keywords":[{"term":"女歸吉","meaning":"女子依照禮法順序出嫁，十分吉利。泛指事情依正規程序推進。"},{"term":"利貞","meaning":"利於堅守正道與原則。"}]}},"tuan_zhuan":{"original":"彖曰：漸之進也，女歸吉也。進得位，往有功也。進以正，可以正邦也。其位剛得中也。止而巽，動不窮也。","explanation":{"structure_analysis":"下卦艮止、上卦巽順，內定而外順。九五與六二皆得正得中，進退合乎禮法規範。","outcomes":{"outcome_1":"循序推進，建立功業。","outcome_2":"基礎穩固，發展不可限量。"}}},"xiang_zhuan":{"original":"象曰：山上有木，漸；君子以居賢德，俗善。","explanation":{"image":"山上長出樹木，順應時節逐漸累積高大。","inspiration":"君子應當修養賢良品德，進而改善社會風俗，使之日趨善美。"}},"core_takeaways":["欲速不達：重視過程與程序，按部就班成長。","合乎規範：依循合理的步驟推進合作與事業。","穩健發展：內心堅定而外在順應，可立於不敗之地。"]},
+        {"gua_number":54,"gua_name":"歸妹","full_name":"雷澤歸妹","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"歸妹：征凶，無攸利。","explanation":{"overall":"少女跟隨長兄出嫁，以情動事而非依循正道禮法，象徵動機過於衝動或名不正言不順，前進會有凶險。","keywords":[{"term":"征凶","meaning":"此時盲目積極前進會招致凶險。"},{"term":"無攸利","meaning":"沒有任何好處。"}]}},"tuan_zhuan":{"original":"彖曰：歸妹，天地之大義也。天地不交，而萬物不興，歸妹人之終始也。說以動，所歸妹也。征凶，位不當也。無攸利，柔乘剛也。","explanation":{"structure_analysis":"下悅（兌）而上動（震），因喜悅而出動，容易為情感所蒙蔽。爻位多不當，陰乘陽上，缺乏正當性。","outcomes":{"outcome_1":"衝動行事可能導致長遠困境。","outcome_2":"非正規管道的結合難以長久。"}}},"xiang_zhuan":{"original":"象曰：澤上有雷，歸妹；君子以永終知敝。","explanation":{"image":"澤水之上雷霆交加，水受到震盪。","inspiration":"君子應當審視長遠結果，預先察覺並防範可能產生的弊端。"}},"core_takeaways":["理智克制：避免因一時情感或慾望衝動決策。","合乎名分：確保行動具有充足的正當性與合法性。","預防弊端：著眼長遠發展，不圖眼前小便宜。"]},
+        {"gua_number":55,"gua_name":"豐","full_name":"雷火豐","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"豐：亨，王假之，勿憂，宜日中。","explanation":{"overall":"盛大豐碩、光明威照。如日中天之際，盛極必衰，應當保持如正午陽光般的熱情與正直，不必過度憂慮。","keywords":[{"term":"王假之","meaning":"君王親自達到盛大圓滿的境界。"},{"term":"宜日中","meaning":"適宜像正午的太陽一樣光明磊落，持守極盛盛況。"}]}},"tuan_zhuan":{"original":"彖曰：豐，大也。明以動，故豐。王假之，尚大也。勿憂宜日中，宜照天下也。日中則昃，月盈則食，天地盈虛，與時消息，況於人乎！況於鬼神乎！","explanation":{"structure_analysis":"下明（離）而上動（震），以智慧指引行動，故能達到豐盛。但也提醒盛極必衰的天道規律。","outcomes":{"outcome_1":"達到盛大輝煌的頂峰。","outcome_2":"普照天下，發揮巨大影響力。"}}},"xiang_zhuan":{"original":"象曰：雷電皆至，豐；君子以折獄致刑。","explanation":{"image":"雷聲與閃電同時來到，聲勢赫奕。","inspiration":"君子應如雷電般明察秋毫且果斷執行，明斷訴訟、嚴正執法。"}},"core_takeaways":["把握頂峰：在輝煌之際發揮最大效益與價值。","盛極思衰：理解天地循環，預先為後續走勢做準備。","明察果斷：具備智慧洞察力與高效執行力。"]},
+        {"gua_number":56,"gua_name":"旅","full_name":"火山旅","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"旅：小亨，旅貞吉。","explanation":{"overall":"山上有火，火勢順山蔓延不肯停留，象徵客居在外、作客旅行。在外應當保持謙虛客氣、堅守正道。","keywords":[{"term":"小亨","meaning":"作客在外資源有限，可獲小有通達。"},{"term":"旅貞吉","meaning":"旅途中恪守正道、謙虛謹慎可獲吉利。"}]}},"tuan_zhuan":{"original":"彖曰：旅，小亨，柔得中於外，而順乎剛，止而麗乎明，是以小亨，旅貞吉也。旅之時義大矣哉！","explanation":{"structure_analysis":"柔爻在外部（六五）得中且順應剛爻，內部靜止（艮）而外部光明（離），能自持且體諒他人。","outcomes":{"outcome_1":"在外獲得人際順應與平安。","outcome_2":"適應新環境，求得立足之地。"}}},"xiang_zhuan":{"original":"象曰：山上有火，旅；君子以明慎用刑，而不留獄。","explanation":{"image":"山上有火流轉蔓延，象徵羈旅漂泊。","inspiration":"君子應當明智慎重地使用刑罰，速戰速決而不拖延案件，避免客居心態所致的失誤。"}},"core_takeaways":["謙遜自處：身處客場或新環境，應保持低調客氣。","隨遇而安：發揮適應力，不固執己見。","明智果斷：處理問題不拖泥帶水，乾脆俐落。"]},
+        {"gua_number":57,"gua_name":"巽","full_name":"巽為風","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"巽","symbol":"風/木"},"gua_ci":{"original":"巽：小亨，利有攸往，利見大人。","explanation":{"overall":"風行無孔不入，象徵謙遜、深入、順應與反覆申命。以謙和態度滲透人心，利於前進與尋求貴人。","keywords":[{"term":"小亨","meaning":"謙順靈活可獲小通。"},{"term":"利有攸往","meaning":"利於有所前往、採取行動。"},{"term":"利見大人","meaning":"利於拜見賢能權貴以獲指引。"}]}},"tuan_zhuan":{"original":"彖曰：重巽以申命，剛巽乎中正而志行，柔皆順乎剛，是以小亨，利有攸往，利見大人。","explanation":{"structure_analysis":"兩風相重，命令反覆宣導傳達。九二與九五剛爻中正，以謙遜態度貫徹志向。","outcomes":{"outcome_1":"謙和態度能化解阻力、獲得支持。","outcome_2":"潤物細無聲，深入達成目標。"}}},"xiang_zhuan":{"original":"象曰：隨風，巽；君子以申命行事。","explanation":{"image":"微風相隨吹拂，無孔不入。","inspiration":"君子應當重複宣佈政令，並貫徹執行任務。"}},"core_takeaways":["以柔克剛：用謙遜潤物的方式達成溝通與目標。","貫徹執行：如風般持續深入、反覆宣導與落實。","虛心求教：主動尋求「大人」貴人的指引。"]},
+        {"gua_number":58,"gua_name":"兌","full_name":"兌為澤","upper_trigram":{"name":"兌","symbol":"澤"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"兌：亨，利貞。","explanation":{"overall":"兩澤相連，代表喜悅、交流與和悅。以和悅的態度待人接物，能帶來通達，但須堅守正道以免陷入討好諂媚。","keywords":[{"term":"亨","meaning":"和悅交流自然通達。"},{"term":"利貞","meaning":"利於堅守正道，不流於輕浮妄動。"}]}},"tuan_zhuan":{"original":"彖曰：兌，說也。剛中而柔外，說以利貞，是以順乎天，而應乎人。說以先民，民忘其勞；說以犯難，民忘其死；說之大，民勸矣哉！","explanation":{"structure_analysis":"外柔順內剛實（剛中），內心有原則且外表和藹。真誠的和悅能感動民眾，同舟共濟突破難關。","outcomes":{"outcome_1":"贏得人心，凝聚團隊向心力。","outcome_2":"順天應人，化解矛盾。"}}},"xiang_zhuan":{"original":"象曰：麗澤，兌；君子以朋友講習。","explanation":{"image":"兩澤互相滋潤、相連共存。","inspiration":"君子應與志同道合的朋友研討學問、相互切磋學習。"}},"core_takeaways":["真誠和悅：以友善包容的態度營造良好關係。","內剛外柔：外表親和但內心有堅定的原則底線。","切磋交流：重視團隊分享與同儕成長。"]},
+        {"gua_number":59,"gua_name":"渙","full_name":"風水渙","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"坎","symbol":"水"},"gua_ci":{"original":"渙：亨。王假有廟，利涉大川，利貞。","explanation":{"overall":"風行水上吹散冰凍或積水，象徵渙散、化解與離散。此時需要凝聚人心、渡過難關並堅守正道。","keywords":[{"term":"王假有廟","meaning":"君王建立宗廟祭祀，用精神信仰來凝聚人心。"},{"term":"利涉大川","meaning":"利於冒險渡過大河，克服艱難險阻。"},{"term":"利貞","meaning":"利於堅守正道以防消極渙散。"}]}},"tuan_zhuan":{"original":"彖曰：渙，亨。剛來而不窮，柔得位乎外而上同。王假有廟，王乃在中也。利涉大川，乘木有功也。","explanation":{"structure_analysis":"九二剛爻居中，巽木乘於坎水之上，能化解險難，使人心重新團結。","outcomes":{"outcome_1":"化解矛盾與心中積怨。","outcome_2":"乘風破浪，順利渡過危機。"}}},"xiang_zhuan":{"original":"象曰：風行水上，渙；先王以享於帝立廟。","explanation":{"image":"風吹拂水面，使水波散開。","inspiration":"古代帝王以祭祀上帝、建立宗廟來凝聚民心、消除離心力。"}},"core_takeaways":["凝聚人心：用共同的精神價值與願景化解離散。","化解危機：主動解決隔閡，變阻力為助力。","勇於涉險：乘時而動（乘木涉川），突破事業瓶頸。"]},
+        {"gua_number":60,"gua_name":"節","full_name":"水澤節","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"節：亨。苦節不可貞。","explanation":{"overall":"澤上有水，水入澤中有節制。象徵節制、節約與規則。適度節制可獲亨通，但過度苛刻（苦節）則無法持久。","keywords":[{"term":"亨","meaning":"有條理節制自然通達。"},{"term":"苦節不可貞","meaning":"過於嚴苛固執的節制不可持續，無法作為長久常道。"}]}},"tuan_zhuan":{"original":"彖曰：節，亨。剛柔分，而剛得中。苦節不可貞，其道窮也。說以行險，當位以節，中正以通。天地節而四時成，節以制度，不傷財，不害民。","explanation":{"structure_analysis":"九五與九二剛得中正，制度適當合宜。天地有節制才形成四季，國家有制度才不傷害財富與人民。","outcomes":{"outcome_1":"建立常態化的合理制度。","outcome_2":"中庸適度，長治久安。"}}},"xiang_zhuan":{"original":"象曰：澤上有水，節；君子以制數度，議德行。","explanation":{"image":"澤容納水有一定限量，超過則溢出。","inspiration":"君子應當制定制度規範與數量標準，評議人的德行等級。"}},"core_takeaways":["適度節制：自我約束與資源管理是成功的關鍵。","中庸之道：制度規範要合理，避免過於嚴苛極端。","建立標準：透過規則明確權責與邊界。"]},
+        {"gua_number":61,"gua_name":"中孚","full_name":"風澤中孚","upper_trigram":{"name":"巽","symbol":"風/木"},"lower_trigram":{"name":"兌","symbol":"澤"},"gua_ci":{"original":"中孚：豚魚吉，利涉大川，利貞。","explanation":{"overall":"卦象外實內虛（中間兩陰爻，上下四陽爻），象徵心中誠信、誠實無欺。誠信至極連豬豚小魚都能感應，大吉。","keywords":[{"term":"豚魚吉","meaning":"連愚鈍的豬與小魚都被誠信感動，極為吉利。"},{"term":"利涉大川","meaning":"憑藉強大的內部信任與誠信，能克服艱險。"},{"term":"利貞","meaning":"堅守正道誠信。"}]}},"tuan_zhuan":{"original":"彖曰：中孚，柔在內而剛得中。說而巽，孚，乃化邦也。豚魚吉，信及豚魚也。利涉大川，乘木舟虛也。中孚以利貞，乃應乎天也。","explanation":{"structure_analysis":"內部虛懷若谷（柔在內），九二九五得中。喜悅（兌）而謙遜（巽），內心誠信能化育國家萬物。","outcomes":{"outcome_1":"獲得極高的信任與影響力。","outcome_2":"信任結盟，順利化解險阻。"}}},"xiang_zhuan":{"original":"象曰：澤上有風，中孚；君子以議獄緩死。","explanation":{"image":"風吹拂澤面，無微不至地震感水面。","inspiration":"君子應當帶著誠信與仁愛審議案件，延緩並慎重處理死刑。"}},"core_takeaways":["誠信為本：以真誠待人，能跨越隔閡與信任危機。","虛懷若谷：保持內心空靈客觀，不帶偏見。","感召力量：強大的內在信念是克服難關（涉大川）的力量來源。"]},
+        {"gua_number":62,"gua_name":"小過","full_name":"雷山小過","upper_trigram":{"name":"震","symbol":"雷"},"lower_trigram":{"name":"艮","symbol":"山"},"gua_ci":{"original":"小過：亨，利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。","explanation":{"overall":"卦象中間兩陽爻、上下各兩陰爻（陰多於陽），象徵小有過越。只宜處理微小事務，宜低調下順，不宜高調進取。","keywords":[{"term":"可小事，不可大事","meaning":"只適合做微小的調整或日常小事，不宜進行重大決策或擴張。"},{"term":"不宜上宜下","meaning":"不宜向上爭強好勝，應向下順應謙卑，方得大吉。"}]}},"tuan_zhuan":{"original":"彖曰：小過，小者過而亨也。過以利貞，與時行也。柔得中，是以小事吉也。剛失位而不中，是以不可大事也。有飛鳥之象焉，飛鳥遺之音不宜上宜下大吉，上逆而下順也。","explanation":{"structure_analysis":"陰爻居於中爻（六三六四柔得中），陽爻失位。飛鳥高飛逆風而上會有危險，低飛順應則安全。","outcomes":{"outcome_1":"細微之處拿捏得當可得吉利。","outcome_2":"低調行事，避開風險。"}}},"xiang_zhuan":{"original":"象曰：山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。","explanation":{"image":"山頂上有雷聲，聲音稍有過度。","inspiration":"君子在行為上寧可過於恭敬，居喪時寧可過於悲傷，消費節約上寧可過於節儉。"}},"core_takeaways":["低調守成：不強出頭、不做重大擴張（可小事不可大事）。","過猶不及：在品德修養上（恭、哀、儉）寧可稍有過度以示誠意。","順勢向下：避開鋒芒，採取謙卑務實的策略。"]},
+        {"gua_number":63,"gua_name":"既濟","full_name":"水火既濟","upper_trigram":{"name":"坎","symbol":"水"},"lower_trigram":{"name":"離","symbol":"火"},"gua_ci":{"original":"既濟：亨小，利貞。初吉，終亂。","explanation":{"overall":"水在火上，水火交融，六爻皆得正位，代表事情已經成功完成。起初順遂吉利，但若停止努力、防微杜漸，最終將轉為混亂。","keywords":[{"term":"亨小","meaning":"成功後僅剩小有亨通，發展空間有限。"},{"term":"初吉，終亂","meaning":"開始時圓滿吉利，但若鬆懈怠慢，最終必將陷入混亂。"}]}},"tuan_zhuan":{"original":"彖曰：既濟亨，小者亨也。利貞，剛柔正而位當也。初吉，柔得中也。終止則亂，其道窮也。","explanation":{"structure_analysis":"陽爻居奇位、陰爻居偶位，所有爻位完全當位應合。完美狀態達到頂點後，唯有防範下滑。","outcomes":{"outcome_1":"享受當下完成的成果。","outcome_2":"若不居安思危，盛極轉衰。"}}},"xiang_zhuan":{"original":"象曰：水在火上，既濟；君子以思患而預防之。","explanation":{"image":"水在火上烹煮，水火相交完成調理。","inspiration":"君子應當在成功圓滿之際，思考潛在的隱患並預先防範。"}},"core_takeaways":["防微杜漸：成功之後最忌鬆懈，須隨時預防危機。","居安思危：保持警惕，延續圓滿成果（思患而預防之）。","持續轉型：到達頂峰後，需要尋求新的突破點。"]},
+        {"gua_number":64,"gua_name":"未濟","full_name":"火水未濟","upper_trigram":{"name":"離","symbol":"火"},"lower_trigram":{"name":"坎","symbol":"水"},"gua_ci":{"original":"未濟：亨。小狐汔濟，濡其尾，無攸利。","explanation":{"overall":"火在水上，水火不交，六爻皆失位，象徵事業尚未完成。充滿希望與無限可能，但小狐狸過河若弄濕尾巴，則功虧一潰。","keywords":[{"term":"亨","meaning":"未完成代表有無限發展可能性，故亨通。"},{"term":"小狐汔濟，濡其尾","meaning":"小狐狸快要渡過河了，卻在最後一刻弄濕尾巴缺乏力量。"},{"term":"無攸利","meaning":"最後關頭若不慎重，將無所利。"}]}},"tuan_zhuan":{"original":"彖曰：未濟亨，柔得中也。小狐汔濟，未出中也。濡其尾無攸利，不續終也。雖不當位，剛柔應也。","explanation":{"structure_analysis":"雖然爻位皆不當位，但陰陽皆能相應。代表事物處於轉折點，蘊含無限潛能，關鍵在於最後的堅持。","outcomes":{"outcome_1":"迎接嶄新的開端與可能性。","outcome_2":"小心收尾，準備開啟新局。"}}},"xiang_zhuan":{"original":"象曰：火在水上，未濟；君子以慎辨物居方。","explanation":{"image":"火向上炎熱，水向下流動，兩者尚未交融。","inspiration":"君子應當審慎辨別事物的性質，使各物安居於適當的位置。"}},"core_takeaways":["無限可能：未完成代表沒有終點，永遠有進步與創新的空間。","慎終如始：越接近成功的最後階段，越要謹慎小心（防濡其尾）。","定位明析：審慎辨別資源與環境（慎辨物居方），迎接新循環。"]}
+      ];
+    }
+
+    let hexagramsList = getFallbackHexagrams().map(g => ({ ...g, luck_level: deriveLuckLevel(g) }));
+
     function setMode(mode) {
       const btnFree = document.getElementById('btnFree');
       const btnDonate = document.getElementById('btnDonate');
       const marqueeText = document.getElementById('marqueeText');
-
-      // 重置跑馬燈動畫，使其重新從右側跑入
       marqueeText.style.animation = 'none';
-      marqueeText.offsetHeight; // 強制重繪
-
+      marqueeText.offsetHeight;
       if (mode === 'free') {
-        btnFree.classList.add('active');
-        btnDonate.classList.remove('active');
+        btnFree.classList.add('active'); btnDonate.classList.remove('active');
         marqueeText.innerText = '免費不準';
-      } else if (mode === 'donate') {
-        btnDonate.classList.add('active');
-        btnFree.classList.remove('active');
+      } else {
+        btnDonate.classList.add('active'); btnFree.classList.remove('active');
         marqueeText.innerText = '心誠則靈';
       }
-
       marqueeText.style.animation = 'marquee 6s linear infinite';
     }
 
-    // 載入 JSON
-    function importJSON() {
-      document.getElementById('jsonFileInput').click();
-    }
+    function importJSON() { document.getElementById('jsonFileInput').click(); }
 
     function handleFileSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data) && data.length > 0) {
-            hexagramsList = data;
+            hexagramsList = data.map(g => ({ ...g, luck_level: deriveLuckLevel(g) }));
             alert(`✅ 成功載入自訂 JSON 資料庫！共有 ${hexagramsList.length} 個卦象。`);
           } else {
-            alert('❌ JSON 格式不符合規定（應為包含卦象物件的陣列）。');
+            alert('❌ JSON 格式不符合規定。');
           }
         } catch (err) {
           alert('❌ 無法解析 JSON 檔案：' + err.message);
@@ -3965,27 +964,18 @@
 
     function exportJSON() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(hexagramsList, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "64.json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = "64.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
-    // 轉盤邏輯
     const speedLevels = [250, 180, 120, 80, 50, 30];
-    let whiteSpeedIdx = 0;
-    let blackSpeedIdx = 0;
-    let whiteIdx = 0;
-    let blackIdx = 4;
-    let isWhiteRunning = false;
-    let isBlackRunning = false;
-    let whiteInterval = null;
-    let blackInterval = null;
-    let autoStopTimer = null;
-    let audioCtx = null;
-    let currentGuaResult = null;
+    let whiteSpeedIdx = 0, blackSpeedIdx = 0, whiteIdx = 0, blackIdx = 4;
+    let isWhiteRunning = false, isBlackRunning = false;
+    let whiteInterval = null, blackInterval = null, autoStopTimer = null, audioCtx = null, currentGuaResult = null;
 
     function initAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -4000,63 +990,43 @@
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch(e){}
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
     }
 
     function toggleTheme() {
-      const currentTheme = document.body.getAttribute('data-theme');
-      document.body.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+      const cur = document.body.getAttribute('data-theme');
+      document.body.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
     }
 
     function renderFrames() {
       const cells = document.querySelectorAll('.slot-cell');
       cells.forEach(c => c.classList.remove('frame-white', 'frame-black', 'frame-overlap'));
-
       if (whiteIdx === blackIdx) {
-        const sameCell = document.querySelector(`.slot-cell[data-index="${whiteIdx}"]`);
-        if (sameCell) sameCell.classList.add('frame-overlap');
+        document.querySelector(`.slot-cell[data-index="${whiteIdx}"]`)?.classList.add('frame-overlap');
       } else {
-        const wCell = document.querySelector(`.slot-cell[data-index="${whiteIdx}"]`);
-        const bCell = document.querySelector(`.slot-cell[data-index="${blackIdx}"]`);
-        if (wCell) wCell.classList.add('frame-white');
-        if (bCell) bCell.classList.add('frame-black');
+        document.querySelector(`.slot-cell[data-index="${whiteIdx}"]`)?.classList.add('frame-white');
+        document.querySelector(`.slot-cell[data-index="${blackIdx}"]`)?.classList.add('frame-black');
       }
     }
 
     function startWhiteSpin() {
-      clearInterval(whiteInterval);
-      isWhiteRunning = true;
+      clearInterval(whiteInterval); isWhiteRunning = true;
       document.getElementById('resultCard').style.display = 'none';
-      
-      const ms = speedLevels[whiteSpeedIdx];
       whiteInterval = setInterval(() => {
-        whiteIdx = (whiteIdx + 1) % 8;
-        renderFrames();
-        playSound(400 + whiteIdx * 40, 'sine', 0.03, 0.12);
-      }, ms);
-
-      updateTaijiState();
-      resetAutoStopTimer();
+        whiteIdx = (whiteIdx + 1) % 8; renderFrames(); playSound(400 + whiteIdx * 40, 'sine', 0.03, 0.12);
+      }, speedLevels[whiteSpeedIdx]);
+      updateTaijiState(); resetAutoStopTimer();
     }
 
     function startBlackSpin() {
-      clearInterval(blackInterval);
-      isBlackRunning = true;
+      clearInterval(blackInterval); isBlackRunning = true;
       document.getElementById('resultCard').style.display = 'none';
-
-      const ms = speedLevels[blackSpeedIdx];
       blackInterval = setInterval(() => {
-        blackIdx = (blackIdx + 7) % 8;
-        renderFrames();
-        playSound(300 + blackIdx * 30, 'triangle', 0.03, 0.12);
-      }, ms);
-
-      updateTaijiState();
-      resetAutoStopTimer();
+        blackIdx = (blackIdx + 7) % 8; renderFrames(); playSound(300 + blackIdx * 30, 'triangle', 0.03, 0.12);
+      }, speedLevels[blackSpeedIdx]);
+      updateTaijiState(); resetAutoStopTimer();
     }
 
     function handleCellClick(index) {
@@ -4073,10 +1043,7 @@
     function handleCenterTrigger() {
       initAudio();
       if (!isWhiteRunning && !isBlackRunning) {
-        whiteSpeedIdx = 0;
-        blackSpeedIdx = 0;
-        startWhiteSpin();
-        startBlackSpin();
+        whiteSpeedIdx = 0; blackSpeedIdx = 0; startWhiteSpin(); startBlackSpin();
       } else {
         stopSpin();
       }
@@ -4088,8 +1055,7 @@
         taiji.classList.add('spinning');
         const minMs = Math.min(speedLevels[whiteSpeedIdx], speedLevels[blackSpeedIdx]);
         taiji.style.setProperty('--taiji-speed', (minMs / 100).toFixed(2) + 's');
-        document.getElementById('speedDisplay').innerText = 
-          `轉動中 | 白速: L${whiteSpeedIdx + 1} | 黑速: L${blackSpeedIdx + 1}`;
+        document.getElementById('speedDisplay').innerText = `轉動中 | 白速: L${whiteSpeedIdx + 1} | 黑速: L${blackSpeedIdx + 1}`;
       } else {
         taiji.classList.remove('spinning');
         document.getElementById('speedDisplay').innerText = '按上排白光加速 | 按下排黑光加速';
@@ -4102,164 +1068,91 @@
     }
 
     function stopSpin() {
-      clearTimeout(autoStopTimer);
-      clearInterval(whiteInterval);
-      clearInterval(blackInterval);
-
+      clearTimeout(autoStopTimer); clearInterval(whiteInterval); clearInterval(blackInterval);
       const hadMotion = isWhiteRunning || isBlackRunning;
-      isWhiteRunning = false;
-      isBlackRunning = false;
-
-      updateTaijiState();
-      renderFrames();
-
-      if (hadMotion) {
-        playSound(200, 'triangle', 0.4, 0.5);
-        setTimeout(calculateResult, 300);
-      }
+      isWhiteRunning = false; isBlackRunning = false;
+      updateTaijiState(); renderFrames();
+      if (hadMotion) { playSound(200, 'triangle', 0.4, 0.5); setTimeout(calculateResult, 300); }
     }
 
     function calculateResult() {
       const upperGua = baguas[whiteIdx];
       const lowerGua = baguas[blackIdx];
-
-      // 搜尋匹配卦象
       let matched = hexagramsList.find(g => {
         const uName = typeof g.upper_trigram === 'object' ? g.upper_trigram.name : g.upper_trigram;
         const lName = typeof g.lower_trigram === 'object' ? g.lower_trigram.name : g.lower_trigram;
         return uName === upperGua.name && lName === lowerGua.name;
-      });
-
-      if (!matched && hexagramsList.length > 0) {
-        matched = hexagramsList[0];
-      }
+      }) || hexagramsList[0];
 
       if (matched) {
         currentGuaResult = {
           ...matched,
+          luck_level: deriveLuckLevel(matched),
           symbols: `${upperGua.symbol} ${lowerGua.symbol}`,
           upper: `${upperGua.name}（${upperGua.nature}）`,
           lower: `${lowerGua.name}（${lowerGua.nature}）`
         };
       }
-
       displayResultCard();
     }
 
     function displayResultCard() {
       if (!currentGuaResult) return;
       const data = currentGuaResult;
+      const luck = deriveLuckLevel(data);
       const category = document.getElementById('divineCategory').value;
       const question = `${category}: ${document.getElementById('userQuestion').value.trim() || '未輸入特定問題（今日綜合運勢）'}`;
 
       document.getElementById('resGuaName').innerText = data.full_name || data.gua_name || '未知卦名';
-      document.getElementById('resLuckTag').innerText = data.luck_level || '吉';
+      const luckTag = document.getElementById('resLuckTag');
+      luckTag.innerText = luck;
+      applyLuckTagStyle(luckTag, luck);
+
       document.getElementById('resGuaNumber').innerText = data.gua_number ? `(第 ${data.gua_number} 卦)` : '';
       document.getElementById('resCategory').innerText = category;
       document.getElementById('resQuestion').innerText = question;
       document.getElementById('resGuaSymbols').innerText = data.symbols;
       document.getElementById('resGuaStructure').childNodes[1].nodeValue = ` 上卦：${data.upper} / 下卦：${data.lower}`;
 
-      // 原文與摘要
       document.getElementById('resCiOriginal').innerText = `【卦辭原文】：${data.gua_ci?.original || '無'}`;
       document.getElementById('resCiOverall').innerText = data.gua_ci?.explanation?.overall || '';
-
       document.getElementById('resTuanOriginal').innerText = `【彖曰】：${data.tuan_zhuan?.original || '無'}`;
       document.getElementById('resXiangOriginal').innerText = `【象曰】：${data.xiang_zhuan?.original || '無'}`;
 
-      // 生活處事指引
-      const takeawaysList = document.getElementById('resTakeaways');
-      takeawaysList.innerHTML = '';
-      if (data.core_takeaways) {
-        data.core_takeaways.forEach(item => {
-          const li = document.createElement('li');
-          li.innerText = item;
-          takeawaysList.appendChild(li);
-        });
-      }
+      const list = document.getElementById('resTakeaways');
+      list.innerHTML = '';
+      (data.core_takeaways || []).forEach(item => {
+        const li = document.createElement('li'); li.innerText = item; list.appendChild(li);
+      });
 
-      // 生成展開詳細區域內容
       buildDetailContent(data);
-
-      // 重置摺疊狀態
       document.getElementById('detailSection').style.display = 'none';
       document.getElementById('toggleDetailBtn').innerText = '📖 展開詳細卦辭與彖象解析';
-
       document.getElementById('resultCard').style.display = 'block';
     }
 
-    // 建立詳細解釋HTML內容
     function buildDetailContent(data) {
-      const detailSec = document.getElementById('detailSection');
-      let html = '';
-
-      // 1. 卦辭解析
-      html += `<h4>卦辭解析</h4>`;
-      html += `<p><span class="highlight-text">卦辭：</span>${data.gua_ci?.original || ''}</p>`;
-      
-      if (data.gua_ci?.explanation?.keywords) {
-        data.gua_ci.explanation.keywords.forEach(kw => {
-          html += `<p><span class="highlight-text">${kw.term}：</span>${kw.meaning}</p>`;
-        });
-      }
-
+      let html = `<h4>卦辭解析</h4><p><span class="highlight-text">卦辭：</span>${data.gua_ci?.original || ''}</p>`;
+      (data.gua_ci?.explanation?.keywords || []).forEach(kw => {
+        html += `<p><span class="highlight-text">${kw.term}：</span>${kw.meaning}</p>`;
+      });
       if (data.gua_ci?.explanation?.overall) {
         html += `<p><span class="highlight-text">【整體意涵】</span><br>${data.gua_ci.explanation.overall}</p>`;
       }
-
-      // 2. 彖傳解析
-      html += `<h4>彖傳解析</h4>`;
-      html += `<p><span class="highlight-text">彖曰：</span>${data.tuan_zhuan?.original || ''}</p>`;
-      if (data.tuan_zhuan?.explanation) {
-        const exp = data.tuan_zhuan.explanation;
-        if (exp.structure_analysis) {
-          html += `<p>${exp.structure_analysis}</p>`;
-        }
-        
-        // Outcomes 格式顯示為 指引： ○...
-        if (exp.outcomes && Object.keys(exp.outcomes).length > 0) {
-          html += `<p><span class="highlight-text">指引：</span></p>`;
-          for (let key in exp.outcomes) {
-            html += `<p style="margin-left: 10px; margin-top: 2px; margin-bottom: 2px;">○${exp.outcomes[key]}</p>`;
-          }
-        }
+      html += `<h4>彖傳解析</h4><p><span class="highlight-text">彖曰：</span>${data.tuan_zhuan?.original || ''}</p>`;
+      if (data.tuan_zhuan?.explanation?.structure_analysis) {
+        html += `<p>${data.tuan_zhuan.explanation.structure_analysis}</p>`;
       }
-
-      // 3. 象傳解析
-      html += `<h4>象傳解析</h4>`;
-      html += `<p><span class="highlight-text">象曰：</span>${data.xiang_zhuan?.original || ''}</p>`;
-      if (data.xiang_zhuan?.explanation) {
-        const exp = data.xiang_zhuan.explanation;
-        if (exp.image) {
-          html += `<p><span class="highlight-text">象徵意義：</span>${exp.image}</p>`;
-        }
-        if (exp.inspiration) {
-          html += `<p><span class="highlight-text">君子啟示：</span>${exp.inspiration}</p>`;
-        }
-      }
-
-      // 4. 總結與啟示
-      if (data.core_takeaways && data.core_takeaways.length > 0) {
-        html += `<h4>💡 總結與啟示</h4>`;
-        data.core_takeaways.forEach(item => {
-          html += `<p>• ${item}</p>`;
-        });
-      }
-
-      detailSec.innerHTML = html;
+      html += `<h4>象傳解析</h4><p><span class="highlight-text">象曰：</span>${data.xiang_zhuan?.original || ''}</p>`;
+      document.getElementById('detailSection').innerHTML = html;
     }
 
-    // 控制詳細解釋顯示/隱藏
     function toggleDetailSection() {
-      const detailSec = document.getElementById('detailSection');
+      const sec = document.getElementById('detailSection');
       const btn = document.getElementById('toggleDetailBtn');
-      if (detailSec.style.display === 'block') {
-        detailSec.style.display = 'none';
-        btn.innerText = '📖 展開詳細卦辭與彖象解析';
-      } else {
-        detailSec.style.display = 'block';
-        btn.innerText = '🔼 折疊詳細解析';
-      }
+      const show = sec.style.display !== 'block';
+      sec.style.display = show ? 'block' : 'none';
+      btn.innerText = show ? '🔼 折疊詳細解析' : '📖 展開詳細卦辭與彖象解析';
     }
 
     function triggerDailyGua() {
@@ -4267,43 +1160,29 @@
       const todayStr = new Date().toISOString().slice(0, 10);
       let hash = 0;
       for (let i = 0; i < todayStr.length; i++) hash = todayStr.charCodeAt(i) + ((hash << 5) - hash);
-      
       whiteIdx = Math.abs(hash) % 8;
       blackIdx = Math.abs(hash >> 3) % 8;
       renderFrames();
-
       document.getElementById('divineCategory').value = "綜合籤";
       document.getElementById('userQuestion').value = `【每日一卦】${todayStr} 今日專屬運勢`;
-
       calculateResult();
     }
 
     function shareResult() {
       if (!currentGuaResult) return;
+      const luck = deriveLuckLevel(currentGuaResult);
       const category = document.getElementById('resCategory').innerText;
       const question = document.getElementById('resQuestion').innerText;
-      
-      let takeawaysText = currentGuaResult.core_takeaways ? currentGuaResult.core_takeaways.map(t => `• ${t}`).join('\n') : '';
-
-      const text = `☯【周易八卦算命結果】\n` +
-                   `📅 日期：${new Date().toLocaleDateString()}\n` +
-                   `🏷️ 類別：${category}\n` +
-                   `❓ 占卜問題：${question}\n` +
-                   `─────────────────\n` +
-                   `🎴 卦象：${currentGuaResult.full_name || currentGuaResult.gua_name}【${currentGuaResult.luck_level || '吉'}】\n` +
-                   `☯ 結構：${currentGuaResult.symbols}（上卦 ${currentGuaResult.upper} / 下卦 ${currentGuaResult.lower}）\n` +
-                   `📜 卦辭：${currentGuaResult.gua_ci?.original || ''}\n` +
-                   `💡 解釋：${currentGuaResult.gua_ci?.explanation?.overall || ''}\n` +
-                   `─────────────────\n` +
-                   `💡 處事指引：\n${takeawaysText}\n` +
-                   `─────────────────\n` +
-                   `✨ 快來試試你的今日周易靈籤！`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        alert("✅ 占卜結果已成功複製到剪貼簿！");
-      }).catch(() => {
-        alert("複製失敗，請手動截圖分享。");
-      });
+      const takeawaysText = (currentGuaResult.core_takeaways || []).map(t => `• ${t}`).join('\n');
+      const text = `☯【周易雷版八卦算命結果】\n` +
+        `📅 日期：${new Date().toLocaleDateString()}\n` +
+        `🏷️ 類別：${category}\n` +
+        `❓ 占卜問題：${question}\n` +
+        `🎴 卦象：${currentGuaResult.full_name || currentGuaResult.gua_name}【${luck}】\n` +
+        `☯ 結構：${currentGuaResult.symbols}（上卦 ${currentGuaResult.upper} / 下卦 ${currentGuaResult.lower}）\n` +
+        `📜 卦辭：${currentGuaResult.gua_ci?.original || ''}\n` +
+        `💡 指引：\n${takeawaysText}`;
+      navigator.clipboard.writeText(text).then(() => alert("✅ 占卜結果已成功複製到剪貼簿！")).catch(() => alert("複製失敗，請手動截圖分享。"));
     }
 
     renderFrames();
